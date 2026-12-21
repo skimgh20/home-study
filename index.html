@@ -476,6 +476,50 @@ input,select{font-family:inherit}
   .pv-step{font-size:12.5px;padding:6px 9px}
 }
 
+/* ---------- 오답노트 (v1.0.3) ---------- */
+.teaser.wrong{background:linear-gradient(135deg,#ff9ab8,#e64980)}
+.teaser .t-badge{display:inline-block;background:rgba(255,255,255,.28);border-radius:999px;padding:1px 9px;font-size:14px;margin-left:4px}
+.profile-wrong-row{margin-top:8px}
+.wn-chip{border:2px solid #ffd0e0;background:rgba(255,255,255,.85);color:#b02a5b;font-weight:900;font-size:14px;border-radius:999px;padding:5px 12px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:4px;box-shadow:0 2px 0 #ffd0e0}
+.wn-chip.has{background:#fff0f6;border-color:#ff8fb3;color:#c2255c}
+.wn-chip:active{transform:translateY(2px);box-shadow:none}
+.wn-wrap .quiz-top{margin-bottom:12px}
+.wn-summary{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.wn-sum{background:#fff;border:2px solid #eef1ff;border-radius:16px;padding:9px 14px;font-weight:900;font-size:14.5px;display:flex;align-items:center;gap:8px;color:var(--ink-soft)}
+.wn-sum b{color:var(--ink)}
+.wn-list{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.wn-item{background:#fff;border:3px solid #ffe0ec;border-radius:24px;padding:18px 20px;box-shadow:0 6px 18px rgba(190,70,120,.08)}
+.wn-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.wn-badge{display:inline-block;font-weight:900;font-size:13.5px;padding:4px 12px;border-radius:999px;border:2px solid #e3e8ff;background:#eef1ff;color:#5f3dc4;white-space:nowrap}
+.wn-count{display:inline-block;font-weight:900;font-size:13px;padding:3px 10px;border-radius:999px;background:#fff0f6;color:#c2255c;border:2px solid #ffd0e0;white-space:nowrap}
+.wn-date{font-size:12.5px;font-weight:800;color:var(--ink-soft);margin-left:auto;white-space:nowrap}
+.wn-stem{background:#f8f9ff;border:2px solid #e9edff;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;font-weight:900}
+.wn-stem .q-math{font-size:36px;letter-spacing:1px;line-height:1.25}
+.wn-stem .q-prompt{font-size:22px;line-height:1.4}
+.wn-stem .q-sub{font-size:15px;margin-top:6px}
+.wn-stem .q-emoji-big{font-size:64px;line-height:1.1;margin-bottom:2px}
+.wn-stem .q-dots{font-size:24px;line-height:1.35;margin-bottom:4px}
+.wn-stem .q-word{font-size:40px;letter-spacing:6px}
+.wn-stem .q-chosung{font-size:42px;letter-spacing:8px}
+.wn-stem .q-swatch{width:64px;height:64px;margin-bottom:8px}
+.wn-stem .pv-card-sentence{font-size:21px;line-height:1.45}
+.wn-stem .clock-svg{width:110px;height:110px}
+.wn-stem .en-ask-row{margin-top:8px;gap:8px}
+.wn-stem .en-pron.q{font-size:20px;padding:1px 10px}
+.wn-stem .en-reveal-word{font-size:26px}
+.wn-stem .speak-btn{font-size:14px;padding:8px 14px;border-radius:999px}
+.wn-tip{margin-top:10px;background:#fff8db;border:2px solid #ffe58a;border-radius:14px;padding:8px 14px;font-weight:800;font-size:14.5px;color:#7a5200;line-height:1.5;word-break:keep-all}
+.wn-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.wn-actions .wn-say{font-size:15px;padding:9px 16px}
+.wn-actions .btn{margin-left:0}
+.wn-actions .btn-danger{margin-left:auto}
+.wn-feedback{padding:14px 16px;border-radius:18px;margin-top:18px;gap:10px}
+.wn-feedback.ok{background:#e6fcf5;border:2px solid #96f2d7}
+.wn-feedback.no{background:#fff5f5;border:2px solid #ffc9c9}
+.wn-bonus{background:#fff3bf;border:2px solid #ffe58a;border-radius:999px;padding:4px 12px;color:#7a5200;font-size:16px;animation:pop .5s}
+.wn-nextinfo{font-size:14px;color:#0b8a62;font-weight:800}
+.wn-badge-num{display:inline-block;background:#fff;color:#c2255c;border-radius:999px;padding:1px 8px;font-size:13px;margin-left:2px;border:1.5px solid #ffc9e0}
+
 /* ---------- responsive ---------- */
 @media (max-width:960px){
   .profile-grid{grid-template-columns:1fr}
@@ -683,7 +727,7 @@ function subjectDescFor(cid, key){
   return s.desc || '';
 }
 function defaultChild(name, emoji, grade, level){
-  return { name, emoji, grade, level: level || 'g3', stars:0, todayDate:todayKey(), today:{}, minutes:{}, coupons:[], wishTickets:0 };
+  return { name, emoji, grade, level: level || 'g3', stars:0, todayDate:todayKey(), today:{}, minutes:{}, coupons:[], wishTickets:0, wrongNotes:[], wrongClearCount:0 };
 }
 function defaultState(){ return {
   version: 1,
@@ -730,6 +774,33 @@ function normalizeState(s){
     if(typeof c.stars !== 'number' || isNaN(c.stars)) c.stars = 0;
     if(!c.todayDate) c.todayDate = todayKey();
     if(typeof c.wishTickets !== 'number') c.wishTickets = 0;
+    // 오답노트(v1.0.3): 예전 저장 데이터·백업에 없어도 안전하게 보정
+    if(!Array.isArray(c.wrongNotes)) c.wrongNotes = [];
+    else {
+      const cleanNotes = [];
+      for(const n of c.wrongNotes){
+        if(!n || typeof n !== 'object') continue;
+        if(typeof n.html !== 'string' || !Array.isArray(n.options) || !n.options.length) continue;
+        const ansIdx = Number(n.answer);
+        if(!Number.isInteger(ansIdx) || ansIdx < 0 || ansIdx >= n.options.length) continue;
+        if(!n.id) n.id = uid();
+        n.options = n.options.map(x => String(x == null ? '' : x));
+        n.answer = ansIdx;
+        n.subject = n.subject || subjectKeyFromTag(n.tag || '');
+        n.base = n.base || '';
+        n.tag = n.tag || '';
+        n.tip = n.tip || '';
+        n.word = n.word || '';
+        n.pron = n.pron || '';
+        if(!n.say) n.say = cleanSayText(String(n.html).replace(/<[^>]*>/g, ' '));
+        n.wrongCount = Math.max(1, Number(n.wrongCount) || 1);
+        n.lastWrong = Number(n.lastWrong) || Date.now();
+        n.picked = (typeof n.picked === 'number') ? n.picked : -1;
+        cleanNotes.push(n);
+      }
+      c.wrongNotes = cleanNotes;
+    }
+    if(typeof c.wrongClearCount !== 'number' || isNaN(c.wrongClearCount) || c.wrongClearCount < 0) c.wrongClearCount = 0;
   }
   // 학습 단계(레벨) 기본값 보정
   if(!['g3','g4','g5'].includes(s.children.child1.level)) s.children.child1.level = 'g3';
@@ -957,6 +1028,12 @@ function currentSayText(){
       if(q.say) return q.say;
       return cleanSayText(elSayText(document.querySelector('#view .q-card')));
     }
+    // 오답노트 다시 풀기(v1.0.3): 지금 보이는 오답 문제의 지문을 읽어 줘요.
+    if(ui.tab === 'wrong' && ui.wrongRetry && !ui.wrongRetry.done && ui.wrongRetry.current){
+      const n = ui.wrongRetry.current;
+      if(n.say) return n.say;
+      return cleanSayText(elSayText(document.querySelector('#view .q-card')));
+    }
   }catch(e){}
   return '';
 }
@@ -986,6 +1063,17 @@ function autoReadScreen(){
       const text = currentSayText();
       if(!text) return false;
       bo.autoReadKey = key;
+      return speakKorean(text);
+    }
+    // 둘째가 오답노트 다시 풀기 문제에 들어오면 지문을 자동으로 1번 읽어 줘요(v1.0.3).
+    if(ui.tab === 'wrong' && ui.wrongRetry && !ui.wrongRetry.done && ui.wrongRetry.current){
+      const rt = ui.wrongRetry;
+      if(rt.childId !== 'child2' || rt.state !== 'pending') return false;
+      const key = 'wrong:' + rt.token + ':' + rt.idx;
+      if(rt.autoReadKey === key) return false;
+      const text = currentSayText();
+      if(!text) return false;
+      rt.autoReadKey = key;
       return speakKorean(text);
     }
   }catch(e){}
@@ -1076,7 +1164,8 @@ const ui = {
   aiBusy: false,
   aiModel: '',
   updaterBusy: false,
-  updaterMsg: ''
+  updaterMsg: '',
+  wrongRetry: null
 };
 
 /* ============ 7. 문제 은행 & 생성기 ============ */
@@ -2359,13 +2448,13 @@ function enRevealSlotHTML(word, pron){
   if(!w && !p) return '';
   return '<div class="en-reveal-slot" data-word="' + esc(w) + '" data-pron="' + esc(p) + '"></div>';
 }
-function revealEnSlot(slot){
+function revealEnSlot(slot, label){
   if(!slot || slot.classList.contains('show')) return;
   const word = slot.getAttribute('data-word') || '';
   const pron = slot.getAttribute('data-pron') || '';
   slot.innerHTML = (word ? '<span class="en-reveal-word">' + esc(word) + '</span>' : '') +
     (pron ? '<span class="en-pron q">[' + esc(pron) + ']</span>' : '') +
-    (word ? enSpeakBtnHTML(word, '듣기') : '');
+    (word ? enSpeakBtnHTML(word, label || '듣기') : '');
   slot.classList.add('show');
 }
 function genEnglishQFor(w, dir, pool){
@@ -3003,6 +3092,143 @@ function renderOptionsHTML(q, idPrefix){
   }).join('') + '</div>';
 }
 
+/* ============ 7-c. 오답노트 (v1.0.3) ============ */
+// 문제의 tag·과목 키로 오답노트 저장용 과목 값을 찾아요.
+function subjectKeyFromTag(tag){
+  const t = String(tag || '');
+  if(t.indexOf('AI') === 0) return 'ai';
+  if(t.indexOf('맞춤') === 0) return 'custom';
+  if(t.indexOf('수학') >= 0) return 'math';
+  if(t.indexOf('영어') >= 0) return 'english';
+  if(t.indexOf('국어') >= 0) return 'korean';
+  if(t.indexOf('한글') >= 0) return 'hangul';
+  if(t.indexOf('숫자') >= 0) return 'number';
+  if(t.indexOf('두뇌') >= 0) return 'brain';
+  return 'math';
+}
+// 문제 지문 읽어 주기용 텍스트(한국어 TTS). 영어 문제는 기존 say 처럼 한국어 지문만 읽어요.
+function questionSayText(q){
+  if(!q) return '';
+  if(q.say) return String(q.say);
+  try{
+    const tmp = document.createElement('div');
+    tmp.innerHTML = String(q.html || '');
+    const t = cleanSayText(elSayText(tmp));
+    if(t) return t;
+  }catch(e){}
+  return cleanSayText(String((q && q.html) || '').replace(/<[^>]*>/g, ' '));
+}
+// 영단어·한글 발음·방향(영→한 0 / 한→영 1)을 문제에서 꺼내요.
+function questionWordInfo(q){
+  let word = (q && q.en) ? String(q.en) : '';
+  let pron = (q && q.pron) ? String(q.pron) : '';
+  const enDir = (q && typeof q.enDir === 'number') ? q.enDir : null;
+  const html = String((q && q.html) || '');
+  if(!word){
+    const mw = html.match(/data-word="([^"]*)"/);
+    if(mw) word = mw[1].replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  }
+  if(!pron){
+    const mp = html.match(/en-reveal-slot[^>]*data-pron="([^"]*)"/);
+    if(mp) pron = mp[1].replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  }
+  return { word, pron, enDir };
+}
+// 실전 퀴즈·보스 레이드에서 틀린 문제를 해당 아이의 wrongNotes에 자동 저장해요.
+// 같은 문제(같은 지문 + 같은 정답)를 또 틀리면 새로 추가하지 않고 wrongCount만 늘려요.
+function addWrongNote(childId, q, pickedIdx, opts){
+  if(!q || !Array.isArray(q.options) || typeof q.options[q.answer] === 'undefined') return null;
+  const c = state.children && state.children[childId];
+  if(!c) return null;
+  if(!Array.isArray(c.wrongNotes)) c.wrongNotes = [];
+  const stem = String(q.html || '');
+  const correctText = String(q.options[q.answer]);
+  const now = Date.now();
+  const existing = c.wrongNotes.find(n => n && n.html === stem && Array.isArray(n.options) && String(n.options[n.answer]) === correctText);
+  if(existing){
+    existing.wrongCount = Math.max(1, Number(existing.wrongCount) || 1) + 1;
+    existing.lastWrong = now;
+    existing.picked = pickedIdx;
+    if(q.tip) existing.tip = String(q.tip);
+    save();
+    return existing;
+  }
+  const wi = questionWordInfo(q);
+  const note = {
+    id: uid(),
+    subject: (opts && opts.subject) || subjectKeyFromTag(q.tag || ''),
+    base: (opts && opts.base) || '',
+    tag: q.tag || '',
+    html: stem,
+    say: questionSayText(q),
+    options: q.options.map(o => String(o == null ? '' : o)),
+    answer: q.answer,
+    picked: (typeof pickedIdx === 'number') ? pickedIdx : -1,
+    tip: q.tip ? String(q.tip) : '',
+    word: wi.word,
+    pron: wi.pron,
+    enDir: wi.enDir,
+    bigOpt: !!q.bigOpt,
+    wrongCount: 1,
+    lastWrong: now,
+    created: now
+  };
+  c.wrongNotes.unshift(note);
+  if(c.wrongNotes.length > 200) c.wrongNotes.length = 200;
+  save();
+  return note;
+}
+function recordQuizWrong(childId, q, pickedIdx, qz){
+  let subject = subjectKeyFromTag(q && q.tag);
+  const base = (qz && qz.subjectKey) || subject;
+  if(qz && qz.fromAi) subject = 'ai';
+  else if(q && q.tag === '맞춤 문제') subject = 'custom';
+  else if(qz && qz.subjectKey) subject = qz.subjectKey;
+  return addWrongNote(childId, q, pickedIdx, { subject, base });
+}
+function recordBossWrong(childId, q, pickedIdx){
+  const subject = subjectKeyFromTag(q && q.tag);
+  return addWrongNote(childId, q, pickedIdx, { subject, base: subject });
+}
+function wrongCountOf(cid){
+  const c = state && state.children ? state.children[cid] : null;
+  return (c && Array.isArray(c.wrongNotes)) ? c.wrongNotes.length : 0;
+}
+function wrongSubjectMeta(n){
+  const key = (n && n.subject) || 'math';
+  const findSubj = k => {
+    for(const cid of ['child1','child2']){
+      const s = (SUBJECTS[cid] || []).find(x => x.key === k);
+      if(s) return s;
+    }
+    return null;
+  };
+  if(key === 'ai'){
+    const b = findSubj(n.base);
+    return { emoji:'✨', name:'AI 문제' + (b ? ' · ' + b.name : ''), color:'#5f3dc4' };
+  }
+  if(key === 'custom'){
+    const b = findSubj(n.base);
+    return { emoji:'📝', name:'맞춤 문제' + (b ? ' · ' + b.name : ''), color:'#b35c00' };
+  }
+  const s = findSubj(key);
+  if(s) return { emoji:s.emoji, name:s.name, color:s.color || '#5f3dc4' };
+  return { emoji:'📘', name:key, color:'#5f3dc4' };
+}
+function noteToQuestion(n){
+  return {
+    html: n.html || '',
+    options: (n.options || []).map(x => String(x == null ? '' : x)),
+    answer: n.answer,
+    tip: n.tip || '',
+    bigOpt: !!n.bigOpt,
+    en: n.word || '',
+    pron: n.pron || '',
+    enDir: n.enDir,
+    say: n.say || ''
+  };
+}
+
 /* ============ 8. 앱 로직 ============ */
 const App = {
   /* ---------- 공통 ---------- */
@@ -3012,6 +3238,7 @@ const App = {
     if(tab !== 'study') ui.studyQuiz = null;
     if(tab !== 'boss') ui.boss = null;
     if(tab !== 'rewards'){ ui.ladder = null; }
+    if(tab !== 'wrong') ui.wrongRetry = null;
     render();
   },
   closeModal(){ hideModal(); render(); },
@@ -3229,6 +3456,7 @@ const App = {
       const cbtn = document.getElementById('quiz-opt-' + q.answer);
       if(cbtn) cbtn.classList.add('correct');
       Sound.wrong();
+      recordQuizWrong(childId, q, i, qz);
       if(fb) fb.innerHTML = '<div class="feedback no"><span>아쉬워! 정답은 <b>' + esc(q.options[q.answer]) + '</b>' + (q.tip ? ' · ' + esc(q.tip) : '') + '</span><button class="btn btn-primary" onclick="App.quizAdvance()">다음 문제 ▶</button></div>';
     }
   },
@@ -3257,6 +3485,174 @@ const App = {
     Sound.win();
     confetti(70, { center:true });
     render();
+  },
+
+  /* ---------- 오답노트 (v1.0.3) ---------- */
+  openWrong(cid){
+    if(cid && state.children[cid]){ state.activeChild = cid; save(); }
+    Sound.click();
+    ui.wrongRetry = null;
+    ui.tab = 'wrong';
+    render();
+  },
+  setWrongChild(id){
+    if(state.activeChild === id) return;
+    state.activeChild = id; save();
+    ui.wrongRetry = null;
+    Sound.click(); render();
+  },
+  sayNote(id, el){
+    const c = getActive();
+    const n = (c.wrongNotes || []).find(x => x.id === id);
+    if(!n){ toast('읽어 줄 문제를 찾지 못했어요'); return false; }
+    if(el && el.classList){
+      el.classList.remove('playing'); void el.offsetWidth; el.classList.add('playing');
+      setTimeout(function(){ try{ el.classList.remove('playing'); }catch(e){} }, 550);
+    }
+    const text = n.say || questionSayText(noteToQuestion(n));
+    if(!text){ toast('읽어 줄 지문이 없어요'); return false; }
+    const ok = speakKorean(text);
+    if(!ok) toast('이 기기에서는 읽어 주기를 재생할 수 없어요');
+    return ok;
+  },
+  wrongStartAll(){
+    const cid = state.activeChild;
+    const c = state.children[cid];
+    const list = (c && Array.isArray(c.wrongNotes)) ? c.wrongNotes.slice() : [];
+    if(!list.length){ toast('다시 풀 오답이 없어요!'); return; }
+    Sound.ensure(); Sound.click();
+    ui.wrongRetry = {
+      childId: cid, ids: list.map(n => n.id), idx: 0,
+      state: 'pending', picked: null, bonus: false,
+      cleared: 0, earnedStars: 0, done: null, token: uid(),
+      current: JSON.parse(JSON.stringify(list[0]))
+    };
+    ui.tab = 'wrong';
+    render();
+  },
+  wrongStartOne(id){
+    const cid = state.activeChild;
+    const c = state.children[cid];
+    const list = (c && Array.isArray(c.wrongNotes)) ? c.wrongNotes : [];
+    const n = list.find(x => x.id === id);
+    if(!n){ toast('오답을 찾을 수 없어요'); return; }
+    Sound.ensure(); Sound.click();
+    ui.wrongRetry = {
+      childId: cid, ids: [id], idx: 0,
+      state: 'pending', picked: null, bonus: false,
+      cleared: 0, earnedStars: 0, done: null, token: uid(),
+      current: JSON.parse(JSON.stringify(n))
+    };
+    ui.tab = 'wrong';
+    render();
+  },
+  wrongExit(){
+    ui.wrongRetry = null;
+    Sound.click(); render();
+  },
+  wrongPick(i){
+    const rt = ui.wrongRetry;
+    if(!rt || rt.done || rt.state !== 'pending' || !rt.current) return;
+    const n = rt.current;
+    const cid = rt.childId;
+    const c = state.children[cid];
+    if(!c) return;
+    if(i === n.answer){
+      rt.state = 'correct';
+      rt.picked = i;
+      if(Array.isArray(c.wrongNotes)) c.wrongNotes = c.wrongNotes.filter(x => x.id !== n.id);
+      c.wrongClearCount = (Number(c.wrongClearCount) || 0) + 1;
+      const bonus = (c.wrongClearCount % 3 === 0);
+      if(bonus) c.stars = (Number(c.stars) || 0) + 1;
+      rt.bonus = bonus;
+      rt.earnedStars = (Number(rt.earnedStars) || 0) + (bonus ? 1 : 0);
+      rt.cleared = (Number(rt.cleared) || 0) + 1;
+      const sm = wrongSubjectMeta(n);
+      addHistory({
+        childId: cid, type:'wrong',
+        label:'📝 오답노트 정복! (' + sm.name + ')',
+        detail:'틀린 문제 졸업 · 정복 누적 ' + c.wrongClearCount + '문제' + (bonus ? ' · 3문제 정복 보너스 별 +1' : ''),
+        stars: bonus ? 1 : 0
+      });
+      Sound.ensure(); Sound.correct(); Sound.star();
+      confetti(18, { center:true });
+      floatStar('⭐', window.innerWidth / 2, window.innerHeight / 2);
+      render();
+    } else {
+      rt.state = 'wrong';
+      rt.picked = i;
+      rt.bonus = false;
+      const live = Array.isArray(c.wrongNotes) ? c.wrongNotes.find(x => x.id === n.id) : null;
+      if(live){
+        live.wrongCount = Math.max(1, Number(live.wrongCount) || 1) + 1;
+        live.lastWrong = Date.now();
+        live.picked = i;
+      }
+      n.wrongCount = Math.max(1, Number(n.wrongCount) || 1) + 1;
+      save();
+      Sound.ensure(); Sound.wrong();
+      render();
+    }
+  },
+  wrongNext(){
+    const rt = ui.wrongRetry;
+    if(!rt || rt.done) return;
+    rt.picked = null; rt.bonus = false; rt.state = 'pending';
+    rt.idx++;
+    const c = state.children[rt.childId];
+    while(c && rt.idx < rt.ids.length){
+      const live = (c.wrongNotes || []).find(x => x.id === rt.ids[rt.idx]);
+      if(live){
+        rt.current = JSON.parse(JSON.stringify(live));
+        Sound.click(); render(); return;
+      }
+      rt.idx++;
+    }
+    rt.done = {
+      total: rt.ids.length,
+      cleared: Number(rt.cleared) || 0,
+      wrong: rt.ids.length - (Number(rt.cleared) || 0),
+      earnedStars: Number(rt.earnedStars) || 0
+    };
+    rt.current = null;
+    Sound.win(); confetti(70, { center:true });
+    render();
+  },
+  askDeleteWrong(id){
+    const c = getActive();
+    const n = (c.wrongNotes || []).find(x => x.id === id);
+    if(!n) return;
+    showModal(
+      '<div class="modal-emoji">🗑️</div>' +
+      '<div class="modal-title">오답노트에서 삭제할까요?</div>' +
+      '<div class="modal-text">이 문제를 오답노트에서 지워요.<br>다시 풀어서 맞히고 졸업하는 것과는 달리 <b>별 보너스는 지급되지 않아요.</b></div>' +
+      '<div class="modal-actions"><button class="btn btn-ghost" onclick="App.closeModal()">취소</button><button class="btn btn-danger" onclick="App.doDeleteWrong(\'' + id + '\')">삭제하기</button></div>'
+    );
+  },
+  doDeleteWrong(id){
+    const c = getActive();
+    if(c && Array.isArray(c.wrongNotes)) c.wrongNotes = c.wrongNotes.filter(x => x.id !== id);
+    save(); hideModal();
+    Sound.click(); toast('오답노트에서 삭제했어요'); render();
+  },
+  askClearWrong(cid){
+    const c = state.children[cid];
+    const n = wrongCountOf(cid);
+    if(!c || !n){ toast('비울 오답노트가 없어요'); return; }
+    showModal(
+      '<div class="modal-emoji">📝</div>' +
+      '<div class="modal-title">오답노트를 모두 비울까요?</div>' +
+      '<div class="modal-text"><b>' + esc(c.name) + '</b>의 남은 오답 <b>' + n + '개</b>가 모두 삭제돼요.<br>지금까지 정복한 기록(' + (Number(c.wrongClearCount) || 0) + '문제)은 그대로 남아요.</div>' +
+      '<div class="modal-actions"><button class="btn btn-ghost" onclick="App.closeModal()">취소</button><button class="btn btn-danger" onclick="App.doClearWrong(\'' + cid + '\')">전체 비우기</button></div>'
+    );
+  },
+  doClearWrong(cid){
+    const c = state.children[cid];
+    if(!c){ hideModal(); return; }
+    c.wrongNotes = [];
+    save(); hideModal();
+    if(ui.wrongRetry && ui.wrongRetry.childId === cid) ui.wrongRetry = null;
+    Sound.click(); toast(c.name + '의 오답노트를 비웠어요'); render();
   },
 
   /* ---------- 협동 보스 ---------- */
@@ -3324,6 +3720,7 @@ const App = {
       const cbtn = document.getElementById('boss-opt-' + q.answer);
       if(cbtn) cbtn.classList.add('correct');
       Sound.wrong();
+      recordBossWrong(bo.turn, q, i);
       if(fb) fb.innerHTML = '<div class="feedback no"><span>빗나갔다! 정답은 <b>' + esc(q.options[q.answer]) + '</b></span><button class="btn btn-primary" onclick="App.bossNextTurn()">다음 ▶</button></div>';
     }
   },
@@ -3988,7 +4385,7 @@ const App = {
       if(!parsed) { hideModal(); return; }
       state = normalizeState(parsed);
       save(); hideModal();
-      ui.studyQuiz = null; ui.boss = null; ui.ladder = null;
+      ui.studyQuiz = null; ui.boss = null; ui.ladder = null; ui.wrongRetry = null;
       Sound.star(); toast('백업을 불러왔어요! 💾'); render();
     }catch(e){ hideModal(); toast('불러오기에 실패했어요'); }
   },
@@ -4005,7 +4402,7 @@ const App = {
     state = defaultState();
     state.parentPin = pin; state.soundOn = sound;
     save(); hideModal();
-    ui.studyQuiz = null; ui.boss = null; ui.ladder = null; ui.wheelRot = 0;
+    ui.studyQuiz = null; ui.boss = null; ui.ladder = null; ui.wheelRot = 0; ui.wrongRetry = null;
     Sound.click(); toast('모든 데이터를 초기화했어요'); render();
   }
 };
@@ -4238,12 +4635,21 @@ function render(){
   else if(ui.tab === 'boss') html = renderBoss();
   else if(ui.tab === 'rewards') html = renderRewards();
   else if(ui.tab === 'history') html = renderHistory();
+  else if(ui.tab === 'wrong') html = renderWrongNotes();
   else if(ui.tab === 'parent') html = renderParent();
   view.innerHTML = html;
   // 후처리
   if(ui.tab === 'rewards' && ui.rewardTab === 'wheel'){ drawWheel(); }
   if(ui.tab === 'rewards' && ui.rewardTab === 'ladder'){ /* SVG는 인라인 생성 */ }
   if(ui.tab === 'parent' && !ui.parentOk){ updatePinUI(); }
+  // 오답노트(v1.0.3): 목록과 답을 확인한 뒤에는 영단어·한글 발음·듣기 버튼을 보여 줘요(아직 안 풀었을 땐 스포일러 방지).
+  if(ui.tab === 'wrong'){
+    const rt = ui.wrongRetry;
+    const showEn = !rt || rt.done || rt.state !== 'pending';
+    if(showEn){
+      Array.prototype.forEach.call(document.querySelectorAll('#view .en-reveal-slot'), function(sl){ revealEnSlot(sl, '발음 듣기'); });
+    }
+  }
   // 1단계 영어 카드에 들어오거나 카드를 넘길 때 자동으로 1번 발음을 들려줘요(상단 스피커가 켜져 있을 때만).
   if(ui.tab === 'study' && ui.studyQuiz){ autoSpeakStep1(ui.studyQuiz); }
   // 둘째가 문제·예습 화면에 들어오거나 다음으로 넘어가면 지문을 자동으로 1번 읽어 줘요(상단 스피커가 켜져 있을 때만).
@@ -4257,6 +4663,7 @@ function profileCardHTML(cid){
   const doneCount = subj.filter(s => c.today[s.key]).length;
   const wp = wishPrice();
   const pct = Math.min(100, Math.round((c.stars / wp) * 100));
+  const wnCount = wrongCountOf(cid);
   const dots = subj.map(s => '<span class="qdot' + (c.today[s.key] ? ' on' : '') + '"></span>').join('');
   return '<div class="profile-card c' + (cid === 'child1' ? '1' : '2') + (state.activeChild === cid ? ' active' : '') + '" onclick="App.selectChild(\'' + cid + '\')" role="button" tabindex="0" aria-label="' + esc(c.name) + ' 프로필 선택">' +
     (state.activeChild === cid ? '<div class="active-badge">공부 중 ✏️</div>' : '') +
@@ -4266,6 +4673,7 @@ function profileCardHTML(cid){
     '</div>' +
     '<div class="stars-big"><span class="star-ico">⭐</span>' + c.stars + '<span class="unit">개</span></div>' +
     '<div class="today-line">오늘 공부 <b>' + doneCount + '/' + subj.length + '</b><span class="qdots">' + dots + '</span></div>' +
+    '<div class="profile-wrong-row"><button type="button" class="wn-chip' + (wnCount > 0 ? ' has' : '') + '" onclick="event.stopPropagation();App.openWrong(\'' + cid + '\')" title="틀린 문제 다시 풀기">📝 오답노트 <b>' + wnCount + '개</b></button></div>' +
     '<div class="wish-label"><span>🌟 소원권까지</span><span>' + (c.stars >= wp ? '도착! 받을 수 있어 🎉' : (wp - c.stars) + '개 남음') + '</span></div>' +
     '<div class="wish-bar"><div class="wish-fill' + (c.stars >= wp ? ' full' : '') + '" style="width:' + pct + '%"></div></div>' +
   '</div>';
@@ -4277,6 +4685,7 @@ function renderHome(){
   const reward = Math.max(0, Number(state.settings.questReward) || 0);
   const wp = wishPrice();
   const doneCount = subj.filter(s => c.today[s.key]).length;
+  const wnCount = wrongCountOf(cid);
   const d = new Date();
   const weekdays = ['일','월','화','수','목','금','토'];
   const dateText = (d.getMonth()+1) + '월 ' + d.getDate() + '일 ' + weekdays[d.getDay()] + '요일';
@@ -4312,6 +4721,7 @@ function renderHome(){
     '</div>' +
     '<div class="teaser-grid">' +
       '<button class="teaser boss" onclick="App.go(\'boss\')"><span class="t-emoji">🐲</span><span><div class="t-title">협동 보스 레이드</div><div class="t-desc">둘이 힘을 합쳐 보스를 물리쳐요!</div></span></button>' +
+      '<button class="teaser wrong" onclick="App.go(\'wrong\')"><span class="t-emoji">📝</span><span><div class="t-title">오답노트 <span class="t-badge">' + wnCount + '개</span></div><div class="t-desc">' + (wnCount > 0 ? '틀린 문제를 다시 풀고 졸업해요!' : '틀린 문제가 생기면 여기에 모여요') + '</div></span></button>' +
       '<button class="teaser reward" onclick="App.go(\'rewards\')"><span class="t-emoji">🎁</span><span><div class="t-title">별 상점 · 룰렛 · 사다리</div><div class="t-desc">모은 별로 갖고 싶은 보상을!</div></span></button>' +
     '</div>' +
   '</div>' +
@@ -4483,6 +4893,121 @@ function renderQuizScreen(qz){
     '<div id="quizFeedback" class="feedback"></div>' +
   '</div>';
 }
+
+/* ---------- 오답노트 화면 (v1.0.3) ---------- */
+function wnItemHTML(n){
+  const sm = wrongSubjectMeta(n);
+  const hasSlotOrAsk = /en-ask-row|en-reveal-slot/.test(n.html || '');
+  const wc = Math.max(1, Number(n.wrongCount) || 1);
+  return '<div class="wn-item" id="wn-item-' + esc(n.id) + '">' +
+    '<div class="wn-head">' +
+      '<span class="wn-badge" style="background:' + sm.color + '1a;border-color:' + sm.color + '55;color:' + sm.color + '">' + sm.emoji + ' ' + esc(sm.name) + '</span>' +
+      '<span class="wn-count">' + (wc > 1 ? '❌ ' + wc + '번 틀림' : '❌ 1번 틀림') + '</span>' +
+      '<span class="wn-date">최근 ' + esc(fmtTime(n.lastWrong)) + '</span>' +
+    '</div>' +
+    '<div class="wn-stem">' + (n.html || esc(n.say || '')) + '</div>' +
+    (n.word && (n.pron || n.word) && !hasSlotOrAsk ? '<div class="en-ask-row">' + enPronTagHTML(n.pron, 'q') + enSpeakBtnHTML(n.word, '발음 듣기') + '</div>' : '') +
+    (n.tip ? '<div class="wn-tip">💡 ' + esc(n.tip) + '</div>' : '') +
+    '<div class="wn-actions">' +
+      '<button type="button" class="speak-btn ko wn-say" onclick="App.sayNote(\'' + esc(n.id) + '\',this)">🔊 읽어 주기</button>' +
+      '<button type="button" class="btn btn-primary btn-sm" onclick="App.wrongStartOne(\'' + esc(n.id) + '\')">다시 풀기 ▶</button>' +
+      '<button type="button" class="btn btn-danger btn-sm" onclick="App.askDeleteWrong(\'' + esc(n.id) + '\')">삭제</button>' +
+    '</div>' +
+  '</div>';
+}
+function renderWrongNotes(){
+  if(ui.wrongRetry) return renderWrongRetry();
+  const cid = state.activeChild;
+  const c = state.children[cid];
+  const list = Array.isArray(c.wrongNotes) ? c.wrongNotes : [];
+  const cleared = Number(c.wrongClearCount) || 0;
+  const until = 3 - (cleared % 3);
+  const rows = list.map(n => wnItemHTML(n)).join('');
+  return '<div class="quiz-wrap wn-wrap">' +
+    '<div class="quiz-top">' +
+      '<button class="btn btn-ghost btn-sm" onclick="App.go(\'study\')">← 오늘의 공부</button>' +
+      '<div class="quiz-title">📝 오답노트 <span class="level-chip sm" style="background:#fff0f6;border-color:#ffc9e0;color:#b02a5b">' + c.emoji + ' ' + esc(c.name) + '</span></div>' +
+      '<button class="btn btn-pink btn-sm" id="wrongAllBtn" onclick="App.wrongStartAll()" ' + (list.length ? '' : 'disabled') + '>🔥 오답 전체 다시 풀기 (' + list.length + '문제)</button>' +
+    '</div>' +
+    childSwitchHTML('setWrongChild') +
+    '<div class="wn-summary">' +
+      '<div class="wn-sum"><span>남은 오답</span><b>' + list.length + '개</b></div>' +
+      '<div class="wn-sum"><span>지금까지 정복</span><b>' + cleared + '문제</b></div>' +
+      '<div class="wn-sum"><span>🎁 3문제 정복마다 +1⭐</span><b>다음 보너스까지 ' + until + '문제</b></div>' +
+    '</div>' +
+    '<div class="study-hint" style="margin-top:14px;display:block"><span>💡 실전 퀴즈·보스 레이드에서 틀린 문제가 자동으로 모여요. <b>다시 풀기</b>에서 맞히면 오답노트에서 졸업! 3문제를 정복할 때마다 보너스 별 <b>+1개</b>!</span></div>' +
+    (rows
+      ? '<div class="wn-list">' + rows + '</div>'
+      : '<div class="card empty"><span class="e-emoji">📝</span>' + esc(c.name) + '의 오답노트가 비어 있어요!<br><span style="font-size:15px">틀린 문제가 생기면 여기에 자동으로 모여요.</span><br><button class="btn btn-primary" style="margin-top:16px" onclick="App.go(\'study\')">📚 오늘의 공부 시작</button></div>') +
+  '</div>';
+}
+function renderWrongRetry(){
+  const rt = ui.wrongRetry;
+  const child = state.children[rt.childId];
+  if(!child){ ui.wrongRetry = null; return renderWrongNotes(); }
+  if(rt.done){
+    const d = rt.done;
+    const left = wrongCountOf(rt.childId);
+    return '<div class="quiz-wrap"><div class="card result-card">' +
+      '<div class="result-emoji">' + (d.cleared > 0 ? '🎉' : '💪') + '</div>' +
+      '<div class="result-title">오답노트 다시 풀기 완료!</div>' +
+      '<div class="result-sub">' + child.emoji + ' ' + esc(child.name) + ' · ' + d.total + '문제 중 <b>' + d.cleared + '문제 정복</b>' + (d.wrong > 0 ? ' · ' + d.wrong + '문제는 오답노트에 남아 있어요' : ' · 모두 졸업했어요!') + '</div>' +
+      (d.earnedStars > 0 ? '<div class="result-stars">⭐ +' + d.earnedStars + '개 보너스!</div>' : '') +
+      '<div class="result-sub" style="margin-top:12px">지금까지 정복한 오답 <b>' + (Number(child.wrongClearCount) || 0) + '문제</b> · 남은 오답 <b>' + left + '개</b></div>' +
+      '<div class="result-actions">' +
+        '<button class="btn btn-primary" onclick="App.wrongExit()">📝 오답노트로</button>' +
+        (left > 0 ? '<button class="btn btn-pink" onclick="App.wrongStartAll()">🔥 한 번 더 풀기</button>' : '') +
+        '<button class="btn btn-ghost" onclick="App.go(\'home\')">🏠 홈으로</button>' +
+      '</div>' +
+    '</div></div>';
+  }
+  const n = rt.current;
+  if(!n){ ui.wrongRetry = null; return renderWrongNotes(); }
+  const sm = wrongSubjectMeta(n);
+  const q = noteToQuestion(n);
+  const opts = q.options;
+  const total = rt.ids.length, num = rt.idx + 1;
+  const dots = rt.ids.map((_, i) => '<div class="dot' + (i < rt.idx ? ' done' : (i === rt.idx ? ' now' : '')) + '"></div>').join('');
+  const cols = optionCols(q);
+  const maxLen = Math.max.apply(null, opts.map(o => Array.from(String(o)).length));
+  const big = q.bigOpt ? maxLen <= 5 : maxLen <= 2;
+  const pending = rt.state === 'pending';
+  const optBtns = opts.map((o, i) => {
+    let cls = 'opt' + (big ? ' big' : '');
+    if(!pending){
+      if(i === n.answer) cls += ' correct';
+      else if(i === rt.picked) cls += ' wrong';
+      else cls += ' disabled';
+    }
+    return '<button type="button" class="' + cls + '" id="wrong-opt-' + i + '" ' + (pending ? 'onclick="App.wrongPick(' + i + ')"' : 'disabled') + '>' + esc(o) + '</button>';
+  }).join('');
+  let fb = '';
+  if(rt.state === 'correct'){
+    const isLast = rt.idx + 1 >= rt.ids.length;
+    const untilNext = 3 - ((Number(child.wrongClearCount) || 0) % 3);
+    fb = '<div class="feedback ok wn-feedback"><span>정복 완료! 오답노트에서 졸업했어요 🎉</span>' +
+      (rt.bonus ? '<span class="wn-bonus">🎁 3문제 정복 보너스 별 +1개!</span>' : '<span class="wn-nextinfo">다음 보너스까지 ' + untilNext + '문제</span>') +
+      '<button class="btn btn-primary" onclick="App.wrongNext()">' + (isLast ? '결과 보기 ▶' : '다음 문제 ▶') + '</button></div>';
+  } else if(rt.state === 'wrong'){
+    const isLast = rt.idx + 1 >= rt.ids.length;
+    fb = '<div class="feedback no wn-feedback"><span>아쉬워! 정답은 <b>' + esc(opts[n.answer]) + '</b>' + (n.tip ? ' · ' + esc(n.tip) : '') + ' · 오답노트에 남겨 둘게요</span>' +
+      '<button class="btn btn-primary" onclick="App.wrongNext()">' + (isLast ? '결과 보기 ▶' : '다음 문제 ▶') + '</button></div>';
+  }
+  return '<div class="quiz-wrap">' +
+    '<div class="quiz-top">' +
+      '<button class="btn btn-ghost btn-sm" onclick="App.wrongExit()">← 오답노트로</button>' +
+      '<div class="quiz-title">📝 오답노트 다시 풀기 · ' + child.emoji + ' ' + esc(child.name) + ' <span class="level-chip sm" style="background:#fff0f6;border-color:#ffc9e0;color:#b02a5b">' + sm.emoji + ' ' + esc(sm.name) + '</span></div>' +
+      '<div class="dots">' + dots + '</div>' +
+    '</div>' +
+    '<div class="q-card">' +
+      '<div class="q-tag">' + sm.emoji + ' ' + esc(sm.name) + ' · 오답 복습 ' + num + ' / ' + total + (Number(n.wrongCount) > 1 ? ' · ' + Number(n.wrongCount) + '번 틀린 문제' : '') + '</div>' +
+      n.html +
+    '</div>' +
+    sayBtnHTML('읽어 주기') +
+    '<div class="opt-grid cols' + cols + '" id="wrong">' + optBtns + '</div>' +
+    '<div id="wrongFeedback">' + fb + '</div>' +
+  '</div>';
+}
 function renderStudy(){
   const qz = ui.studyQuiz;
   if(qz){
@@ -4495,7 +5020,11 @@ function renderStudy(){
   const reward = Math.max(0, Number(state.settings.questReward) || 0);
   const doneCount = subj.filter(s => c.today[s.key]).length;
   const lv = levelInfo(cid, childLevel(cid));
-  return '<div class="section-title" style="margin-top:4px">📚 오늘의 공부 <small>' + esc(c.name) + '의 오늘 퀘스트 ' + doneCount + '/3 완료 · 🧭 ' + esc(lv.name) + ' 단계</small></div>' +
+  const wnCount = wrongCountOf(cid);
+  return '<div class="section-title-row" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:4px">' +
+      '<div class="section-title" style="margin:0">📚 오늘의 공부 <small>' + esc(c.name) + '의 오늘 퀘스트 ' + doneCount + '/3 완료 · 🧭 ' + esc(lv.name) + ' 단계</small></div>' +
+      '<button class="btn btn-pink btn-sm" id="studyWrongTop" onclick="App.go(\'wrong\')">📝 오답노트 <span class="wn-badge-num">' + wnCount + '개</span></button>' +
+    '</div>' +
     childSwitchHTML('setStudyChild') +
     '<div class="study-hint" style="margin-top:16px">💡 과목을 누르면 <b>1단계 보기 → 2단계 연습 → 3단계 실전 5문제</b> 순서로 진행해요. 다 풀면 별 <b>+' + reward + '개</b>! ' +
       (cid === 'child2' ? '틀려도 한 번 더 해볼 수 있어요 😊' : '틀린 문제는 정답과 설명을 꼭 확인해요!') + '</div>' +
@@ -4510,7 +5039,10 @@ function renderStudy(){
         '<button class="btn ' + (done ? 'btn-ghost' : 'btn-primary') + ' btn-lg btn-block" style="margin-top:10px" onclick="App.startQuest(\'' + cid + '\',\'' + s.key + '\')">' + (done ? '한 번 더 연습하기' : '시작하기 ▶') + '</button>' +
         '<button class="btn btn-ghost btn-sm btn-block" style="margin-top:8px" title="AI가 예습 카드와 문제를 새로 만들어요 (부모 모드에서 Gemini 키 필요)" onclick="App.aiOpenModal(\'' + cid + '\',\'' + s.key + '\')">✨ AI로 새 문제 만들기</button>' +
       '</div>';
-    }).join('') + '</div>';
+    }).join('') + '</div>' +
+    '<div style="text-align:center;margin-top:20px">' +
+      '<button class="btn ' + (wnCount > 0 ? 'btn-pink' : 'btn-ghost') + '" id="studyWrongBottom" onclick="App.go(\'wrong\')">📝 오답노트 (' + wnCount + '개) — 틀린 문제 다시 풀기</button>' +
+    '</div>';
 }
 
 /* ---------- 협동 보스 ---------- */
@@ -4994,7 +5526,7 @@ function renderParentChildren(){
         '<button class="btn btn-ghost btn-sm" onclick="App.adjustStars(\'' + cid + '\',10)">+10</button>' +
         '<span class="lbl">직접 입력</span><input class="inp tiny" id="setStars-' + cid + '" type="number" min="0" value="' + c.stars + '"><button class="btn btn-primary btn-sm" onclick="App.setStars(\'' + cid + '\')">맞추기</button>' +
       '</div>' +
-      '<div class="p-row" style="margin-top:12px"><span class="lbl">오늘 공부 완료 ' + Object.keys(c.today).length + '과목 · 오늘 모은 이용 시간 ' + Object.values(c.minutes || {}).reduce((a, b) => a + (Number(b) || 0), 0) + '분 · 소원권 ' + (Number(c.wishTickets) || 0) + '장 · 쿠폰 ' + (c.coupons || []).length + '장</span>' +
+      '<div class="p-row" style="margin-top:12px"><span class="lbl">오늘 공부 완료 ' + Object.keys(c.today).length + '과목 · 오늘 모은 이용 시간 ' + Object.values(c.minutes || {}).reduce((a, b) => a + (Number(b) || 0), 0) + '분 · 소원권 ' + (Number(c.wishTickets) || 0) + '장 · 쿠폰 ' + (c.coupons || []).length + '장 · 오답노트 ' + wrongCountOf(cid) + '개</span>' +
         '<button class="btn btn-ghost btn-sm" onclick="App.resetToday(\'' + cid + '\')">오늘 공부 기록 초기화</button></div>' +
     '</div>';
   }).join('');
@@ -5127,6 +5659,18 @@ function renderParentBackup(){
       '<button class="btn btn-mint" onclick="App.exportJSON()">📤 JSON 내보내기 (백업)</button>' +
       '<label class="btn btn-primary" style="cursor:pointer">📥 JSON 불러오기 (복구)<input type="file" accept=".json,application/json" style="display:none" onchange="App.importJSON(event)"></label>' +
     '</div>' +
+  '</div>' +
+  '<div class="psection">' +
+    '<h3>📝 오답노트 관리 <small>아이별로 남은 오답을 한 번에 비울 수 있어요</small></h3>' +
+    '<div class="info-tip">실전 퀴즈·보스 레이드에서 틀린 문제가 자동으로 저장되고, 오답노트에서 다시 풀어 맞히면 졸업해요. 3문제 정복할 때마다 보너스 별 +1개! 전체 비우기는 남은 오답만 지우고 지금까지 정복한 기록은 유지해요.</div>' +
+    '<div class="edit-list">' + ['child1','child2'].map(cid => {
+      const c = state.children[cid];
+      const wn = wrongCountOf(cid);
+      const cl = Number(c.wrongClearCount) || 0;
+      return '<div class="edit-row"><span class="lbl" style="font-size:15px;font-weight:900">' + c.emoji + ' ' + esc(c.name) + '</span>' +
+        '<span class="lbl">남은 오답 <b>' + wn + '개</b> · 지금까지 정복 ' + cl + '문제</span>' +
+        '<button class="btn btn-danger btn-sm" onclick="App.askClearWrong(\'' + cid + '\')" ' + (wn ? '' : 'disabled') + '>오답노트 전체 비우기</button></div>';
+    }).join('') + '</div>' +
   '</div>' +
   '<div class="psection" style="border-color:#ffc9c9">' +
     '<h3>⚠️ 전체 데이터 초기화</h3>' +
