@@ -319,6 +319,14 @@ input,select{font-family:inherit}
 .big-star-num{font-size:30px;font-weight:900;color:#8a6400;min-width:84px;text-align:center;background:#fff8db;border-radius:14px;padding:4px 10px;border:2px solid #ffe58a}
 .info-tip{background:#eef4ff;border:2px dashed #bcd0ff;border-radius:16px;padding:12px 14px;color:#2f5aa8;font-weight:700;font-size:14px;line-height:1.5;margin-bottom:14px}
 .backup-row{display:flex;gap:10px;flex-wrap:wrap}
+/* 앱 안 자동 업데이트 (v1.0.1) */
+.upd-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.upd-chip{display:inline-block;font-weight:900;font-size:13.5px;padding:4px 12px;border-radius:999px;border:2px solid;white-space:nowrap}
+.upd-chip.upd{background:#e6fcf5;border-color:#96f2d7;color:#0b6a4d}
+.upd-chip.basic{background:#eef1ff;border-color:#cdd6fb;color:#5f3dc4}
+.upd-msg{margin-top:8px;background:#f8f9ff;border:2px solid #e3e8ff;border-radius:14px;padding:8px 12px;font-weight:800;font-size:14.5px;color:#3b3a62;word-break:keep-all;line-height:1.5}
+.upd-msg.bad{background:#fff5f5;border-color:#ffc9c9;color:#c92a2a}
+.upd-msg a{color:#4c3bbd;font-weight:900}
 
 /* ---------- modal / toast / confetti ---------- */
 .modal-backdrop{position:fixed;inset:0;background:rgba(35,30,70,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:200;padding:18px;animation:fadeIn .2s}
@@ -346,6 +354,7 @@ input,select{font-family:inherit}
 @keyframes dmgUp{0%{transform:translate(-50%,10px) scale(.5);opacity:0}18%{transform:translate(-50%,0) scale(1.25);opacity:1}100%{transform:translate(-50%,-90px) scale(1);opacity:0}}
 @keyframes hitBurst{0%{transform:translate(-50%,0) scale(.4);opacity:0}30%{opacity:1;transform:translate(-50%,-10px) scale(1.2)}100%{transform:translate(-50%,-40px) scale(1);opacity:0}}
 @keyframes floatStar{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-60px) scale(1.6);opacity:0}}
+@keyframes speakPulse{0%{transform:scale(1)}35%{transform:scale(1.1)}100%{transform:scale(1)}}
 .float-star{position:fixed;font-size:38px;z-index:260;pointer-events:none;animation:floatStar .9s ease-out forwards}
 
 /* ---------- 3단계 예습 + 학습 단계(레벨) + AI ---------- */
@@ -381,6 +390,24 @@ input,select{font-family:inherit}
 .pv-card-sentence{font-size:38px;font-weight:900;line-height:1.5;word-break:keep-all;color:#2b2a4c}
 .pv-card-example{margin-top:12px;background:rgba(255,255,255,.75);border:2px dashed #bcd0ff;border-radius:18px;padding:12px 18px;font-weight:800;font-size:17px;color:#274b8f;line-height:1.6;max-width:680px;word-break:keep-all}
 .pv-card-tip{margin-top:12px;background:#fff8db;border:2px solid #ffe58a;border-radius:14px;padding:9px 16px;font-weight:800;font-size:15.5px;color:#7a5200;line-height:1.5;max-width:680px;word-break:keep-all}
+/* 영단어 한글 발음 + 🔊 듣기 버튼 (v1.0.1) */
+.pv-card-pron{font-size:44px;font-weight:900;color:#c2410c;background:#fff4e6;border:3px solid #ffd8a8;border-radius:20px;padding:4px 24px;margin-top:10px;letter-spacing:-.5px;line-height:1.3;box-shadow:0 4px 0 #ffe2c2}
+.pv-card-actions{margin:12px 0 4px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.speak-btn{border:none;border-radius:999px;padding:12px 22px;font-size:19px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,#4dabf7,#2f7de1);color:#fff;box-shadow:0 4px 0 #1f5fb8;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .08s,box-shadow .08s,filter .15s;font-family:inherit;white-space:nowrap;line-height:1.2}
+.speak-btn:hover{filter:brightness(1.05)}
+.speak-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1f5fb8}
+.speak-btn.big{font-size:22px;padding:14px 30px}
+.speak-btn.playing{animation:speakPulse .5s}
+.speak-btn.ko{background:linear-gradient(135deg,#3ed6a8,#12b886);box-shadow:0 4px 0 #0a8c66}
+.speak-btn.ko:active{box-shadow:0 1px 0 #0a8c66}
+.say-bar{display:flex;justify-content:center;margin:-8px 0 14px}
+.en-pron{display:inline-block;font-weight:900;color:#c2410c;background:#fff4e6;border:3px solid #ffd8a8;border-radius:16px;padding:3px 16px;font-size:36px;line-height:1.3;letter-spacing:-.5px;box-shadow:0 3px 0 #ffe2c2}
+.en-pron.back{font-size:34px;margin-top:10px}
+.en-pron.q{font-size:32px}
+.en-ask-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.en-reveal-slot{display:none;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.en-reveal-slot.show{display:flex;animation:fadeIn .25s}
+.en-reveal-word{font-size:40px;font-weight:900;color:#2f5aa8;letter-spacing:1px;line-height:1.2}
 .pv-principle{font-size:19.5px;font-weight:900;line-height:1.55;word-break:keep-all;max-width:680px}
 .pv-examples{display:flex;flex-direction:column;gap:8px;margin-top:14px;width:100%;max-width:640px}
 .pv-ex{background:rgba(255,255,255,.82);border:2px solid #dbe4ff;border-radius:16px;padding:10px 16px;font-weight:900;font-size:18.5px;color:#274b8f;line-height:1.4;word-break:keep-all}
@@ -390,11 +417,11 @@ input,select{font-family:inherit}
 .pv-jamo-res{background:#d3f9d8;border-radius:16px;padding:2px 16px;color:#0b6b43}
 .pv-nav{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
 .pv-practice-note{text-align:center;font-weight:800;color:#12b886;font-size:14.5px;margin-bottom:12px}
-.pv-flip-hint{position:absolute;bottom:18px;left:0;right:0;font-weight:800;color:#7d8ac4;font-size:14.5px}
+.pv-flip-hint{margin-top:14px;font-weight:800;color:#7d8ac4;font-size:14.5px}
 .pv-flip-sub{font-size:20px;font-weight:900;color:#66658a;margin-top:8px}
 .pv-flip-guide{text-align:center;font-weight:800;color:#66658a;font-size:15px;margin-top:4px}
 .flip-stage{max-width:640px;margin:0 auto 16px;perspective:1200px}
-.flip-card{position:relative;width:100%;min-height:290px;cursor:pointer;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.3,1.1);border:none;background:transparent;padding:0;display:block;font-family:inherit;text-align:center}
+.flip-card{position:relative;width:100%;min-height:350px;cursor:pointer;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.3,1.1);border:none;background:transparent;padding:0;display:block;font-family:inherit;text-align:center}
 .flip-card.flipped{transform:rotateY(180deg)}
 .flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:30px;border:3px solid #eef1ff;box-shadow:0 10px 30px rgba(88,90,170,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px}
 .flip-front{background:linear-gradient(160deg,#eef6ff,#fff)}
@@ -437,6 +464,12 @@ input,select{font-family:inherit}
   .level-pick{grid-template-columns:1fr}
   .pv-card{padding:24px 16px}
   .pv-card-en{font-size:44px}
+  .pv-card-pron{font-size:34px;padding:3px 18px}
+  .en-pron{font-size:28px;padding:2px 12px}
+  .en-pron.q{font-size:26px}
+  .en-reveal-word{font-size:32px}
+  .speak-btn{font-size:17px;padding:11px 18px}
+  .speak-btn.big{font-size:19px;padding:12px 22px}
   .pv-card-word{font-size:52px}
   .pv-card-sentence{font-size:27px}
   .ko-answer-pill{font-size:24px}
@@ -804,6 +837,160 @@ const Sound = {
   fanfare(){ [392, 523.25, 659.25, 783.99, 1046.5, 1046.5].forEach((f, i) => this.note(f, i*0.11, i === 5 ? 0.55 : 0.2, 'square', 0.07)); }
 };
 
+/* ============ 4-b. 발음 듣기 · 문제 지문 읽어 주기 (TTS) ============ */
+// 안드로이드 앱에서는 내장 TTS(AndroidTTS.speak(text, lang)), 브라우저에서는 speechSynthesis로 읽어 줘요.
+// lang: 'en-US'(영어 발음) 또는 'ko-KR'(문제 지문·카드 읽어 주기).
+// 🔊 버튼을 직접 누를 때는 상단 스피커(효과음) 설정과 상관없이 항상 들려줘요.
+function speakText(text, lang){
+  const t = String(text == null ? '' : text).trim();
+  if(!t) return false;
+  const lg = String(lang || '').toLowerCase().indexOf('ko') === 0 ? 'ko-KR' : 'en-US';
+  try{
+    if(window.AndroidTTS && typeof window.AndroidTTS.speak === 'function'){
+      window.AndroidTTS.speak(t, lg);
+      return true;
+    }
+  }catch(e){}
+  try{
+    const synth = window.speechSynthesis;
+    const Utt = window.SpeechSynthesisUtterance;
+    if(synth && typeof Utt === 'function'){
+      try{ synth.cancel(); }catch(e){}
+      const u = new Utt(t);
+      u.lang = lg;
+      u.rate = lg === 'ko-KR' ? 0.92 : 0.88;
+      u.pitch = 1;
+      try{
+        const voices = synth.getVoices ? synth.getVoices() : [];
+        const want = lg.toLowerCase();
+        const pre = want.slice(0, 2);
+        const norm = x => String((x && x.lang) || '').replace('_', '-').toLowerCase();
+        const v = voices.find(x => norm(x) === want) || voices.find(x => norm(x).indexOf(pre) === 0);
+        if(v) u.voice = v;
+      }catch(e){}
+      synth.speak(u);
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+function speakEnglish(text){ return speakText(text, 'en-US'); }
+function speakKorean(text){ return speakText(text, 'ko-KR'); }
+// 1단계 영어 카드에 들어오거나 카드를 넘길 때, 상단 스피커가 켜져 있으면 자동으로 한 번 들려줘요.
+function autoSpeakStep1(qz){
+  try{
+    if(!qz || qz.phase !== 'preview' || qz.done) return false;
+    if(!state || !state.soundOn) return false;
+    const card = (qz.cards || [])[qz.cardIdx];
+    if(!card || !card.en) return false;
+    const key = qz.token + ':' + qz.cardIdx + ':' + card.en;
+    if(qz.spokenKey === key) return false;
+    qz.spokenKey = key;
+    return speakEnglish(card.en);
+  }catch(e){ return false; }
+}
+
+/* ---- 문제 지문·카드 읽어 주기 (모든 과목 한국어 TTS) ---- */
+// 화면에 보이는 글자 중 그림·이모지·라벨·힌트·버튼은 빼고 읽을 부분만 모아요.
+const SAY_SKIP_SEL = '.pv-card-cat,.pv-card-emoji,.pv-card-tip,.pv-card-actions,.pv-card-pron,.pv-card-en,.en-pron,.en-reveal-slot,.en-ask-row,.pv-tag,.pv-tags,.q-tag,.pv-link,.speak-btn,button,.q-swatch,.q-emoji-big,.q-dots,.ko-mark,.pv-card-example,.say-bar';
+function elSayText(root){
+  if(!root) return '';
+  const parts = [];
+  (function walk(node){
+    if(node.nodeType === 3){ const t = String(node.nodeValue || '').replace(/\s+/g, ' ').trim(); if(t) parts.push(t); return; }
+    if(node.nodeType !== 1) return;
+    if(node.matches && node.matches(SAY_SKIP_SEL)) return;
+    if(node.tagName === 'BR'){ parts.push(' '); return; }
+    for(const ch of node.childNodes) walk(ch);
+    if(node.tagName === 'DIV' || node.tagName === 'P' || node.tagName === 'LI') parts.push(' ');
+  })(root);
+  return parts.join(' ').replace(/\s+/g, ' ').trim();
+}
+function cleanSayText(s){
+  return String(s == null ? '' : s)
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{20E3}\u{2190}-\u{21FF}\u{2B00}-\u{2BFF}]/gu, ' ')
+    .replace(/_{2,}/g, ' 빈칸 ')
+    .replace(/×/g, ' 곱하기 ').replace(/÷/g, ' 나누기 ')
+    .replace(/㎠/g, ' 제곱센티미터 ').replace(/°/g, '도 ')
+    .replace(/□/g, ' 네모 ').replace(/→/g, ', ')
+    .replace(/[−–]/g, ' 빼기 ').replace(/\+/g, ' 더하기 ').replace(/=/g, ' 는 ')
+    .replace(/[‘’]/g, '').replace(/[“”]/g, '')
+    .replace(/[\[\]{}<>]/g, ' ')
+    // 이모지·그림문자·기호는 건너뛰고 한글·영문·숫자·기본 문장부호만 남긴다(그림 설명을 말로 읽지 않게).
+    .replace(/[^\uAC00-\uD7A3\u1100-\u11FF\u3130-\u318F a-zA-Z0-9.,!?%:;'"()~\/\-]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+function sayBtnHTML(label){
+  return '<div class="say-bar"><button type="button" class="speak-btn ko" onclick="App.sayCurrent(this)" aria-label="문제 지문 읽어 주기" title="한국어로 또박또박 읽어 줘요">🔊 ' + esc(label || '읽어 주기') + '</button></div>';
+}
+// 지금 화면(1단계 카드 / 2단계 연습 / 3단계 퀴즈 / 보스 레이드)에서 읽어 줄 지문을 고른다.
+function currentSayText(){
+  try{
+    const qz = ui.studyQuiz;
+    if(ui.tab === 'study' && qz && !qz.done){
+      if(qz.phase === 'preview'){
+        const c = (qz.cards || [])[qz.cardIdx];
+        if(!c) return '';
+        if(c.say) return c.say;
+        return cleanSayText(elSayText(document.querySelector('#view .pv-card')));
+      }
+      if(qz.phase === 'practice'){
+        if(qz.practiceAllDone) return '';
+        const it = qz.practice[qz.practiceIdx];
+        if(!it) return '';
+        const st = qz.practiceState[qz.practiceIdx] || {};
+        if(it.kind === 'flip') return st.flipped ? (it.sayBack || it.say || '') : (it.sayFront || it.say || '');
+        if(it.say) return it.say;
+        return cleanSayText(elSayText(document.querySelector('#view .q-card')));
+      }
+      if(qz.phase === 'quiz'){
+        const q = qz.qs[qz.idx];
+        if(!q) return '';
+        if(q.say) return q.say;
+        return cleanSayText(elSayText(document.querySelector('#view .q-card')));
+      }
+      return '';
+    }
+    if(ui.tab === 'boss' && ui.boss && !ui.boss.done && ui.boss.q){
+      const q = ui.boss.q;
+      if(q.say) return q.say;
+      return cleanSayText(elSayText(document.querySelector('#view .q-card')));
+    }
+  }catch(e){}
+  return '';
+}
+// 둘째(child2)가 풀 때: 예습 카드·연습·실전 문제에 들어오거나 다음으로 넘어가면 지문을 자동으로 1번 읽어 줘요.
+// (상단 스피커가 켜져 있을 때만. 정답·선택지는 읽지 않고 화면에 보이는 지문만 읽어요.)
+function autoReadScreen(){
+  try{
+    if(!state || !state.soundOn) return false;
+    if(ui.tab === 'study' && ui.studyQuiz){
+      const qz = ui.studyQuiz;
+      if(qz.done || qz.childId !== 'child2') return false;
+      let key = '';
+      if(qz.phase === 'preview') key = qz.token + ':p1:' + qz.cardIdx;
+      else if(qz.phase === 'practice'){ if(qz.practiceAllDone) return false; key = qz.token + ':p2:' + qz.practiceIdx; }
+      else if(qz.phase === 'quiz') key = qz.token + ':q:' + qz.idx;
+      else return false;
+      if(qz.autoReadKey === key) return false;
+      const text = currentSayText();
+      if(!text) return false;
+      qz.autoReadKey = key;
+      return speakKorean(text);
+    }
+    if(ui.tab === 'boss' && ui.boss && !ui.boss.done && ui.boss.q && ui.boss.turn === 'child2'){
+      const bo = ui.boss;
+      const key = 'boss:' + bo.token + ':' + bo.turn;
+      if(bo.autoReadKey === key) return false;
+      const text = currentSayText();
+      if(!text) return false;
+      bo.autoReadKey = key;
+      return speakKorean(text);
+    }
+  }catch(e){}
+  return false;
+}
+
 /* ============ 5. 이펙트: 토스트 / 컨페티 / 모달 ============ */
 function toast(msg, ms){
   const root = document.getElementById('toastRoot');
@@ -886,7 +1073,9 @@ const ui = {
   aiKeyDraft: null,
   aiStatus: '',
   aiBusy: false,
-  aiModel: ''
+  aiModel: '',
+  updaterBusy: false,
+  updaterMsg: ''
 };
 
 /* ============ 7. 문제 은행 & 생성기 ============ */
@@ -1149,6 +1338,28 @@ const EN_EXTRA = {
   listen:['👂','Listen carefully. (잘 들어 봐요.)'],
   speak:['🗣️','I speak Korean. (나는 한국어를 말해요.)'],
   study:['📚','I study English. (나는 영어를 공부해요.)']
+};
+
+// ---- 영단어 한글 발음 표기 (내장 영단어 178개 전부) ----
+// 초3 필수 84 + 초4 도약 49 + 초5 심화 45. 아이가 영어 단어를 처음 읽을 때 참고하는 한글 발음.
+const EN_PRON = {
+  // 초3 필수 84
+  'apple':'애플', 'banana':'바나나', 'orange':'오렌지', 'grape':'그레이프', 'strawberry':'스트로베리', 'watermelon':'워터멜론', 'peach':'피치',
+  'cat':'캣', 'dog':'도그', 'rabbit':'래빗', 'monkey':'멍키', 'elephant':'엘리펀트', 'tiger':'타이거', 'lion':'라이언', 'bear':'베어', 'horse':'호스', 'bird':'버드', 'fish':'피시', 'frog':'프로그', 'penguin':'펭귄', 'giraffe':'지라프', 'panda':'팬더',
+  'book':'북', 'pencil':'펜슬', 'eraser':'이레이저', 'ruler':'룰러', 'bag':'백', 'desk':'데스크', 'chair':'체어', 'window':'윈도우', 'door':'도어', 'school':'스쿨', 'teacher':'티처', 'student':'스튜던트', 'friend':'프렌드', 'family':'패밀리', 'mother':'마더', 'father':'파더', 'grandmother':'그랜드마더', 'grandfather':'그랜드파더',
+  'spring':'스프링', 'summer':'서머', 'autumn':'오텀', 'winter':'윈터', 'morning':'모닝', 'evening':'이브닝', 'night':'나이트', 'today':'투데이', 'tomorrow':'투모로우',
+  'water':'워터', 'milk':'밀크', 'bread':'브레드', 'rice':'라이스', 'egg':'에그',
+  'happy':'해피', 'angry':'앵그리', 'hungry':'헝그리', 'sleepy':'슬리피', 'big':'빅', 'small':'스몰', 'fast':'패스트', 'slow':'슬로우', 'hot':'핫', 'cold':'콜드', 'long':'롱', 'short':'쇼트', 'new':'뉴', 'old':'올드',
+  'run':'런', 'jump':'점프', 'swim':'스윔', 'sing':'싱', 'dance':'댄스', 'read':'리드', 'write':'라이트', 'draw':'드로우', 'play':'플레이', 'eat':'잇', 'drink':'드링크', 'sleep':'슬립', 'walk':'워크', 'listen':'리슨', 'speak':'스피크', 'study':'스터디',
+  // 초4 도약 49
+  'always':'올웨이즈', 'usually':'유주얼리', 'sometimes':'썸타임즈', 'never':'네버', 'weekend':'위켄드', 'holiday':'홀리데이', 'subject':'서브젝트', 'science':'사이언스', 'music':'뮤직', 'art':'아트', 'math':'매스', 'library':'라이브러리', 'hospital':'하스피털', 'museum':'뮤지엄', 'airport':'에어포트', 'station':'스테이션', 'market':'마켓', 'weather':'웨더', 'rainy':'레이니', 'cloudy':'클라우디', 'sunny':'서니', 'windy':'윈디', 'snowy':'스노위',
+  'farmer':'파머', 'doctor':'닥터', 'nurse':'너스', 'police officer':'폴리스 오피서', 'firefighter':'파이어파이터', 'cook':'쿡', 'singer':'싱어', 'dancer':'댄서', 'artist':'아티스트', 'writer':'라이터', 'scientist':'사이언티스트', 'pilot':'파일럿',
+  'borrow':'보로우', 'return':'리턴', 'invite':'인바이트', 'visit':'비짓', 'travel':'트래블', 'between':'비트윈', 'behind':'비하인드', 'dangerous':'데인저러스', 'safe':'세이프', 'careful':'케어풀', 'kind':'카인드', 'difficult':'디피컬트', 'easy':'이지', 'important':'임포턴트',
+  // 초5 심화 45
+  'journey':'저니', 'adventure':'어드벤처', 'future':'퓨처', 'promise':'프로미스', 'problem':'프라블럼', 'solution':'솔루션', 'reason':'리즌', 'result':'리절트', 'challenge':'챌린지', 'effort':'에퍼트', 'opinion':'어피니언',
+  'environment':'인바이런먼트', 'pollution':'펄루션', 'energy':'에너지', 'recycle':'리사이클', 'volunteer':'볼런티어', 'community':'커뮤니티', 'culture':'컬처', 'tradition':'트래디션', 'history':'히스토리', 'invention':'인벤션',
+  'discover':'디스커버', 'experience':'익스피리언스', 'imagine':'이매진', 'describe':'디스크라이브', 'compare':'컴페어', 'explain':'익스플레인', 'suggest':'서제스트', 'decide':'디사이드', 'prepare':'프리페어', 'protect':'프로텍트', 'respect':'리스펙트', 'share':'셰어', 'follow':'팔로우', 'improve':'임프루브', 'consider':'컨시더',
+  'confident':'컨피던트', 'patient':'페이션트', 'generous':'제너러스', 'curious':'큐리어스', 'honest':'어니스트', 'responsible':'리스폰서블', 'instead of':'인스테드 오브', 'however':'하우에버', 'because':'비코즈'
 };
 
 // ---- 초4 도약 영단어 (49개) : [영어, 뜻, 이모지, 예문] ----
@@ -2111,10 +2322,17 @@ function buildMathSet(level){
 
 /* ---------- 영어 ---------- */
 let _enAllCache = null;
+function enPronOf(en){
+  const k = String(en == null ? '' : en).trim();
+  if(!k) return '';
+  return EN_PRON[k] || EN_PRON[k.toLowerCase()] || '';
+}
 function enWordData(pair){
-  if(pair.length >= 4) return { en:pair[0], ko:pair[1], emoji:pair[2], example:pair[3] };
-  const ex = EN_EXTRA[pair[0]] || ['📘', pair[0] + ' = ' + pair[1]];
-  return { en:pair[0], ko:pair[1], emoji:ex[0], example:ex[1] };
+  const en = pair[0];
+  const pron = enPronOf(en) || (pair.length >= 5 ? String(pair[4] || '') : '');
+  if(pair.length >= 4) return { en, ko:pair[1], emoji:pair[2], example:pair[3], pron };
+  const ex = EN_EXTRA[en] || ['📘', en + ' = ' + pair[1]];
+  return { en, ko:pair[1], emoji:ex[0], example:ex[1], pron };
 }
 function enAll(){
   if(!_enAllCache) _enAllCache = EN_POOL.concat(EN_G4, EN_G5).map(enWordData);
@@ -2125,6 +2343,30 @@ function englishPool(level){
   if(level === 'g5') return EN_G5;
   return EN_POOL;
 }
+function enPronTagHTML(pron, cls){
+  const p = String(pron == null ? '' : pron).trim();
+  return p ? '<span class="en-pron' + (cls ? ' ' + cls : '') + '">[' + esc(p) + ']</span>' : '';
+}
+function enSpeakBtnHTML(word, label, extraCls){
+  const w = String(word == null ? '' : word).trim();
+  if(!w) return '';
+  return '<button type="button" class="speak-btn' + (extraCls ? ' ' + extraCls : '') + '" data-word="' + esc(w) + '" onclick="event.stopPropagation();event.preventDefault();App.speakFromBtn(this)" aria-label="' + esc(w) + ' 발음 듣기" title="누르면 영어 발음을 다시 들려줘요">🔊 ' + esc(label || '듣기') + '</button>';
+}
+function enRevealSlotHTML(word, pron){
+  const w = String(word == null ? '' : word).trim();
+  const p = String(pron == null ? '' : pron).trim();
+  if(!w && !p) return '';
+  return '<div class="en-reveal-slot" data-word="' + esc(w) + '" data-pron="' + esc(p) + '"></div>';
+}
+function revealEnSlot(slot){
+  if(!slot || slot.classList.contains('show')) return;
+  const word = slot.getAttribute('data-word') || '';
+  const pron = slot.getAttribute('data-pron') || '';
+  slot.innerHTML = (word ? '<span class="en-reveal-word">' + esc(word) + '</span>' : '') +
+    (pron ? '<span class="en-pron q">[' + esc(pron) + ']</span>' : '') +
+    (word ? enSpeakBtnHTML(word, '듣기') : '');
+  slot.classList.add('show');
+}
 function genEnglishQFor(w, dir, pool){
   const src = (pool && pool.length >= 5) ? pool.map(enWordData) : enAll();
   let others = shuffle(src.filter(o => o.en !== w.en && o.ko !== w.ko));
@@ -2133,12 +2375,18 @@ function genEnglishQFor(w, dir, pool){
     const wrongs = [];
     for(const o of others){ if(!wrongs.includes(o.ko)) wrongs.push(o.ko); if(wrongs.length === 3) break; }
     const c = withChoices(w.ko, wrongs.slice(0, 3));
-    return qObj('<div class="q-prompt">‘' + esc(w.en) + '’의 뜻은?</div>', c.options, c.answer, { tag:'영어', enWord:true });
+    // 영→한: 단어 옆에 한글 발음과 🔊 듣기 버튼을 함께 보여 줘요(글을 아직 못 읽어도 소리로 듣고 풀 수 있게).
+    const html = '<div class="q-prompt">‘' + esc(w.en) + '’의 뜻은?</div>' +
+      '<div class="en-ask-row">' + enPronTagHTML(w.pron, 'q') + enSpeakBtnHTML(w.en, '듣기') + '</div>';
+    // 읽어 주기(한국어 TTS)는 영어 단어를 읽지 않고 질문만 읽어요(영어 발음은 🔊 듣기 버튼으로).
+    return qObj(html, c.options, c.answer, { tag:'영어', enWord:true, enDir:0, en:w.en, pron:w.pron, say:'이 영어 단어의 뜻은 무엇일까요?' });
   }
   const wrongs = [];
   for(const o of others){ if(!wrongs.includes(o.en)) wrongs.push(o.en); if(wrongs.length === 3) break; }
   const c = withChoices(w.en, wrongs.slice(0, 3));
-  return qObj('<div class="q-prompt">‘' + esc(w.ko) + '’의 영어 단어는?</div>', c.options, c.answer, { tag:'영어', enWord:true });
+  // 한→영: 정답을 확인한 뒤에만 한글 발음과 🔊 듣기 버튼을 보여 줘요(스포일러 방지).
+  const html = '<div class="q-prompt">‘' + esc(w.ko) + '’의 영어 단어는?</div>' + enRevealSlotHTML(w.en, w.pron);
+  return qObj(html, c.options, c.answer, { tag:'영어', enWord:true, enDir:1, en:w.en, pron:w.pron, say: w.ko + '의 영어 단어는 무엇일까요?' });
 }
 function genEnglishQ(level){
   const pool = englishPool(level || 'g3');
@@ -2158,19 +2406,28 @@ function buildEnglishSet(level){
   const dirs = shuffle([0,0,1,1, rnd(2)]);
   const cards = [], qs = [], practice = [];
   chosen.forEach((w, i) => {
-    cards.push({ cls:'en', inner: '<div class="pv-card-emoji">' + w.emoji + '</div>' +
+    const koTrans = (String(w.example || '').match(/\(([^)]+)\)/) || [])[1] || '';
+    cards.push({ cls:'en', en:w.en, pron:w.pron, say: w.ko + '. ' + (koTrans || ''), inner: '<div class="pv-card-emoji">' + w.emoji + '</div>' +
       '<div class="pv-card-cat">오늘의 영단어 ' + (i + 1) + '</div>' +
       '<div class="pv-card-en">' + esc(w.en) + '</div>' +
+      (w.pron ? '<div class="pv-card-pron">[' + esc(w.pron) + ']</div>' : '') +
+      '<div class="pv-card-actions">' + enSpeakBtnHTML(w.en, '다시 듣기', 'big') + '</div>' +
       '<div class="pv-card-ko">' + esc(w.ko) + '</div>' +
       '<div class="pv-card-example">' + esc(w.example) + '</div>' +
-      '<div class="pv-card-tip">🔊 소리 내어 세 번 읽어 보세요!</div>' });
+      '<div class="pv-card-tip">🔊 소리를 듣고 세 번 따라 읽어 보세요!</div>' });
     qs.push(genEnglishQFor(w, dirs[i], pool));
   });
   shuffle(chosen).slice(0, 3).forEach(w => {
     practice.push({
       kind:'flip', label:'플래시카드',
-      front: '<div class="pv-card-emoji">' + w.emoji + '</div><div class="pv-card-en" style="font-size:54px">' + esc(w.en) + '</div><div class="pv-flip-sub">이 단어의 뜻은?</div>',
-      back: '<div class="pv-card-ko" style="font-size:42px;color:#0b6a4d">' + esc(w.ko) + '</div><div class="pv-card-example" style="margin-top:10px">' + esc(w.example) + '</div>'
+      sayFront:'이 단어의 뜻은 무엇일까요?', sayBack: w.ko + (w.pron ? '. 영어로 ' + w.pron : ''),
+      front: '<div class="pv-card-emoji">' + w.emoji + '</div><div class="pv-card-en" style="font-size:54px">' + esc(w.en) + '</div>' +
+        '<div class="pv-card-actions">' + enSpeakBtnHTML(w.en, '듣기') + '</div>' +
+        '<div class="pv-flip-sub">이 단어의 뜻은?</div>',
+      back: '<div class="pv-card-ko" style="font-size:42px;color:#0b6a4d">' + esc(w.ko) + '</div>' +
+        (w.pron ? '<div class="en-pron back">[' + esc(w.pron) + ']</div>' : '') +
+        '<div class="pv-card-example" style="margin-top:10px">' + esc(w.example) + '</div>' +
+        '<div class="pv-card-actions">' + enSpeakBtnHTML(w.en, '듣기') + '</div>'
     });
   });
   return { qs, cards, practice };
@@ -2217,7 +2474,12 @@ function buildKoreanSet(level){
   let guard = 0;
   while(chosen.length < 5 && guard++ < 300){ const it = pick(pool); if(seen.has(it.q + '|' + (it.sub || ''))) continue; seen.add(it.q + '|' + (it.sub || '')); chosen.push(it); }
   const cards = [], qs = [], practice = [];
-  chosen.forEach(it => { cards.push({ cls:'ko', inner: koCardInnerHTML(it) }); qs.push(genKoreanQFor(it)); });
+  chosen.forEach(it => {
+    const subFilled = it.sub ? String(it.sub).replace(/___/g, it.a) : '';
+    const sayKo = it.q + (subFilled ? ' ' + subFilled : '') + (it.cat === '맞춤법' ? ' 바른 말은 ' + it.a + '.' : ' 정답은 ' + it.a + '.') + (it.tip ? ' ' + it.tip : '');
+    cards.push({ cls:'ko', say: sayKo, inner: koCardInnerHTML(it) });
+    qs.push(genKoreanQFor(it));
+  });
   shuffle(chosen).slice(0, 2).forEach(it => {
     const c = withChoices(it.a, [it.w[0]]);
     practice.push({ kind:'choice', label: it.cat + ' 확인', html: koQuestionHTML(it), options: c.options, answer: c.answer, tip: it.tip || '' });
@@ -2758,6 +3020,31 @@ const App = {
     updateTopbar(); render();
     toast(state.soundOn ? '🔊 소리를 켰어요' : '🔇 소리를 껐어요');
   },
+  /* ---------- 영어 발음 듣기 ---------- */
+  speakWord(word){
+    const ok = speakEnglish(word);
+    if(!ok) toast('이 기기에서는 영어 발음 소리를 재생할 수 없어요');
+    return ok;
+  },
+  speakFromBtn(el){
+    const w = el && el.getAttribute ? (el.getAttribute('data-word') || '') : '';
+    if(el && el.classList){
+      el.classList.remove('playing'); void el.offsetWidth; el.classList.add('playing');
+      setTimeout(function(){ try{ el.classList.remove('playing'); }catch(e){} }, 550);
+    }
+    return App.speakWord(w);
+  },
+  sayCurrent(el){
+    if(el && el.classList){
+      el.classList.remove('playing'); void el.offsetWidth; el.classList.add('playing');
+      setTimeout(function(){ try{ el.classList.remove('playing'); }catch(e){} }, 550);
+    }
+    const text = currentSayText();
+    if(!text){ toast('읽어 줄 지문이 없어요'); return false; }
+    const ok = speakKorean(text);
+    if(!ok) toast('이 기기에서는 읽어 주기를 재생할 수 없어요');
+    return ok;
+  },
   selectChild(id){
     if(state.activeChild === id) return;
     Sound.click();
@@ -2835,6 +3122,7 @@ const App = {
     Sound.ensure();
     if(i === item.answer){
       st.solved = true;
+      revealEnSlot(document.querySelector('#view .en-reveal-slot'));
       if(btn) btn.classList.add('correct');
       const grid = document.getElementById('prac');
       if(grid) Array.prototype.forEach.call(grid.querySelectorAll('.opt'), function(el){ if(!el.classList.contains('correct')) el.classList.add('disabled'); });
@@ -2919,6 +3207,7 @@ const App = {
     Sound.ensure();
     if(correct){
       qz.locked = true;
+      revealEnSlot(document.querySelector('#view .en-reveal-slot'));
       if(qz.wrongTries === 0) qz.correctFirst++;
       if(btn) btn.classList.add('correct');
       Sound.correct();
@@ -2934,6 +3223,7 @@ const App = {
       if(fb) fb.innerHTML = '<div class="feedback no">아쉬워~ 한 번 더 해볼까? 💪</div>';
     } else {
       qz.locked = true;
+      revealEnSlot(document.querySelector('#view .en-reveal-slot'));
       if(btn) btn.classList.add('wrong');
       const cbtn = document.getElementById('quiz-opt-' + q.answer);
       if(cbtn) cbtn.classList.add('correct');
@@ -2997,6 +3287,7 @@ const App = {
     Sound.ensure();
     if(correct){
       bo.locked = true;
+      revealEnSlot(document.querySelector('#view .en-reveal-slot'));
       bo.hits[bo.turn]++;
       const dmg = 20;
       if(btn) btn.classList.add('correct');
@@ -3027,6 +3318,7 @@ const App = {
       if(fb) fb.innerHTML = '<div class="feedback no">아쉬워~ 한 번 더 해볼까? 💪</div>';
     } else {
       bo.locked = true;
+      revealEnSlot(document.querySelector('#view .en-reveal-slot'));
       if(btn) btn.classList.add('wrong');
       const cbtn = document.getElementById('boss-opt-' + q.answer);
       if(cbtn) cbtn.classList.add('correct');
@@ -3580,7 +3872,7 @@ const App = {
     let errMsg = '';
     try{
       const prompt = buildAiPrompt(childId, subjectKey, topic);
-      const res = await callGemini(key, prompt);
+      const res = await callGemini(key, prompt, { childId, subjectKey });
       ui.aiBusy = false; ui.aiStatus = '✅ AI 세트 완성! (' + res.model + ')'; ui.aiModel = res.model;
       Sound.win(); toast('✨ AI가 새 문제를 만들었어요!');
       App.startAiQuest(childId, subjectKey, topic, res.set, res.model);
@@ -3623,6 +3915,39 @@ const App = {
     state.parentPin = v1; save();
     if(a) a.value = ''; if(b) b.value = '';
     Sound.star(); toast('PIN을 바꿨어요! 잊지 않게 기억해 두세요'); render();
+  },
+  /* ---------- 앱 안 자동 업데이트 (안드로이드) ---------- */
+  updaterCheck(){
+    if(!appUpdaterAvailable()){ toast('이 기능은 안드로이드 앱에서만 쓸 수 있어요'); return; }
+    if(ui.updaterBusy) return;
+    ui.updaterBusy = true; ui.updaterMsg = '최신판을 확인하는 중이에요…';
+    Sound.click(); refreshUpdaterPanel();
+    try{ window.AndroidUpdater.checkAndUpdate(); }
+    catch(e){ ui.updaterBusy = false; ui.updaterMsg = '업데이트를 시작하지 못했어요'; refreshUpdaterPanel(); return; }
+    const poll = function(){
+      const st = appUpdaterStatus();
+      if(!st) return;
+      if(st.busy){
+        if(ui.updaterBusy){ ui.updaterMsg = st.lastMessage || ui.updaterMsg; refreshUpdaterPanel(); setTimeout(poll, 600); }
+        return;
+      }
+      ui.updaterBusy = false;
+      ui.updaterMsg = st.lastMessage || '';
+      if(st.lastResult === 'updated' || st.lastResult === 'uptodate') Sound.star();
+      else if(st.lastResult === 'failed') Sound.wrong();
+      refreshUpdaterPanel();
+    };
+    setTimeout(poll, 500);
+  },
+  updaterReset(){
+    if(!appUpdaterAvailable()) return;
+    if(ui.updaterBusy) return;
+    try{
+      const ok = window.AndroidUpdater.resetToBundled();
+      const st = appUpdaterStatus();
+      ui.updaterMsg = (st && st.lastMessage) || (ok ? '내장 기본판으로 되돌렸어요.' : '내장 기본판으로 되돌리지 못했어요.');
+      Sound.click(); refreshUpdaterPanel();
+    }catch(e){ toast('내장 기본판으로 되돌리지 못했어요'); }
   },
   exportJSON(){
     try{
@@ -3745,7 +4070,21 @@ function aiCardHTML(emoji, title, body, example, tip){
     (example ? '<div class="pv-card-example">' + nl2(example) + '</div>' : '') +
     (tip ? '<div class="pv-card-tip">💡 ' + nl2(tip) + '</div>' : '');
 }
-function normalizeAiSet(raw){
+// 영어 AI 카드: 영단어 크게 + [한글 발음] + 🔊 다시 듣기 버튼 (v1.0.1)
+function aiEnCardHTML(emoji, word, pron, title, body, example, tip){
+  const nl2 = s => esc(s).replace(/\n/g, '<br>');
+  return '<div class="pv-card-emoji">' + esc(emoji) + '</div>' +
+    '<div class="pv-card-cat">✨ AI가 만든 예습 카드</div>' +
+    (word ? '<div class="pv-card-en">' + nl2(word) + '</div>' : '') +
+    (pron ? '<div class="pv-card-pron">[' + nl2(pron) + ']</div>' : '') +
+    (word ? '<div class="pv-card-actions">' + enSpeakBtnHTML(word, '다시 듣기', 'big') + '</div>' : '') +
+    (title ? '<div class="' + (word ? 'pv-card-ko' : 'pv-card-title') + '">' + nl2(title) + '</div>' : '') +
+    (body ? '<div class="pv-card-text">' + nl2(body) + '</div>' : '') +
+    (example ? '<div class="pv-card-example">' + nl2(example) + '</div>' : '') +
+    (tip ? '<div class="pv-card-tip">💡 ' + nl2(tip) + '</div>' : '');
+}
+function normalizeAiSet(raw, ctx){
+  const isEn = !!(ctx && ctx.subjectKey === 'english');
   if(!raw || typeof raw !== 'object') throw new Error('bad');
   const cards = Array.isArray(raw.cards) ? raw.cards : [];
   const practice = Array.isArray(raw.practice) ? raw.practice : [];
@@ -3759,17 +4098,32 @@ function normalizeAiSet(raw){
     const example = String(c.example == null ? '' : c.example).slice(0, 500);
     const tip = String(c.tip == null ? '' : c.tip).slice(0, 200);
     const emoji = String(c.emoji == null ? '💡' : c.emoji).slice(0, 8) || '💡';
+    const word = String(c.word == null ? '' : c.word).trim().slice(0, 60);
+    const pronRaw = String(c.pron == null ? '' : c.pron).trim().slice(0, 60);
     if(!title && !body) throw new Error('bad');
-    out.cards.push({ cls:'ai', inner: aiCardHTML(emoji, title, body, example, tip) });
+    const sayAi = [title, body, tip].filter(x => x && String(x).trim()).join('. ');
+    if(isEn){
+      const enWord = (word || (/[A-Za-z]/.test(title) && !/[가-힣]/.test(title) ? title : '')).trim();
+      const pron = pronRaw.replace(/^\[|\]$/g, '').trim() || enPronOf(enWord);
+      out.cards.push({ cls:'en', en: enWord, pron, say: sayAi, inner: aiEnCardHTML(emoji, enWord, pron, title, body, example, tip) });
+    } else {
+      out.cards.push({ cls:'ai', say: sayAi, inner: aiCardHTML(emoji, title, body, example, tip) });
+    }
   });
   const normOpts = o => Array.isArray(o) ? o.map(x => String(x == null ? '' : x).trim()).filter(x => x !== '') : [];
+  const enSlot = (p, html) => {
+    if(!isEn) return html;
+    const w = String(p.word == null ? '' : p.word).trim().slice(0, 60);
+    const pr = String(p.pron == null ? '' : p.pron).trim().replace(/^\[|\]$/g, '').trim().slice(0, 60);
+    return html + enRevealSlotHTML(w, pr);
+  };
   practice.slice(0, 2).forEach(p => {
     if(!p || typeof p !== 'object') throw new Error('bad');
     const opts = normOpts(p.options);
     const ans = Number(p.answer);
     const q = String(p.question == null ? '' : p.question).trim();
     if(opts.length < 2 || opts.length > 4 || !Number.isInteger(ans) || ans < 0 || ans >= opts.length || !q) throw new Error('bad');
-    out.practice.push({ kind:'choice', label:'AI 확인', html:'<div class="q-prompt">' + esc(q) + '</div>', options: opts, answer: ans, tip: String(p.hint == null ? '' : p.hint).slice(0, 200), bigOpt: opts.every(o => Array.from(o).length <= 5) });
+    out.practice.push({ kind:'choice', label:'AI 확인', html: enSlot(p, '<div class="q-prompt">' + esc(q) + '</div>'), options: opts, answer: ans, tip: String(p.hint == null ? '' : p.hint).slice(0, 200), bigOpt: opts.every(o => Array.from(o).length <= 5) });
   });
   quiz.slice(0, 5).forEach(p => {
     if(!p || typeof p !== 'object') throw new Error('bad');
@@ -3778,13 +4132,13 @@ function normalizeAiSet(raw){
     const q = String(p.question == null ? '' : p.question).trim();
     if(opts.length < 3 || opts.length > 4 || !Number.isInteger(ans) || ans < 0 || ans >= opts.length || !q) throw new Error('bad');
     if(new Set(opts).size !== opts.length) throw new Error('bad');
-    out.qs.push(qObj('<div class="q-prompt">' + esc(q) + '</div>', opts, ans, { tag:'AI 맞춤', tip: String(p.explain == null ? '' : p.explain).slice(0, 240) }));
+    out.qs.push(qObj(enSlot(p, '<div class="q-prompt">' + esc(q) + '</div>'), opts, ans, { tag:'AI 맞춤', tip: String(p.explain == null ? '' : p.explain).slice(0, 240) }));
   });
   return out;
 }
 const AI_SUBJECT_HINT = {
   'child1:math':'수학: 계산 문제와 개념 문제. 풀이 과정이 한두 문장으로 설명되는 보기 3~4개 문제',
-  'child1:english':'영어: 오늘의 단어·표현의 뜻과 쓰임. 영어→한국어 뜻 고르기, 한국어→영어 단어 고르기, 빈칸 문장',
+  'child1:english':'영어: 오늘의 단어·표현의 뜻과 쓰임. 영어→한국어 뜻 고르기, 한국어→영어 단어 고르기, 빈칸 문장. 모든 영단어에는 한글 발음(pron)을 꼭 함께 적어요',
   'child1:korean':'국어: 맞춤법·어휘·속담·관용표현. 알맞은 말 고르기나 뜻 고르기',
   'child2:hangul':'한글: 낱말 읽기, 첫소리/초성, 글자 만들기. 짧고 쉬운 낱말과 큰 글씨',
   'child2:number':'숫자: 세기, 더하기, 빼기, 10 모으기, 시계, 간단한 문장제',
@@ -3796,6 +4150,7 @@ function buildAiPrompt(childId, subjectKey, topic){
   const subj = subjectInfo(childId, subjectKey);
   const hint = AI_SUBJECT_HINT[childId + ':' + subjectKey] || subj.desc;
   const topicLine = topic ? ('- 오늘의 주제/범위: ' + topic) : ('- 오늘의 주제/범위: 학습 단계 기본 범위 (' + lv.desc + ')');
+  const isEn = subjectKey === 'english';
   return [
     '너는 대한민국 아이를 가르치는 다정한 초등·유치원 선생님이야.',
     '아래 조건으로 3단계 예습 + 실전 퀴즈 세트 하나를 한국어 JSON으로만 만들어 줘. 설명 문장이나 마크다운 없이 JSON 객체 하나만 출력해.',
@@ -3805,16 +4160,21 @@ function buildAiPrompt(childId, subjectKey, topic){
     '- 학습 단계 난이도: ' + lv.desc,
     '규칙:',
     '1. cards: 예습 카드 정확히 5장. 각 카드 객체 = {"emoji":"이모지 1개","title":"짧은 제목","body":"2~3문장 설명","example":"예시 2~3개를 줄바꿈 기호로 구분","tip":"한 줄 암기 팁"}.',
+    ...(isEn ? [
+      '1-영어. 영어 과목이므로 cards 각 카드 = {"emoji":"이모지 1개","word":"오늘의 영단어(영어만, 예: apple)","pron":"영단어를 한글로 읽은 발음 표기(대괄호 없이 한글만, 예: apple → 애플, library → 라이브러리, Wednesday → 웬즈데이)","title":"영단어의 짧은 한국어 뜻","body":"2~3문장 설명","example":"영어 예문과 한국어 해석","tip":"한 줄 암기 팁"}.',
+      '1-영어2. practice와 quiz의 각 문항에도 그 문제에 나오는 영단어를 "word":"영어 단어(없으면 빈 문자열)","pron":"그 단어의 한글 발음(없으면 빈 문자열)"로 함께 넣어 줘. pron은 로마자나 IPA가 아니라 한글 발음만 적어.'
+    ] : []),
     '2. practice: Step 1을 바로 확인하는 감점 없는 연습 문제 정확히 2문항. 각 {"question":"...","options":["보기1","보기2"],"answer":정답 인덱스(0부터),"hint":"짧은 힌트"}. 보기는 2~4개.',
     '3. quiz: 실전 퀴즈 정확히 5문항. 각 {"question":"...","options":["보기1","보기2","보기3","보기4"],"answer":정답 인덱스(0부터),"explain":"틀렸을 때 보여 줄 짧은 해설"}. 보기는 3~4개이고 서로 겹치지 않게.',
     '4. quiz의 i번째 문제는 cards[i]에서 배운 내용을 직접 묻는 문제여야 해. 순서대로 1:1 연결.',
     '5. 정답은 반드시 하나만 맞아야 하고, answer는 반드시 options 안의 올바른 인덱스(0부터)야.',
     '6. 아이 눈높이에 맞는 쉬운 한국어와 이모지를 사용하고, 보기에는 정답 번호나 힌트를 넣지 마.',
     '7. 위험하거나 부적절한 내용은 넣지 마.',
+    '8. 아이가 영어 단어를 처음 읽는 단계라면 모든 영단어에 pron(한글 발음)을 빼먹지 마.',
     '출력 형식: {"cards":[{...}x5],"practice":[{...}x2],"quiz":[{...}x5]}'
   ].join('\n');
 }
-async function callGemini(apiKey, prompt){
+async function callGemini(apiKey, prompt, ctx){
   let lastErr = null;
   for(const model of GEMINI_MODELS){
     const url = GEMINI_API_BASE + model + ':generateContent?key=' + encodeURIComponent(apiKey);
@@ -3844,7 +4204,7 @@ async function callGemini(apiKey, prompt){
     let parsed;
     try{ parsed = parseJsonLoose(text); }catch(e){ lastErr = new Error('AI가 만든 문제 형식이 올바르지 않아요'); continue; }
     try{
-      const set = normalizeAiSet(parsed);
+      const set = normalizeAiSet(parsed, ctx);
       return { model, set };
     }catch(e){ lastErr = new Error('AI가 만든 문제 형식이 올바르지 않아요'); continue; }
   }
@@ -3883,6 +4243,10 @@ function render(){
   if(ui.tab === 'rewards' && ui.rewardTab === 'wheel'){ drawWheel(); }
   if(ui.tab === 'rewards' && ui.rewardTab === 'ladder'){ /* SVG는 인라인 생성 */ }
   if(ui.tab === 'parent' && !ui.parentOk){ updatePinUI(); }
+  // 1단계 영어 카드에 들어오거나 카드를 넘길 때 자동으로 1번 발음을 들려줘요(상단 스피커가 켜져 있을 때만).
+  if(ui.tab === 'study' && ui.studyQuiz){ autoSpeakStep1(ui.studyQuiz); }
+  // 둘째가 문제·예습 화면에 들어오거나 다음으로 넘어가면 지문을 자동으로 1번 읽어 줘요(상단 스피커가 켜져 있을 때만).
+  autoReadScreen();
 }
 
 /* ---------- 홈 ---------- */
@@ -4005,6 +4369,7 @@ function renderPreviewStep1(qz){
   return '<div class="pv-head"><h2>🔎 1단계 · 오늘의 핵심 익히기</h2><span class="pv-count">' + (i + 1) + ' / ' + cards.length + ' 카드</span></div>' +
     '<div class="pv-dots">' + dots + '</div>' +
     '<div class="pv-card ' + (c.cls || '') + '">' + c.inner + '</div>' +
+    sayBtnHTML('읽어 주기') +
     '<div class="pv-nav">' +
       '<button class="btn btn-ghost" onclick="App.cardPrev()" ' + (i === 0 ? 'disabled' : '') + '>← 이전 카드</button>' +
       (isLast
@@ -4044,6 +4409,7 @@ function renderPreviewStep2(qz){
         it.html +
         (it.tip ? '<div class="pv-card-tip">💡 ' + esc(it.tip) + '</div>' : '') +
       '</div>' +
+      sayBtnHTML('읽어 주기') +
       '<div class="opt-grid cols' + cols + '" id="prac">' + opts + '</div>' +
       '<div id="practiceFeedback" class="feedback"></div>';
   } else if(it.kind === 'flip'){
@@ -4052,6 +4418,7 @@ function renderPreviewStep2(qz){
         '<div class="flip-face flip-front">' + it.front + '<div class="pv-flip-hint">👆 카드를 누르면 뜻이 보여요</div></div>' +
         '<div class="flip-face flip-back">' + it.back + '</div>' +
       '</div></div>' +
+      sayBtnHTML('읽어 주기') +
       (st.flipped
         ? '<div class="pv-nav"><button class="btn btn-mint btn-lg" onclick="App.practiceCheck()">외웠어! ✓</button></div>'
         : '<div class="pv-flip-guide">카드를 눌러서 뜻을 확인한 다음 <b>외웠어! ✓</b>를 눌러요.</div>');
@@ -4069,6 +4436,7 @@ function renderPreviewStep2(qz){
       return '<button class="order-step' + (used ? ' used' : '') + '" id="prac-step-' + k + '" onclick="App.practiceOrderTap(' + k + ')" ' + (used ? 'disabled' : '') + '>' + s.text + '</button>';
     }).join('');
     body = '<div class="q-card"><div class="q-tag">풀이 순서 맞추기</div><div class="q-prompt">' + it.html + '</div><div class="q-sub">해야 할 계산을 차례대로 눌러 봐!</div></div>' +
+      sayBtnHTML('읽어 주기') +
       '<div class="order-slots">' + slots + '</div>' +
       '<div class="order-steps" style="margin-top:14px">' + btns + '</div>' +
       '<div id="practiceFeedback" class="feedback"></div>';
@@ -4109,6 +4477,7 @@ function renderQuizScreen(qz){
       ((!qz.skipped && q.previewIdx != null) ? '<div class="pv-link">🔗 아까 본 예습 카드 ' + (q.previewIdx + 1) + '에서 나온 문제!</div>' : '') +
       q.html +
     '</div>' +
+    sayBtnHTML('읽어 주기') +
     renderOptionsHTML(q, 'quiz') +
     '<div id="quizFeedback" class="feedback"></div>' +
   '</div>';
@@ -4191,6 +4560,7 @@ function renderBoss(){
         '<div class="q-tag">' + (q.tag || '문제') + '</div>' +
         q.html +
       '</div>' +
+      sayBtnHTML('읽어 주기') +
       renderOptionsHTML(q, 'boss') +
       '<div id="bossFeedback" class="feedback"></div>' +
     '</div>';
@@ -4695,8 +5065,53 @@ function renderParentAi(){
     '<button class="btn btn-primary btn-lg" onclick="App.aiGenerateFromParent()" ' + (ui.aiBusy ? 'disabled' : '') + '>' + (ui.aiBusy ? '🤖 AI가 만드는 중...' : '✨ AI로 새 문제 만들기') + '</button>' +
   '</div>';
 }
+/* ---------- 안드로이드 앱 안 자동 업데이트 (v1.0.1) ---------- */
+function appUpdaterAvailable(){
+  try{ return !!(window.AndroidUpdater && typeof window.AndroidUpdater.getStatus === 'function'); }catch(e){ return false; }
+}
+function appUpdaterStatus(){
+  try{ if(!appUpdaterAvailable()) return null; return JSON.parse(window.AndroidUpdater.getStatus()); }catch(e){ return null; }
+}
+function fmtUpdBytes(n){
+  n = Number(n) || 0;
+  if(n >= 1024 * 1024) return (Math.round(n / 1024 / 1024 * 10) / 10) + 'MB';
+  if(n >= 1024) return Math.round(n / 1024) + 'KB';
+  return n + 'B';
+}
+function updaterPanelInnerHTML(){
+  const st = appUpdaterStatus() || {};
+  const busy = !!ui.updaterBusy || !!st.busy;
+  const msg = ui.updaterMsg || st.lastMessage || '';
+  const using = !!st.usingUpdate;
+  let html = '<div class="upd-row">' +
+    '<span class="upd-chip ' + (using ? 'upd' : 'basic') + '">' + (using ? '🔄 업데이트판 사용 중' : '📦 내장 기본판 사용 중') + '</span>' +
+    '<span class="muted" style="font-weight:800;font-size:13.5px">앱 버전 ' + esc(st.appVersion || '-') + ' · 웹 ' + fmtUpdBytes(using ? st.updateBytes : st.bundledBytes) + '</span></div>';
+  if(msg) html += '<div class="upd-msg' + (st.lastResult === 'failed' ? ' bad' : '') + '">' + esc(msg) + '</div>';
+  if(st.updateAvailable && st.latestRelease){
+    html += '<div class="upd-msg bad">🆕 새 앱 버전 <b>' + esc(st.latestRelease) + '</b>이(가) 있어요. 새 기능은 앱(APK)을 다시 설치해야 해요.' +
+      (st.latestReleaseUrl ? ' <a href="' + esc(st.latestReleaseUrl) + '" target="_blank" rel="noopener">릴리스 페이지 열기 →</a>' : '') + '</div>';
+  }
+  html += '<div class="backup-row" style="margin-top:10px">' +
+    '<button class="btn btn-primary" onclick="App.updaterCheck()" ' + (busy ? 'disabled' : '') + '>' + (busy ? '⏳ 확인 중…' : '🔄 최신판 확인 및 적용') + '</button>' +
+    '<button class="btn btn-ghost" onclick="App.updaterReset()" ' + (busy || !using ? 'disabled' : '') + '>↩ 내장 기본판으로 복구</button>' +
+  '</div>';
+  return html;
+}
+function updaterPanelHTML(){
+  if(!appUpdaterAvailable()) return '';
+  return '<div class="psection" id="updaterPanel" style="border-color:#b2f2bb">' +
+    '<h3>🔄 공부방 최신판 업데이트 <small>앱을 다시 설치하지 않고 공부방 웹을 최신판으로 바꿔요</small></h3>' +
+    '<div class="info-tip">인터넷에서 최신 공부방을 내려받아 앱 안에 저장해요. 별·이름·이력·Gemini 키는 그대로 유지돼요.</div>' +
+    '<div id="updaterPanelBody">' + updaterPanelInnerHTML() + '</div>' +
+  '</div>';
+}
+function refreshUpdaterPanel(){
+  const el = document.getElementById('updaterPanelBody');
+  if(el) el.innerHTML = updaterPanelInnerHTML();
+}
 function renderParentBackup(){
-  return '<div class="psection">' +
+  return updaterPanelHTML() +
+  '<div class="psection">' +
     '<h3>🔑 부모 PIN 변경 <small>숫자 4자리로 바꿔요 (처음 PIN은 0000)</small></h3>' +
     '<div class="p-row">' +
       '<input class="inp" id="pinNew" type="password" inputmode="numeric" maxlength="4" placeholder="새 PIN 4자리" style="width:150px">' +
