@@ -847,8 +847,9 @@ function speakText(text, lang){
   const lg = String(lang || '').toLowerCase().indexOf('ko') === 0 ? 'ko-KR' : 'en-US';
   try{
     if(window.AndroidTTS && typeof window.AndroidTTS.speak === 'function'){
-      window.AndroidTTS.speak(t, lg);
-      return true;
+      // v1.0.2: TTS 엔진이 준비되지 않았거나 초기화에 실패하면 앱이 false를 돌려줘요.
+      // 그때는 아래 speechSynthesis로 넘어가고, 둘 다 안 되면 호출한 쪽이 안내 토스트를 띄워요.
+      if(window.AndroidTTS.speak(t, lg)) return true;
     }
   }catch(e){}
   try{
