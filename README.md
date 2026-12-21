@@ -4,7 +4,7 @@
 >
 > **2026-12-21 v1.0.1 추가**: ⑥ 모든 영단어(178개)에 **한글 발음 표기 `[애플]`** + `🔊 듣기/다시 듣기` 버튼(1단계 영어 카드 진입·이동 시 자동 1회 발음) ⑦ 모든 과목 문제 지문 **`🔊 읽어 주기`**(한국어 TTS) + **둘째(5~7세) 자동 읽어 주기** ⑧ 안드로이드 앱 안 **`🔄 공부방 최신판 업데이트`** 패널(부모 모드 → 💾 백업·PIN) ⑨ AI 영어 세트에도 한글 발음(pron)·듣기 생성·표시 ⑩ Gemini AI 프롬프트에 한글 발음 스키마 추가
 
-> **2026-12-21 v1.0.2**: TTS 재생 실패 대비 보강 — `speakText()`가 `window.AndroidTTS.speak(t, lg)`의 **반환값이 true일 때만** 성공으로 보고, false(엔진 초기화 실패·준비 전)면 브라우저 `speechSynthesis`로 대체 시도합니다. 둘 다 실패하면 `🔊` 버튼이 “이 기기에서는 … 재생할 수 없어요” 토스트를 띄웁니다(안드로이드 앱 쪽 근본 원인은 `AndroidManifest.xml` `<queries>` TTS 선언 누락이었고 APK v1.0.2에서 수정).
+> **2026-12-21 v1.0.2**: TTS 재생 실패 대비 보강 — `speakText()`가 `window.AndroidTTS.speak(t, lg)`의 **반환값이 true일 때만** 성공으로 보고, false(엔진 초기화 실패·준비 전)면 브라우저 `speechSynthesis`로 대체 시도합니다. 둘 다 실패하면 `🔊` 버튼이 “이 기기에서는 … 재생할 수 없어요” 토스트를 띄웁니다(안드로이드 앱 쪽 근본 원인은 `AndroidManifest.xml` `<queries>` TTS 선언 누락이었고 APK v1.0.2에서 수정. 삼성 TTS 태블릿에서 여전히 실패해 **APK v1.0.3**에서 다중 TTS 엔진 탐색·온라인 TTS 백업을 추가).
 >
 > **2026-12-21 v1.0.3**: ⑪ 실전 퀴즈·협동 보스 레이드에서 틀린 문제를 아이별 **`wrongNotes`(오답노트)** 에 자동 저장 ⑫ 홈 프로필 카드·홈 바로가기 카드·오늘의 공부 상/하단 **`📝 오답노트 (N개)`** 진입 배지 ⑬ 오답노트 목록(과목 배지·틀린 횟수·`🔊 읽어 주기`·영단어 `[한글 발음]`/`🔊 듣기`·개별 `다시 풀기 ▶`/`삭제`)과 **`🔥 오답 전체 다시 풀기`** ⑭ 다시 풀기에서 맞히면 **정복 완료! 졸업** · **3문제 정복마다 보너스 별 +1개**(사용 이력 기록) ⑮ 부모 모드 → 💾 백업·PIN의 **📝 오답노트 관리(전체 비우기)**
 
@@ -150,7 +150,7 @@
 ### v1.0.3 변경 파일
 - `projects/home-study-web/index.html` — 387,530바이트 · md5 `ec1e72a5225cbcad59e13dd4532bfb52` · esprima 파싱 통과. 기존 v1.0.1~v1.0.2 기능(`speakText`·`AndroidTTS.speak` 반환값 확인·`EN_PRON`·`autoReadScreen`·`AndroidUpdater`)은 그대로 유지.
 - `downloads/우리집-공부방.html` — 본체와 바이트 동일.
-- `projects/home-study-android/app/src/main/assets/index.html` — 새 웹과 동일하게 갱신, `BundledAssetTest`의 md5/크기·v1.0.3 기능 검사 갱신(APK 재빌드는 생략, v1.0.2 앱의 `🔄 최신판 확인 및 적용`으로 이 웹을 받음).
+- `projects/home-study-android/app/src/main/assets/index.html` — 새 웹과 동일하게 갱신, `BundledAssetTest`의 md5/크기·v1.0.3 기능 검사 갱신. 뒤이어 **APK v1.0.3**도 재빌드(다중 TTS 엔진 탐색·온라인 TTS 백업 포함, 릴리스 `v1.0.3` 에셋 `home-study-v1.0.3.apk`).
 
 ## v1.0.3 검증 기록 (2026-12-21, 실제 Chrome 브라우저 · 최종 빌드 387,530바이트 그대로)
 - 이 환경의 브라우저는 `file://`·`127.0.0.1`이 막혀 있어, 최종 `index.html`을 CodeSandbox 비공개 정적 미리보기로 그대로 업로드(오류 수집 스크립트만 추가, 미공개 URL·사용자 공유용 아님)해 Chrome에서 검증했다. `window.__errs` 전 과정 `[]`.
@@ -163,7 +163,7 @@
 - **다시 풀기(77·78·79)**: `🔥 오답 전체 다시 풀기 (3문제)` → 1번 맞힘: "정복 완료! 오답노트에서 졸업했어요 🎉"·"다음 보너스까지 2문제"·노트 3→2개·`wrongClearCount` 1·이력 `type:'wrong'` 기록. 2번 일부러 틀림: 정답 49·해설·"오답노트에 남겨 둘게요"·`wrongCount` 2→3 유지. 3번 맞힘·이어서 영어 오답 정복: 정복 누적 3번째에서 "🎁 3문제 정복 보너스 별 +1개!"·별 2→3개·이력 `별 +1` 확인. 완료 화면(1문제 중 0문제 정복 · 남은 오답 3개 / 지금까지 정복한 오답 0문제) 확인.
 - **호환성**: `wrongNotes`·`wrongClearCount` 없는 예전 상태 → `normalizeState()`가 `[]`/`0` 보정, 별·기존 값 유지. JSON 문자열 왕복(`JSON.stringify` → `normalizeState`)에서 `wrongNotes`·`wrongClearCount`·`word`/`pron`·보기 그대로 유지.
 - **부모 모드(80)**: PIN `0000` → 💾 백업·PIN → `📝 오답노트 관리`(첫째 남은 오답 1개·정복 3문제 / 둘째 0개) → `오답노트 전체 비우기` 확인 모달 → 비움 후 `wrongClearCount` 3 유지.
-- **안드로이드 프로젝트**: `app/src/main/assets/index.html`을 새 웹과 동일하게 맞추고 `BundledAssetTest`의 md5/크기·v1.0.3 기능 검사를 갱신 → 오프라인 유닛 테스트 59개 전부 통과(실패 0). **APK 재빌드는 생략**(v1.0.2 앱은 `🔄 최신판 확인 및 적용`으로 이 웹을 바로 받음).
+- **안드로이드 프로젝트**: `app/src/main/assets/index.html`을 새 웹과 동일하게 맞추고 `BundledAssetTest`의 md5/크기·v1.0.3 기능 검사를 갱신 → 오프라인 유닛 테스트 59개 전부 통과(실패 0). 오답노트 웹 단계에서는 APK 재빌드를 생략했고( v1.0.2 앱은 `🔄 최신판 확인 및 적용`으로 이 웹을 받음), 이어서 TTS 수정 **APK v1.0.3**을 빌드·배포함.
 - **코드 내 개인정보 점검**: `index.html`에 아이 실명·개인정보 0건, 실제 Gemini 키 없음. 외부 URL 변동 없음.
 
 ## 검증 기록 (2026-12-21, 실제 Chrome 브라우저 · 최종 빌드 331,348바이트 그대로)
@@ -194,6 +194,13 @@
   - 안드로이드 브리지 모의 `AndroidTTS.speak(text, lang)`: 영어 버튼 `en-US`, 읽어 주기 `ko-KR`로 호출 확인. `AndroidTTS`가 없을 때 실제 Chrome `speechSynthesis`로 `ko-KR`·`en-US` 모두 예외 없이 호출(true).
   - 부모 모드 → 💾 백업·PIN: `AndroidUpdater` 모의 브리지로 `📦 내장 기본판 사용 중` → `🔄 최신판 확인 및 적용`(확인 중 → `🔄 업데이트판 사용 중` + 새 최신판 적용 메시지) → `↩ 내장 기본판으로 복구`(복구 메시지) → 새 앱 버전 안내 배너·릴리스 링크 확인. `AndroidUpdater`가 없는 일반 브라우저에서는 패널이 보이지 않음.
 - **코드 내 개인정보 점검**: 아이 실명 0건, 실제 Gemini 키 없음. 외부 URL은 SVG 네임스페이스·Gemini API·안내 링크뿐.
+
+## 🔊 안드로이드 APK v1.0.3 — 다중 TTS 엔진 탐색 · 온라인 TTS 백업 (2026-12-21)
+- 삼성 TTS가 기본 엔진인 태블릿에서 v1.0.2로도 `🔊 읽어 주기`가 “이 기기에서는 읽어 주기를 할 수 없어요”로 실패하던 문제를 네이티브 `TtsBridge` 안에서 해결했습니다(HTML 변경 없음, md5 `ec1e72a5225cbcad59e13dd4532bfb52` 그대로).
+- 기본 엔진 초기화 실패(`ERROR`)·한국어/영어 음성 데이터 없음(`LANG_MISSING_DATA`/`LANG_NOT_SUPPORTED`)·`speak()` 실패 시 설치된 다른 엔진을 찾아 `com.google.android.tts` 우선으로 `TextToSpeech(this, listener, enginePkg)` 재초기화.
+- 내장 엔진이 모두 안 되면 `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl={ko|en}&q=…`(User-Agent) MP3를 백그라운드로 받아(180자 분할) `cacheDir/tts_fallback.mp3`에 저장하고 `MediaPlayer`로 재생. `onDestroy`에서 정리. 오프라인·실패는 토스트 안내.
+- 권한 `ACCESS_NETWORK_STATE` 추가. 단위 테스트 75개 전부 통과.
+- APK: `/workspace/downloads/우리집-공부방.apk` 5,871,306 bytes · SHA-256 `84c718fc3bc8feb72b9e60ef13172ee546bfc409c1ff9c5e8308583e9973c191` · 릴리스 https://github.com/skimgh20/home-study/releases/tag/v1.0.3 (에셋 `home-study-v1.0.3.apk`).
 
 ## 알려진 한계
 - localStorage 특성상 브라우저 시크릿 모드·사이트 데이터 삭제 시 기록이 사라진다 → 부모 모드 `JSON 내보내기`로 백업(단, Gemini API 키는 백업에 포함되지 않으므로 새 브라우저에서 다시 입력).
