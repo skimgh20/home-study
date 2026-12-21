@@ -6,7 +6,7 @@
 - 본체: `index.html` (저장소 루트 / 로컬 `projects/home-study-web/index.html`, 단일 파일, 외부 네트워크·라이브러리 없음, 331,348바이트 ≈ 324KB)
 - 배포용 복사본: `downloads/우리집-공부방.html` (본체와 **바이트 동일**, md5 `12cb4f02dd719e682628bc20cb86ddc8`)
 - 화면 캡처(로컬 전용, 공개 저장소에는 포함하지 않음): `projects/home-study-web/screenshots/` — 01~26 (v1 기능), 27~51 (3단계 예습·레벨·맞춤 문제·AI 검증), **52~58 (남매 대결 제거·기본 이름 첫째/둘째·AI 키 안내·과거 기록 호환 검증)**
-- 공개 배포: GitHub Pages — https://skimgh20.github.io/home-study/ (저장소 `skimgh20/home-study`, `main` 브랜치 루트)
+- 공개 배포: GitHub `skimgh20/home-study` `main` 브랜치 루트(`index.html`·`README.md`) — GitHub Pages 주소(활성화 후): https://skimgh20.github.io/home-study/
 
 ## 실행 방법
 1. `우리집-공부방.html`을 크롬/엣지에서 **더블클릭**으로 연다 (서버·인터넷·계정 필요 없음. AI 기능을 쓸 때만 인터넷 필요).
@@ -105,7 +105,7 @@
   - 남은 기능 정상: 보스 레이드 시작·정답 시 HP 100→80·턴 전환(첫째→둘째)(`56-boss-ok.png`) / 별 상점 목록·룰렛·사다리타기 렌더(`57-rewards-ok.png`) / 오늘의 공부 → 1단계 예습 화면(스텝 `1단계 보기 → 2단계 연습 → 3단계 실전`) / 사용 이력 렌더. 전 과정 `window.__errs = []`.
   - **기존 저장 데이터 호환**(`58-history-legacy-battle-record.png`): `settings.battleWin=5·battleLose=2`, `type:'battle'` 과거 기록 2건, `level`·`customQ` 없는 예전 `uriJipStudyRoom_v1` 데이터로 로드 → 오류 0. 메모리 상태 `settings={questReward:2, bossReward:3}`(대결 설정 자동 정리), 단계 `g3`/`a5`·`customQ: []` 보정, 저장된 아이 이름은 자동 변경 없이 그대로 유지(이름은 부모 모드에서 직접 변경), 과거 대결 기록 2건은 사용 이력에 정상 표시.
 - **코드 내 개인정보 점검**: 최종 `index.html`·`README.md`에 아이 실명(이전 이름·로마자 표기) 0건이며 사용자 이름·연락처·주소·계정 정보 없음. `AIza…`·`AQ.…`는 안내 문구에만 있고 실제 API 키는 없음(JS에 하드코딩 없음, 키는 브라우저 `localStorage`의 `uriJipStudyRoom_geminiKey_v1`에만 저장). 외부 URL은 SVG 네임스페이스(`http://www.w3.org/2000/svg`)와 Gemini API 주소뿐.
-- **배포 검증**: GitHub `skimgh20/home-study`(public) `main` 루트에 `index.html`·`README.md`만 푸시(스크린샷·테스트 파일 제외). GitHub Pages를 `main` / `/`로 활성화 후 https://skimgh20.github.io/home-study/ 접속 → 페이지 정상 로드·기본 이름 `첫째`/`둘째`·상단 5개 탭(남매 대결 없음)·콘솔 오류 0건 확인.
+- **배포 상태**: GitHub `skimgh20/home-study`(public) `main` 루트에 `index.html`·`README.md`만 푸시 완료(스크린샷·테스트 파일 제외). GitHub Pages(`main` / `/`) 활성화는 이 연결의 GitHub 권한(`pages=write, administration=write`)이 없어 API에서 403이 났고, 저장소 설정에서 직접 켜야 한다(저장소 → Settings → Pages → Deploy from a branch → `main` / `(root)` → Save). 활성화되면 https://skimgh20.github.io/home-study/ 에서 페이지가 열린다.
 
 ## 알려진 한계
 - localStorage 특성상 브라우저 시크릿 모드·사이트 데이터 삭제 시 기록이 사라진다 → 부모 모드 `JSON 내보내기`로 백업(단, Gemini API 키는 백업에 포함되지 않으므로 새 브라우저에서 다시 입력).
