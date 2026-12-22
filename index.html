@@ -520,6 +520,135 @@ input,select{font-family:inherit}
 .wn-nextinfo{font-size:14px;color:#0b8a62;font-weight:800}
 .wn-badge-num{display:inline-block;background:#fff;color:#c2255c;border-radius:999px;padding:1px 8px;font-size:13px;margin-left:2px;border:1.5px solid #ffc9e0}
 
+/* ---------- 처음(0단계) 한글·숫자 따라 쓰기 (v1.0.4) ---------- */
+.lv0-entry{display:flex;align-items:center;gap:14px;width:100%;border:none;cursor:pointer;text-align:left;border-radius:26px;padding:18px 20px;margin:0 0 16px;color:#fff;background:linear-gradient(135deg,#8a7bf7 0%,#6c5ce7 55%,#ff6b9d 130%);box-shadow:0 6px 0 #4a3bb5,0 12px 24px rgba(108,92,231,.25);font-family:inherit;transition:transform .08s}
+.lv0-entry:active{transform:translateY(3px);box-shadow:0 2px 0 #4a3bb5}
+.lv0-entry-emoji{font-size:46px;width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lv0-entry-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.lv0-entry-title{font-size:22px;font-weight:900;letter-spacing:-.5px}
+.lv0-entry-desc{font-size:14px;font-weight:700;opacity:.95;line-height:1.4;word-break:keep-all}
+.lv0-entry-prog{font-size:12.5px;font-weight:900;background:rgba(255,255,255,.24);border-radius:999px;padding:2px 10px;align-self:flex-start;margin-top:2px}
+.lv0-entry-go{font-size:17px;font-weight:900;background:#fff;color:#5f3dc4;border-radius:999px;padding:10px 16px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.lv0-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+.lv0-title{font-size:21px;font-weight:900;flex:1;min-width:160px}
+.lv0-prog{font-size:13.5px;color:var(--ink-soft);font-weight:800;background:#eef1ff;border-radius:999px;padding:2px 10px;margin-left:4px}
+.lv0-star-pill{background:#fff8db;border:2px solid #ffe58a;border-radius:999px;padding:5px 14px;font-weight:900;color:#7a5200;font-size:15px;white-space:nowrap}
+.lv0-hero{display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,#efeaff,#fff1f7);border:3px solid #e3dcff;border-radius:28px;padding:22px 24px;margin-bottom:18px;flex-wrap:wrap}
+.lv0-hero-ico{font-size:56px;width:88px;height:88px;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 0 #e3dcff;flex-shrink:0}
+.lv0-hero-body{flex:1;min-width:200px}
+.lv0-hero-body h1{margin:0 0 6px;font-size:27px;font-weight:900;letter-spacing:-.5px}
+.lv0-hero-body p{margin:0 0 10px;color:var(--ink-soft);font-weight:800;font-size:15px;line-height:1.5;word-break:keep-all}
+.lv0-hero-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lv0-hero-chip{display:inline-block;font-size:12.5px;font-weight:900;color:#5f3dc4;background:#fff;border:1.5px solid #d9d3fb;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.lv0-menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lv0-mcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;border:3px solid #e9edff;background:#fff;border-radius:26px;padding:20px 18px 18px;box-shadow:0 6px 0 #e3e8ff;transition:transform .08s,border-color .15s}
+.lv0-mcard:hover{border-color:#c5bdfa}
+.lv0-mcard:active{transform:translateY(3px);box-shadow:0 2px 0 #e3e8ff}
+.lv0-mcard-ico{width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;margin-bottom:4px}
+.lv0-mcard-ico.violet{background:#efeaff;color:#5f3dc4}
+.lv0-mcard-ico.pink{background:#fff0f6;color:#c2255c}
+.lv0-mcard-ico.mint{background:#e6fcf5;color:#0b8a62}
+.lv0-mcard-ico.orange{background:#fff4e6;color:#c05600}
+.lv0-mcard-ico.sky{background:#e7f5ff;color:#1971c2}
+.lv0-mcard-ico.yellow{background:#fff9db;color:#8a6500}
+.lv0-mcard-title{font-size:19px;font-weight:900}
+.lv0-mcard-desc{font-size:13.5px;font-weight:700;color:var(--ink-soft);line-height:1.45;word-break:keep-all}
+.lv0-mcard-prog{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:900;color:#0b8a62;background:#e6fcf5;border:1.5px solid #96f2d7;border-radius:999px;padding:2px 10px}
+.lv0-mcard-prog.done{background:#fff3bf;border-color:#ffe58a;color:#7a5200}
+.lv0-foot{text-align:center;margin-top:18px;color:var(--ink-soft);font-weight:800;font-size:13.5px}
+.lv0-chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.lv0-chip{border:2px solid #dfe3ff;background:#fff;border-radius:14px;min-width:46px;height:46px;padding:0 10px;font-size:22px;font-weight:900;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #dfe3ff;font-family:inherit}
+.lv0-chip:active{transform:translateY(2px);box-shadow:0 1px 0 #dfe3ff}
+.lv0-chip.active{background:#efeaff;border-color:#8a7bf7;color:#5f3dc4;box-shadow:0 3px 0 #8a7bf7}
+.lv0-chip.done{background:#e6fcf5;border-color:#63e6be;color:#0b8a62}
+.lv0-chip.active.done{background:#d3f9d8}
+.lv0-layout{display:grid;grid-template-columns:minmax(260px,0.85fr) 1.15fr;gap:18px;align-items:start}
+.lv0-left{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:20px 16px}
+.lv0-bigchar{font-size:176px;font-weight:900;line-height:1.05;color:#4a38c9;text-shadow:0 5px 0 #e3dcff}
+.lv0-bigchar.num{font-size:156px;color:#0b8a62;text-shadow:0 5px 0 #c3fae8}
+.lv0-name{font-size:20px;font-weight:900;color:var(--ink)}
+.lv0-count-now{font-size:15px;color:#0b8a62;font-weight:900}
+.lv0-word{font-size:24px;font-weight:900;background:#fff8db;border:2px solid #ffe58a;border-radius:16px;padding:6px 16px;color:#7a5200}
+.lv0-status{font-size:13px;font-weight:800;color:var(--ink-soft);margin-top:2px}
+.lv0-num-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.lv0-count-dots{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:4px 0 6px;max-width:330px}
+.lv0-count-dot{position:relative;width:58px;height:58px;border-radius:18px;border:3px solid #e3e8ff;background:#f8f9ff;font-size:30px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;filter:grayscale(1);opacity:.55;transition:transform .12s,opacity .15s,filter .15s;font-family:inherit;padding:0}
+.lv0-count-dot:active{transform:scale(.94)}
+.lv0-count-dot.on{filter:grayscale(0);opacity:1;background:#fff9db;border-color:#ffd43b;box-shadow:0 4px 0 #ffe066;transform:scale(1.06)}
+.lv0-count-num{position:absolute;bottom:-9px;right:-7px;background:#6c5ce7;color:#fff;font-size:13px;font-weight:900;border-radius:999px;min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;padding:0 4px}
+.lv0-tip2{font-size:13px;font-weight:800;color:var(--ink-soft)}
+.lv0-draw{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 16px}
+.lv0-box{position:relative;width:min(100%,430px);aspect-ratio:1/1;border-radius:24px;background:#fffdf5;border:3px dashed #cfd5fc;overflow:hidden;box-shadow:inset 0 2px 10px rgba(108,92,231,.06)}
+.lv0-guide,.lv0-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lv0-guide{pointer-events:none}
+.lv0-canvas{touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.lv0-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lv0-praise{width:100%;text-align:center}
+.lv0-praise.show{animation:pop .45s}
+.lv0-praise-in{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;background:#e6fcf5;border:2px solid #63e6be;color:#0b8a62;font-weight:900;font-size:17px;border-radius:18px;padding:10px 16px}
+.lv0-pw{background:#fff;border-radius:999px;padding:2px 10px;border:1.5px solid #96f2d7}
+.lv0-star-gain{background:#fff3bf;color:#7a5200;border-radius:999px;padding:2px 10px;border:1.5px solid #ffe58a}
+.lv0-again{font-size:14px;color:#0b8a62}
+.lv0-legend{font-size:12.5px;font-weight:800;color:var(--ink-soft);text-align:center;line-height:1.5}
+.lv0-combine-card{display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px 18px}
+.lv0-eq-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.lv0-slot{width:104px;height:104px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900;border:3px solid #e3e8ff;background:#f8f9ff;color:#5f3dc4}
+.lv0-slot.v{color:#c2255c;background:#fff0f6;border-color:#ffd0e0}
+.lv0-slot.r{width:124px;height:124px;font-size:78px;color:#0b8a62;background:#e6fcf5;border-color:#96f2d7}
+.lv0-slot.empty{color:#c9cde8;background:#f8f9ff;border-color:#e3e8ff}
+.lv0-pop{animation:pop .45s}
+.lv0-op{font-size:40px;font-weight:900;color:var(--ink-soft)}
+.lv0-combine-say{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:17px;font-weight:900;color:var(--ink-soft);text-align:center}
+.lv0-combine-say b{color:#0b8a62;font-size:22px}
+.lv0-pack{width:100%;max-width:840px}
+.lv0-pack-label{font-size:14px;font-weight:900;color:var(--ink-soft);margin-bottom:8px}
+.lv0-btnrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.lv0-jbtn{width:78px;height:78px;border-radius:22px;border:3px solid #e3e8ff;background:#fff;font-size:38px;font-weight:900;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #e3e8ff;font-family:inherit;transition:transform .08s}
+.lv0-jbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #e3e8ff}
+.lv0-jbtn.v{color:#c2255c}
+.lv0-jbtn.on{background:#efeaff;border-color:#8a7bf7;color:#5f3dc4;box-shadow:0 4px 0 #8a7bf7}
+.lv0-jbtn.v.on{background:#fff0f6;border-color:#ff6b9d;color:#c2255c;box-shadow:0 4px 0 #ff6b9d}
+.lv0-made{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;font-weight:900;color:var(--ink-soft);font-size:14px;margin-top:4px}
+.lv0-made-chip{background:#e6fcf5;border:2px solid #96f2d7;color:#0b8a62;border-radius:999px;padding:3px 12px;font-size:18px}
+.lv0-qcard{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 16px;text-align:center}
+.lv0-qshow{font-size:72px;line-height:1.15;letter-spacing:4px;min-height:92px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;max-width:760px}
+.lv0-qshow.count{font-size:46px;letter-spacing:0;gap:6px}
+.lv0-qshow.emoji{font-size:96px}
+.lv0-qsay{font-size:15.5px;font-weight:900;color:#5f3dc4;background:#efeaff;border-radius:999px;padding:4px 14px}
+.lv0-qopts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;width:100%;margin-top:6px}
+.lv0-qopt{min-width:132px;height:132px;padding:0 20px;border-radius:28px;border:4px solid #e3e8ff;background:#fff;font-size:64px;font-weight:900;color:var(--ink);cursor:pointer;box-shadow:0 6px 0 #e3e8ff;font-family:inherit;transition:transform .08s}
+.lv0-qopt:active{transform:translateY(3px);box-shadow:0 2px 0 #e3e8ff}
+.lv0-qopt.ok{background:#e6fcf5;border-color:#12b886;color:#0b8a62;box-shadow:0 6px 0 #96f2d7}
+.lv0-qopt.no{background:#fff5f5;border-color:#ff8787;color:#c92a2a;box-shadow:0 6px 0 #ffc9c9;animation:shake .35s}
+.lv0-qopt:disabled{cursor:default}
+.lv0-qfeed{min-height:30px;font-size:20px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.lv0-qfeed.ok{color:#0b8a62}
+.lv0-qfeed.no{color:#c92a2a}
+.lv0-done-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:30px 20px}
+.lv0-done-emoji{font-size:72px;line-height:1.1}
+.lv0-done-title{font-size:27px;font-weight:900}
+.lv0-done-sub{font-size:16px;font-weight:800;color:var(--ink-soft)}
+@media (max-width:960px){
+  .lv0-menu-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:680px){
+  .lv0-menu-grid{grid-template-columns:1fr}
+  .lv0-layout{grid-template-columns:1fr}
+  .lv0-bigchar{font-size:124px}
+  .lv0-bigchar.num{font-size:112px}
+  .lv0-qopt{min-width:92px;height:104px;font-size:46px;padding:0 12px}
+  .lv0-slot{width:84px;height:84px;font-size:50px}
+  .lv0-slot.r{width:100px;height:100px;font-size:60px}
+  .lv0-jbtn{width:64px;height:64px;font-size:30px;border-radius:18px}
+  .lv0-entry{padding:14px 14px;gap:10px}
+  .lv0-entry-emoji{width:54px;height:54px;font-size:34px;border-radius:16px}
+  .lv0-entry-title{font-size:18.5px}
+  .lv0-entry-go{padding:8px 12px;font-size:15px}
+  .lv0-hero{padding:16px}
+  .lv0-hero-ico{width:64px;height:64px;font-size:40px;border-radius:20px}
+  .lv0-hero-body h1{font-size:22px}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:960px){
   .profile-grid{grid-template-columns:1fr}
@@ -703,6 +832,8 @@ const LEVELS = {
       subjects:{ math:'약수·배수·분수 연산·도형 넓이', english:'초5 심화 영단어 45개', korean:'맞춤법·사자성어·관용표현 42문항' } }
   ],
   child2: [
+    { id:'lv0', name:'처음(0단계)', recommended:false, desc:'글씨가 처음이에요 · ㄱ~ㅎ·ㅏ~ㅣ 소리 듣고 따라 쓰기 · 1~10 세고 따라 쓰기 · 듣고 찾기 놀이',
+      subjects:{ hangul:'ㄱ~ㅎ·ㅏ~ㅣ 따라 쓰기', number:'1~10 세고 따라 쓰기', brain:'듣고 찾기 놀이' } },
     { id:'a5', name:'5세 기초', recommended:false, desc:'그림 낱말·초성 읽기 · 1~10 세기·한 자리 덧셈/뺄셈 · 색깔·동물·반대말',
       subjects:{ hangul:'그림 낱말·초성 퀴즈', number:'1~10 세기·한 자리 덧셈·뺄셈', brain:'색깔·동물·반대말' } },
     { id:'a6', name:'6세 도약', recommended:true, desc:'받침·쌍자음 낱말과 첫소리 · 10 모으기·덧셈/뺄셈 · 도형·계절·수·수수께끼',
@@ -727,7 +858,7 @@ function subjectDescFor(cid, key){
   return s.desc || '';
 }
 function defaultChild(name, emoji, grade, level){
-  return { name, emoji, grade, level: level || 'g3', stars:0, todayDate:todayKey(), today:{}, minutes:{}, coupons:[], wishTickets:0, wrongNotes:[], wrongClearCount:0 };
+  return { name, emoji, grade, level: level || 'g3', stars:0, todayDate:todayKey(), today:{}, minutes:{}, coupons:[], wishTickets:0, wrongNotes:[], wrongClearCount:0, lv0: defaultLv0() };
 }
 function defaultState(){ return {
   version: 1,
@@ -801,10 +932,18 @@ function normalizeState(s){
       c.wrongNotes = cleanNotes;
     }
     if(typeof c.wrongClearCount !== 'number' || isNaN(c.wrongClearCount) || c.wrongClearCount < 0) c.wrongClearCount = 0;
+    // 처음(0단계) 따라 쓰기 기록(v1.0.4): 예전 데이터·백업에 없어도 안전하게 보정
+    if(!c.lv0 || typeof c.lv0 !== 'object') c.lv0 = defaultLv0();
+    else {
+      if(!c.lv0.trace || typeof c.lv0.trace !== 'object' || Array.isArray(c.lv0.trace)) c.lv0.trace = {};
+      if(!c.lv0.count || typeof c.lv0.count !== 'object' || Array.isArray(c.lv0.count)) c.lv0.count = {};
+      if(!c.lv0.combine || typeof c.lv0.combine !== 'object' || Array.isArray(c.lv0.combine)) c.lv0.combine = {};
+      if(!c.lv0.quiz || typeof c.lv0.quiz !== 'object' || Array.isArray(c.lv0.quiz)) c.lv0.quiz = {};
+    }
   }
   // 학습 단계(레벨) 기본값 보정
   if(!['g3','g4','g5'].includes(s.children.child1.level)) s.children.child1.level = 'g3';
-  if(!['a5','a6','a7'].includes(s.children.child2.level)) s.children.child2.level = 'a5';
+  if(!['lv0','a5','a6','a7'].includes(s.children.child2.level)) s.children.child2.level = 'a5';
   if(!Array.isArray(s.customQ)) s.customQ = [];
   if(!Array.isArray(s.shop)) s.shop = def.shop;
   if(!s.wheel || !Array.isArray(s.wheel.items)) s.wheel = def.wheel;
@@ -1165,7 +1304,8 @@ const ui = {
   aiModel: '',
   updaterBusy: false,
   updaterMsg: '',
-  wrongRetry: null
+  wrongRetry: null,
+  lv0: null
 };
 
 /* ============ 7. 문제 은행 & 생성기 ============ */
@@ -3239,6 +3379,7 @@ const App = {
     if(tab !== 'boss') ui.boss = null;
     if(tab !== 'rewards'){ ui.ladder = null; }
     if(tab !== 'wrong') ui.wrongRetry = null;
+    if(tab !== 'lv0') ui.lv0 = null;
     render();
   },
   closeModal(){ hideModal(); render(); },
@@ -4402,8 +4543,227 @@ const App = {
     state = defaultState();
     state.parentPin = pin; state.soundOn = sound;
     save(); hideModal();
-    ui.studyQuiz = null; ui.boss = null; ui.ladder = null; ui.wheelRot = 0; ui.wrongRetry = null;
+    ui.studyQuiz = null; ui.boss = null; ui.ladder = null; ui.wheelRot = 0; ui.wrongRetry = null; ui.lv0 = null;
     Sound.click(); toast('모든 데이터를 초기화했어요'); render();
+  },
+
+  /* ---------- 처음(0단계) 한글·숫자 따라 쓰기 (v1.0.4) ---------- */
+  lv0Open(screen, kind, idx){
+    Sound.ensure(); Sound.click();
+    const prev = ui.lv0 || {};
+    state.activeChild = 'child2';
+    if(!screen) screen = 'menu';
+    const next = { screen: screen, kind: (kind === 'v' ? 'v' : 'c'), idx: 0, saidKey: '', counted: 0 };
+    if(screen === 'trace'){
+      next.kind = kind === 'v' ? 'v' : 'c';
+      const len = next.kind === 'v' ? LV0_VOWELS.length : LV0_CONS.length;
+      next.idx = Math.max(0, Math.min(len - 1, Number(idx) || 0));
+    } else if(screen === 'num'){
+      next.idx = Math.max(0, Math.min(LV0_NUMS.length - 1, Number(idx) || 0));
+    } else if(screen === 'combine'){
+      next.c = prev.screen === 'combine' ? prev.c : null;
+      next.v = prev.screen === 'combine' ? prev.v : null;
+      next.res = prev.screen === 'combine' ? prev.res : null;
+      next.just = prev.screen === 'combine' ? prev.just : false;
+    } else if(screen === 'hquiz' || screen === 'nquiz'){
+      next.quiz = lv0BuildQuiz(screen === 'hquiz' ? 'hangul' : 'number');
+    }
+    ui.lv0 = next;
+    ui.studyQuiz = null; ui.boss = null; ui.wrongRetry = null;
+    ui.tab = 'lv0';
+    save();
+    try{ window.scrollTo(0, 0); }catch(e){}
+    render();
+  },
+  lv0Menu(){
+    Sound.click();
+    ui.lv0 = { screen: 'menu' };
+    try{ window.scrollTo(0, 0); }catch(e){}
+    render();
+  },
+  lv0PickIdx(i){
+    const l = ui.lv0; if(!l) return;
+    const list = l.screen === 'num' ? LV0_NUMS : (l.kind === 'v' ? LV0_VOWELS : LV0_CONS);
+    l.idx = Math.max(0, Math.min(list.length - 1, Number(i) || 0));
+    l.saidKey = ''; l.counted = 0;
+    Sound.click(); render();
+  },
+  lv0Prev(){
+    const l = ui.lv0; if(!l) return;
+    const list = l.screen === 'num' ? LV0_NUMS : (l.kind === 'v' ? LV0_VOWELS : LV0_CONS);
+    l.idx = (l.idx - 1 + list.length) % list.length;
+    l.saidKey = ''; l.counted = 0;
+    Sound.click(); render();
+  },
+  lv0Next(){
+    const l = ui.lv0; if(!l) return;
+    const list = l.screen === 'num' ? LV0_NUMS : (l.kind === 'v' ? LV0_VOWELS : LV0_CONS);
+    l.idx = (l.idx + 1) % list.length;
+    l.saidKey = ''; l.counted = 0;
+    Sound.click(); render();
+  },
+  lv0Speak(){
+    const l = ui.lv0; const it = lv0Item(); if(!l || !it) return false;
+    Sound.click();
+    const say = l.screen === 'num' ? it.ko : (it.say || it.name);
+    const ok = speakKorean(say);
+    if(!ok) toast('이 기기에서는 소리를 재생할 수 없어요');
+    return ok;
+  },
+  lv0Clear(){
+    const tr = lv0Trace; if(!tr) return;
+    const d = tr.dctx;
+    d.save(); d.setTransform(1, 0, 0, 1, 0, 0); d.clearRect(0, 0, d.canvas.width, d.canvas.height); d.restore();
+    tr.covered = new Uint8Array(tr.mask.M * tr.mask.M); tr.coveredCount = 0;
+    tr.len = 0; tr.strokes = 0; tr.done = false; tr.ratio = 0; tr.drawing = false; tr.last = null;
+    const praise = document.getElementById('lv0Praise');
+    if(praise){ praise.classList.remove('show'); praise.innerHTML = ''; }
+    Sound.click();
+  },
+  lv0TraceDone(){
+    const l = ui.lv0, tr = lv0Trace; if(!l || !tr) return;
+    const item = tr.item, key = tr.key;
+    const c = state.children.child2;
+    c.lv0 = c.lv0 || defaultLv0(); c.lv0.trace = c.lv0.trace || {};
+    const t = todayKey();
+    let awarded = 0;
+    if(c.lv0.trace[key] !== t){
+      c.lv0.trace[key] = t; c.stars += 1; awarded = 1;
+      addHistory({ childId:'child2', type:'lv0', label:'✏️ 처음 ' + (l.screen === 'num' ? '숫자 ' : '한글 ') + item.ch + ' 따라 쓰기', detail:'손가락으로 따라 쓰기 성공 (' + (item.word || item.ko) + ') · 별 +1', stars:1 });
+      save();
+    }
+    Sound.correct();
+    setTimeout(function(){ Sound.star(); }, 260);
+    confetti(46, { center:true });
+    floatStar('⭐', window.innerWidth / 2, window.innerHeight / 2);
+    const praise = document.getElementById('lv0Praise');
+    if(praise){
+      const wordChip = item.word ? '<span class="lv0-pw">' + item.emoji + ' ' + esc(item.word) + '</span>' : '<span class="lv0-pw">' + item.emoji + ' ' + esc(item.ko) + '</span>';
+      praise.innerHTML = '<div class="lv0-praise-in">👏 참 잘했어요! <b>' + esc(item.ch) + '</b> 따라쓰기 성공! ' + wordChip + (awarded ? ' <span class="lv0-star-gain">⭐ +1</span>' : ' <span class="lv0-again">또 썼어요! 👏</span>') + '</div>';
+      praise.classList.remove('show'); void praise.offsetWidth; praise.classList.add('show');
+    }
+    const sc = document.getElementById('lv0StarNum'); if(sc) sc.textContent = c.stars;
+    const chip = document.querySelector('.lv0-chip[data-key="' + key + '"]'); if(chip) chip.classList.add('done');
+    const st = document.querySelector('.lv0-status'); if(st) st.textContent = awarded ? '오늘 따라쓰기 완료! ⭐ 다시 써도 좋아요 👏' : '오늘 이미 썼어요! 다시 써도 좋아요 👏';
+  },
+  lv0CountTap(){
+    const l = ui.lv0; if(!l || l.screen !== 'num') return;
+    const n = LV0_NUMS[l.idx]; if(!n) return;
+    const num = Number(n.ch);
+    const cur = l.counted || 0;
+    if(cur >= num){ l.counted = 0; lv0ApplyCount(l); Sound.click(); return; }
+    const nx = cur + 1;
+    l.counted = nx; lv0ApplyCount(l);
+    Sound.tick();
+    speakKorean(LV0_COUNT_WORDS[nx - 1]);
+    if(nx === num){
+      const c = state.children.child2;
+      c.lv0 = c.lv0 || defaultLv0(); c.lv0.count = c.lv0.count || {};
+      const k = 'n:' + n.ch;
+      let fresh = false;
+      if(c.lv0.count[k] !== todayKey()){ c.lv0.count[k] = todayKey(); fresh = true; save(); }
+      Sound.correct(); confetti(18, { center:true });
+      if(fresh) floatStar('⭐', window.innerWidth / 2, window.innerHeight / 2);
+      const lab = document.getElementById('lv0CountNow'); if(lab) lab.textContent = num + '개! 🎉';
+      const chip = document.querySelector('.lv0-chip[data-key="' + k + '"]'); if(chip) chip.classList.add('done');
+    }
+  },
+  lv0CountAll(){
+    const l = ui.lv0; if(!l || l.screen !== 'num') return;
+    const n = LV0_NUMS[l.idx]; if(!n) return;
+    const num = Number(n.ch);
+    Sound.click();
+    l.counted = num; lv0ApplyCount(l);
+    const c = state.children.child2;
+    c.lv0 = c.lv0 || defaultLv0(); c.lv0.count = c.lv0.count || {};
+    if(c.lv0.count['n:' + n.ch] !== todayKey()){ c.lv0.count['n:' + n.ch] = todayKey(); save(); }
+    lv0SpeakSeq(LV0_COUNT_WORDS.slice(0, num));
+  },
+  lv0PickJamo(type, ch){
+    const l = ui.lv0; if(!l || l.screen !== 'combine') return;
+    Sound.click();
+    l.just = false; l.res = null;
+    if(type === 'c'){
+      l.c = ch;
+      const it = LV0_CONS.find(function(x){ return x.ch === ch; });
+      speakKorean(it ? it.name : ch);
+    } else {
+      l.v = ch;
+      const it = LV0_VOWELS.find(function(x){ return x.ch === ch; });
+      speakKorean(it ? it.name : ch);
+    }
+    if(l.c && l.v){
+      const syl = composeHangul(l.c, l.v, '');
+      l.res = syl; l.just = true;
+      const c = state.children.child2;
+      c.lv0 = c.lv0 || defaultLv0(); c.lv0.combine = c.lv0.combine || {};
+      c.lv0.combine[syl] = todayKey();
+      save();
+      setTimeout(function(){
+        if(ui.tab === 'lv0' && ui.lv0 && ui.lv0.screen === 'combine' && ui.lv0.res === syl){ speakKorean(syl); Sound.correct(); confetti(20, { center:true }); }
+      }, 480);
+    }
+    render();
+  },
+  lv0SpeakResult(){
+    const l = ui.lv0; if(!l || !l.res) return false;
+    Sound.click();
+    const ok = speakKorean(l.res);
+    if(!ok) toast('이 기기에서는 소리를 재생할 수 없어요');
+    return ok;
+  },
+  lv0QuizPick(i){
+    const l = ui.lv0; const qz = l && l.quiz; if(!qz || qz.done || qz.state === 'correct') return;
+    const q = qz.qs[qz.idx]; if(!q) return;
+    if(i === q.ans){
+      qz.lastFirst = qz.firstTry !== false;
+      if(qz.lastFirst) qz.correct++;
+      qz.picked = i; qz.state = 'correct';
+      Sound.correct(); confetti(20, { center:true });
+      speakKorean('정답! ' + q.answerName + '!');
+      render();
+    } else {
+      qz.firstTry = false; qz.picked = i; qz.state = 'wrong';
+      Sound.wrong();
+      speakKorean('괜찮아, 다시 들어 봐!');
+      render();
+    }
+  },
+  lv0QuizNext(){
+    const l = ui.lv0; const qz = l && l.quiz; if(!qz || qz.done || qz.state !== 'correct') return;
+    Sound.click();
+    if(qz.idx >= qz.qs.length - 1){ App.lv0QuizFinish(); return; }
+    qz.idx++; qz.picked = -1; qz.state = 'pending'; qz.firstTry = true; l.saidKey = '';
+    render();
+  },
+  lv0QuizSay(){
+    const l = ui.lv0; const qz = l && l.quiz; if(!qz || qz.done) return false;
+    const q = qz.qs[qz.idx]; if(!q) return false;
+    Sound.click();
+    const ok = speakKorean(q.say);
+    if(!ok) toast('이 기기에서는 소리를 재생할 수 없어요');
+    return ok;
+  },
+  lv0QuizRetry(){
+    const l = ui.lv0; const qz = l && l.quiz; if(!qz) return;
+    Sound.click();
+    l.quiz = lv0BuildQuiz(qz.kind); l.saidKey = '';
+    render();
+  },
+  lv0QuizFinish(){
+    const l = ui.lv0; const qz = l && l.quiz; if(!qz || qz.done) return;
+    qz.done = true; qz.bonus = 0;
+    const c = state.children.child2;
+    c.lv0 = c.lv0 || defaultLv0(); c.lv0.quiz = c.lv0.quiz || {};
+    const t = todayKey();
+    if(c.lv0.quiz[qz.kind] !== t){
+      c.lv0.quiz[qz.kind] = t; c.stars += 1; qz.bonus = 1;
+      addHistory({ childId:'child2', type:'lv0', label: qz.kind === 'hangul' ? '👂 처음 한글 듣고 찾기 놀이' : '👂 처음 숫자 듣고 고르기 놀이', detail:'5문제 중 한 번에 ' + qz.correct + '개 맞힘 · 별 +1', stars:1 });
+      save();
+    }
+    Sound.win(); confetti(60, { center:true });
+    if(qz.bonus) floatStar('⭐', window.innerWidth / 2, window.innerHeight / 2);
+    render();
   }
 };
 
@@ -4609,6 +4969,615 @@ async function callGemini(apiKey, prompt, ctx){
   throw lastErr || new Error('AI 요청에 실패했어요');
 }
 
+/* ============ 8-c. 처음(0단계) 한글·숫자 읽기·쓰기 (v1.0.4) ============ */
+// ㄱ~ㅎ 자음 14자 · ㅏ~ㅣ 모음 10자 · 1~10 숫자를 소리로 듣고 손가락으로 따라 쓰며 처음부터 배워요.
+const LV0_FONT = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",system-ui,sans-serif';
+const LV0_CONS = [
+  { ch:'ㄱ', name:'기역', word:'가방', emoji:'🎒', strokes:[[0.24,0.26]] },
+  { ch:'ㄴ', name:'니은', word:'나비', emoji:'🦋', strokes:[[0.26,0.22]] },
+  { ch:'ㄷ', name:'디귿', word:'다리', emoji:'🦵', strokes:[[0.72,0.22]] },
+  { ch:'ㄹ', name:'리을', word:'라면', emoji:'🍜', strokes:[[0.26,0.24],[0.7,0.24],[0.28,0.5]] },
+  { ch:'ㅁ', name:'미음', word:'모자', emoji:'🧢', strokes:[[0.26,0.34],[0.52,0.24],[0.26,0.78]] },
+  { ch:'ㅂ', name:'비읍', word:'바나나', emoji:'🍌', strokes:[[0.28,0.36],[0.52,0.24],[0.5,0.5],[0.5,0.8]] },
+  { ch:'ㅅ', name:'시옷', word:'사과', emoji:'🍎', strokes:[[0.5,0.22],[0.52,0.42]] },
+  { ch:'ㅇ', name:'이응', word:'우유', emoji:'🥛', strokes:[[0.5,0.2]] },
+  { ch:'ㅈ', name:'지읒', word:'자동차', emoji:'🚗', strokes:[[0.5,0.22],[0.48,0.32],[0.52,0.46]] },
+  { ch:'ㅊ', name:'치읓', word:'치즈', emoji:'🧀', strokes:[[0.5,0.12],[0.3,0.3],[0.48,0.4],[0.52,0.52]] },
+  { ch:'ㅋ', name:'키읔', word:'코끼리', emoji:'🐘', strokes:[[0.5,0.22],[0.5,0.5],[0.3,0.34]] },
+  { ch:'ㅌ', name:'티읕', word:'토끼', emoji:'🐰', strokes:[[0.5,0.2],[0.5,0.5],[0.3,0.34]] },
+  { ch:'ㅍ', name:'피읖', word:'포도', emoji:'🍇', strokes:[[0.3,0.22],[0.3,0.78],[0.38,0.36],[0.62,0.36]] },
+  { ch:'ㅎ', name:'히읗', word:'하마', emoji:'🦛', strokes:[[0.5,0.12],[0.3,0.3],[0.5,0.46]] }
+];
+LV0_CONS.forEach(function(x){ x.say = x.name + ', ' + x.word; x.fs = 0.92; });
+const LV0_VOWELS = [
+  { ch:'ㅏ', name:'아', word:'아기', emoji:'👶', strokes:[[0.42,0.16],[0.54,0.5]] },
+  { ch:'ㅑ', name:'야', word:'야구', emoji:'⚾', strokes:[[0.38,0.16],[0.46,0.38],[0.46,0.62]] },
+  { ch:'ㅓ', name:'어', word:'어부', emoji:'🎣', strokes:[[0.46,0.5],[0.62,0.16]] },
+  { ch:'ㅕ', name:'여', word:'여우', emoji:'🦊', strokes:[[0.46,0.38],[0.46,0.62],[0.62,0.16]] },
+  { ch:'ㅗ', name:'오', word:'오리', emoji:'🦆', strokes:[[0.5,0.38],[0.28,0.62]] },
+  { ch:'ㅛ', name:'요', word:'요리', emoji:'🍳', strokes:[[0.4,0.38],[0.6,0.38],[0.28,0.62]] },
+  { ch:'ㅜ', name:'우', word:'우산', emoji:'☂️', strokes:[[0.28,0.5],[0.5,0.56]] },
+  { ch:'ㅠ', name:'유', word:'휴지', emoji:'🧻', strokes:[[0.28,0.48],[0.4,0.56],[0.6,0.56]] },
+  { ch:'ㅡ', name:'으', word:'그림', emoji:'🖼️', strokes:[[0.26,0.5]] },
+  { ch:'ㅣ', name:'이', word:'이불', emoji:'🛏️', strokes:[[0.5,0.16]] }
+];
+LV0_VOWELS.forEach(function(x){ x.say = x.name + ', ' + x.word; x.fs = 0.74; });
+const LV0_NUMS = [
+  { ch:'1', ko:'하나', emoji:'🍎', strokes:[[0.5,0.18]] },
+  { ch:'2', ko:'둘', emoji:'🍓', strokes:[[0.34,0.24]] },
+  { ch:'3', ko:'셋', emoji:'🍌', strokes:[[0.34,0.22]] },
+  { ch:'4', ko:'넷', emoji:'🍇', strokes:[[0.5,0.2],[0.68,0.2]] },
+  { ch:'5', ko:'다섯', emoji:'🍊', strokes:[[0.34,0.2],[0.36,0.5]] },
+  { ch:'6', ko:'여섯', emoji:'🍑', strokes:[[0.62,0.2]] },
+  { ch:'7', ko:'일곱', emoji:'🍐', strokes:[[0.28,0.22],[0.68,0.26]] },
+  { ch:'8', ko:'여덟', emoji:'🍉', strokes:[[0.5,0.16]] },
+  { ch:'9', ko:'아홉', emoji:'🍒', strokes:[[0.6,0.2]] },
+  { ch:'10', ko:'열', emoji:'⭐', strokes:[[0.28,0.18],[0.62,0.18]] }
+];
+const LV0_COUNT_WORDS = ['하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉','열'];
+LV0_NUMS.forEach(function(x){ x.fs = x.ch.length > 1 ? 0.66 : 0.84; });
+const LV0_EMOJI_NAME = { '🍎':'사과', '🍓':'딸기', '🍌':'바나나', '🍇':'포도', '🍊':'귤', '🍑':'복숭아', '🍐':'배', '🍉':'수박', '🍒':'체리', '⭐':'별' };
+const LV0_COVER_NEED = 0.5;
+const LV0_LEN_MIN = 0.45;
+const LV0_BRUSH = 0.06;
+
+function defaultLv0(){ return { trace:{}, count:{}, combine:{}, quiz:{} }; }
+let lv0Trace = null;
+let lv0ResizeTimer = null;
+
+function lv0Item(){
+  const l = ui.lv0; if(!l) return null;
+  if(l.screen === 'trace') return (l.kind === 'v' ? LV0_VOWELS : LV0_CONS)[l.idx] || LV0_CONS[0];
+  if(l.screen === 'num') return LV0_NUMS[Math.max(0, Math.min(LV0_NUMS.length - 1, l.idx || 0))];
+  return null;
+}
+function lv0TraceKey(){
+  const l = ui.lv0; const it = lv0Item(); if(!l || !it) return '';
+  if(l.screen === 'trace') return (l.kind === 'v' ? 'v:' : 'c:') + it.ch;
+  if(l.screen === 'num') return 'n:' + it.ch;
+  return '';
+}
+function lv0Today(cid){
+  const c = state.children[cid];
+  const lv = (c && c.lv0) || {};
+  const t = todayKey();
+  const tr = lv.trace || {}, cnt = lv.count || {}, cb = lv.combine || {}, qz = lv.quiz || {};
+  const trKeys = Object.keys(tr).filter(function(k){ return tr[k] === t; });
+  const cbKeys = Object.keys(cb).filter(function(k){ return cb[k] === t; });
+  const hangulDone = trKeys.some(function(k){ return k.indexOf('c:') === 0 || k.indexOf('v:') === 0; });
+  const numDone = trKeys.some(function(k){ return k.indexOf('n:') === 0; }) || Object.keys(cnt).some(function(k){ return cnt[k] === t; });
+  const quizDone = Object.keys(qz).some(function(k){ return qz[k] === t; });
+  return { traceCount: trKeys.length, madeCount: cbKeys.length, hangulDone: hangulDone, numDone: numDone, quizDone: quizDone, traceKeys: trKeys, madeKeys: cbKeys };
+}
+
+/* ---------- 따라 쓰기 Canvas 엔진 ---------- */
+function lv0BuildMask(ch, fs){
+  const M = 120;
+  const oc = document.createElement('canvas'); oc.width = M; oc.height = M;
+  const octx = oc.getContext('2d');
+  octx.clearRect(0, 0, M, M);
+  octx.fillStyle = '#000';
+  octx.textAlign = 'center'; octx.textBaseline = 'middle';
+  octx.font = '800 ' + Math.round((fs || 0.8) * M) + 'px ' + LV0_FONT;
+  octx.fillText(ch, M / 2, M * 0.52);
+  const data = octx.getImageData(0, 0, M, M).data;
+  const ink = new Uint8Array(M * M);
+  let total = 0;
+  for(let i = 0; i < M * M; i++){ if(data[i * 4 + 3] > 60){ ink[i] = 1; total++; } }
+  return { M: M, ink: ink, total: total };
+}
+function lv0Snap(mask, nx, ny){
+  const M = mask.M;
+  const cx = Math.round(nx * M), cy = Math.round(ny * M);
+  let best = null, bestD = 1e9;
+  const R = Math.round(M * 0.1);
+  for(let dy = -R; dy <= R; dy++) for(let dx = -R; dx <= R; dx++){
+    const x = cx + dx, y = cy + dy;
+    if(x < 0 || y < 0 || x >= M || y >= M) continue;
+    if(!mask.ink[y * M + x]) continue;
+    const d = dx * dx + dy * dy;
+    if(d < bestD){ bestD = d; best = [x, y]; }
+  }
+  if(!best) return { x: nx, y: ny };
+  return { x: (best[0] + 0.5) / M, y: (best[1] + 0.5) / M };
+}
+function lv0DrawGuide(){
+  const tr = lv0Trace; if(!tr) return;
+  const css = tr.css, item = tr.item, mask = tr.mask, g = tr.gctx;
+  g.setTransform(tr.dpr, 0, 0, tr.dpr, 0, 0);
+  g.clearRect(0, 0, css, css);
+  // 연한 글자 밑그림
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '800 ' + Math.round((item.fs || 0.8) * css) + 'px ' + LV0_FONT;
+  g.fillStyle = 'rgba(108,92,231,0.08)';
+  g.fillText(item.ch, css / 2, css * 0.52);
+  // 글자 테두리 점선
+  const M = mask.M, cell = css / M;
+  const inkAt = function(x, y){ return (x < 0 || y < 0 || x >= M || y >= M) ? 0 : mask.ink[y * M + x]; };
+  g.fillStyle = 'rgba(122,135,240,0.8)';
+  for(let y = 0; y < M; y++) for(let x = 0; x < M; x++){
+    if(!inkAt(x, y)) continue;
+    if(inkAt(x - 1, y) && inkAt(x + 1, y) && inkAt(x, y - 1) && inkAt(x, y + 1)) continue;
+    if((x + y) % 2 !== 0) continue;
+    g.beginPath(); g.arc((x + 0.5) * cell, (y + 0.5) * cell, Math.max(1.25, cell * 0.46), 0, Math.PI * 2); g.fill();
+  }
+  // 획순 번호
+  const hs = item.strokes || [];
+  hs.forEach(function(s, i){
+    const p = lv0Snap(mask, s[0], s[1]);
+    const bx = p.x * css, by = p.y * css;
+    const r = Math.max(12, css * 0.028);
+    g.beginPath(); g.arc(bx, by, r, 0, Math.PI * 2);
+    g.fillStyle = '#6c5ce7'; g.fill();
+    g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke();
+    g.fillStyle = '#fff'; g.font = '900 ' + Math.round(r * 1.2) + 'px ' + LV0_FONT;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(String(i + 1), bx, by + 0.5);
+  });
+}
+function lv0Mark(tr, x0, y0, x1, y1){
+  const M = tr.mask.M;
+  const br = LV0_BRUSH * M;
+  const dist = Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0));
+  const steps = Math.max(1, Math.ceil(dist / (LV0_BRUSH * 0.5)));
+  for(let s = 0; s <= steps; s++){
+    const t = s / steps;
+    const px = (x0 + (x1 - x0) * t) * M, py = (y0 + (y1 - y0) * t) * M;
+    const cx0 = Math.floor(px - br), cx1 = Math.ceil(px + br), cy0 = Math.floor(py - br), cy1 = Math.ceil(py + br);
+    for(let cy = cy0; cy <= cy1; cy++){
+      if(cy < 0 || cy >= M) continue;
+      for(let cx = cx0; cx <= cx1; cx++){
+        if(cx < 0 || cx >= M) continue;
+        const dx = cx + 0.5 - px, dy = cy + 0.5 - py;
+        if(dx * dx + dy * dy > br * br) continue;
+        const idx = cy * M + cx;
+        if(!tr.ink[idx] || tr.covered[idx]) continue;
+        tr.covered[idx] = 1; tr.coveredCount++;
+      }
+    }
+  }
+}
+function lv0MaybeSuccess(){
+  const tr = lv0Trace; if(!tr || tr.done) return;
+  tr.ratio = tr.coveredCount / Math.max(1, tr.mask.total);
+  if(tr.ratio >= LV0_COVER_NEED && tr.len >= LV0_LEN_MIN){
+    tr.done = true;
+    App.lv0TraceDone();
+  }
+}
+function lv0Pos(e){
+  const cv = document.getElementById('lv0Canvas');
+  const r = cv.getBoundingClientRect();
+  return { x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) };
+}
+function lv0Down(e){
+  const tr = lv0Trace; if(!tr) return;
+  e.preventDefault();
+  try{ if(e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); }catch(err){}
+  tr.drawing = true;
+  const p = lv0Pos(e);
+  tr.last = p;
+  tr.strokes++;
+  const palette = ['#7c5cff', '#ff6b9d', '#ff922b', '#12b886'];
+  tr.color = palette[(tr.strokes - 1) % palette.length];
+  const d = tr.dctx, S = tr.css;
+  d.setTransform(tr.dpr, 0, 0, tr.dpr, 0, 0);
+  d.fillStyle = tr.color; d.globalAlpha = 0.9;
+  d.beginPath(); d.arc(p.x * S, p.y * S, S * LV0_BRUSH * 0.5, 0, Math.PI * 2); d.fill();
+  d.globalAlpha = 1;
+  lv0Mark(tr, p.x, p.y, p.x, p.y);
+}
+function lv0Move(e){
+  const tr = lv0Trace; if(!tr || !tr.drawing) return;
+  e.preventDefault();
+  const p = lv0Pos(e);
+  const a = tr.last || p;
+  const S = tr.css, d = tr.dctx;
+  d.strokeStyle = tr.color || '#7c5cff'; d.globalAlpha = 0.9;
+  d.lineWidth = S * LV0_BRUSH; d.lineCap = 'round'; d.lineJoin = 'round';
+  d.beginPath(); d.moveTo(a.x * S, a.y * S); d.lineTo(p.x * S, p.y * S); d.stroke();
+  d.globalAlpha = 1;
+  tr.len += Math.sqrt((p.x - a.x) * (p.x - a.x) + (p.y - a.y) * (p.y - a.y));
+  tr.last = p;
+  lv0Mark(tr, a.x, a.y, p.x, p.y);
+  lv0MaybeSuccess();
+}
+function lv0Up(e){
+  const tr = lv0Trace; if(!tr) return;
+  if(tr.drawing){ tr.drawing = false; tr.last = null; lv0MaybeSuccess(); }
+}
+function lv0Mount(){
+  const l = ui.lv0; if(!l) return;
+  if(l.screen !== 'trace' && l.screen !== 'num'){ lv0Trace = null; return; }
+  const item = lv0Item(); if(!item) return;
+  const box = document.getElementById('lv0Box');
+  const guide = document.getElementById('lv0Guide');
+  const draw = document.getElementById('lv0Canvas');
+  if(!box || !guide || !draw) return;
+  const rect = box.getBoundingClientRect();
+  const css = Math.max(180, Math.round(rect.width || 380));
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  [guide, draw].forEach(function(c){ c.width = Math.round(css * dpr); c.height = Math.round(css * dpr); });
+  const mask = lv0BuildMask(item.ch, item.fs);
+  const tr = {
+    key: lv0TraceKey(), item: item, css: css, dpr: dpr, mask: mask, ink: mask.ink,
+    covered: new Uint8Array(mask.M * mask.M), coveredCount: 0,
+    gctx: guide.getContext('2d'), dctx: draw.getContext('2d'),
+    drawing: false, last: null, len: 0, strokes: 0, done: false, color: '#7c5cff', ratio: 0
+  };
+  lv0Trace = tr;
+  tr.dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  tr.dctx.clearRect(0, 0, css, css);
+  lv0DrawGuide();
+  draw.onpointerdown = lv0Down;
+  draw.onpointermove = lv0Move;
+  draw.onpointerup = lv0Up;
+  draw.onpointercancel = lv0Up;
+  draw.onlostpointercapture = lv0Up;
+  draw.ondragstart = function(e){ e.preventDefault(); };
+  draw.onselectstart = function(e){ e.preventDefault(); return false; };
+}
+
+/* ---------- 숫자 세기 도우미 ---------- */
+function lv0SpeakSeq(words){
+  let i = 0;
+  (function next(){
+    if(i >= words.length) return;
+    if(ui.tab !== 'lv0' || !ui.lv0 || (ui.lv0.screen !== 'num')) return;
+    speakKorean(words[i]);
+    i++;
+    if(i < words.length) setTimeout(next, 800);
+  })();
+}
+function lv0ApplyCount(l){
+  const n = LV0_NUMS[l.idx]; if(!n) return;
+  const cur = l.counted || 0;
+  const dots = document.querySelectorAll('#lv0Dots .lv0-count-dot');
+  Array.prototype.forEach.call(dots, function(el, i){
+    const on = i < cur;
+    el.classList.toggle('on', on);
+    el.innerHTML = n.emoji + (on ? '<span class="lv0-count-num">' + (i + 1) + '</span>' : '');
+  });
+  const lab = document.getElementById('lv0CountNow');
+  if(lab && cur < Number(n.ch)) lab.textContent = cur > 0 ? cur + '개' : '';
+}
+
+/* ---------- 메뉴 · 홈 진입 카드 ---------- */
+function lv0MenuCardsHTML(){
+  const c = state.children.child2;
+  const t = todayKey();
+  const st = lv0Today('child2');
+  const tr = (c.lv0 && c.lv0.trace) || {};
+  const nC = Object.keys(tr).filter(function(k){ return k.indexOf('c:') === 0 && tr[k] === t; }).length;
+  const nV = Object.keys(tr).filter(function(k){ return k.indexOf('v:') === 0 && tr[k] === t; }).length;
+  const nN = Object.keys(tr).filter(function(k){ return k.indexOf('n:') === 0 && tr[k] === t; }).length;
+  const hq = !!(c.lv0 && c.lv0.quiz && c.lv0.quiz.hangul === t);
+  const nq = !!(c.lv0 && c.lv0.quiz && c.lv0.quiz.number === t);
+  const cards = [
+    { cls:'violet', ico:'ㄱ', title:'자음 따라 쓰기', desc:'ㄱ~ㅎ 14자 · 소리를 듣고 점선을 따라 써요', prog:'오늘 ' + nC + '/14', done: nC >= 14, click:"App.lv0Open('trace','c',0)" },
+    { cls:'pink', ico:'ㅏ', title:'모음 따라 쓰기', desc:'ㅏ~ㅣ 10자 · 소리를 듣고 점선을 따라 써요', prog:'오늘 ' + nV + '/10', done: nV >= 10, click:"App.lv0Open('trace','v',0)" },
+    { cls:'mint', ico:'가', title:'글자 합체 놀이', desc:'ㄱ + ㅏ = 가! 자음과 모음을 눌러 글자를 만들어요', prog:'오늘 ' + st.madeCount + '개 만듦', done: st.madeCount >= 5, click:"App.lv0Open('combine')" },
+    { cls:'sky', ico:'👂', title:'듣고 찾기 놀이 (한글)', desc:'소리를 듣고 같은 자음·모음을 찾아요 · 5문제', prog: hq ? '오늘 완료 ⭐' : '별 +1', done: hq, click:"App.lv0Open('hquiz')" },
+    { cls:'orange', ico:'1', title:'숫자 세고 따라 쓰기', desc:'1~10 하나씩 톡톡 세고 점선을 따라 써요', prog:'오늘 ' + nN + '/10', done: nN >= 10, click:"App.lv0Open('num',null,0)" },
+    { cls:'yellow', ico:'🔢', title:'숫자 듣고 고르기', desc:'소리를 듣고 숫자 찾기 · 몇 개일까? · 5문제', prog: nq ? '오늘 완료 ⭐' : '별 +1', done: nq, click:"App.lv0Open('nquiz')" }
+  ];
+  return cards.map(function(cd){
+    return '<button type="button" class="lv0-mcard" onclick="' + cd.click + '">' +
+      '<span class="lv0-mcard-ico ' + cd.cls + '">' + cd.ico + '</span>' +
+      '<span class="lv0-mcard-title">' + cd.title + '</span>' +
+      '<span class="lv0-mcard-desc">' + esc(cd.desc) + '</span>' +
+      '<span class="lv0-mcard-prog' + (cd.done ? ' done' : '') + '">' + cd.prog + '</span>' +
+    '</button>';
+  }).join('');
+}
+function lv0HomeEntryHTML(){
+  const st = lv0Today('child2');
+  return '<button type="button" class="lv0-entry" id="lv0EntryCard" onclick="App.lv0Open(\'menu\')">' +
+    '<span class="lv0-entry-emoji">✏️</span>' +
+    '<span class="lv0-entry-body">' +
+      '<span class="lv0-entry-title">처음 한글·숫자 따라 쓰기</span>' +
+      '<span class="lv0-entry-desc">글씨를 처음 배우는 친구! ㄱ·ㅏ·1부터 소리를 듣고 손가락으로 따라 써요</span>' +
+      '<span class="lv0-entry-prog">🧭 처음(0단계) · 오늘 따라 쓴 글자 ' + st.traceCount + '개 · 만든 글자 ' + st.madeCount + '개</span>' +
+    '</span>' +
+    '<span class="lv0-entry-go">시작 ▶</span>' +
+  '</button>';
+}
+function lv0QuestRowsHTML(){
+  const st = lv0Today('child2');
+  const rows = [
+    { emoji:'🔤', name:'한글 따라 쓰기', desc:'ㄱ~ㅎ · ㅏ~ㅣ 소리를 듣고 손가락으로 따라 써요', done: st.hangulDone, action:"App.lv0Open('trace','c',0)", label:'따라 쓰기 ▶' },
+    { emoji:'🔢', name:'숫자 세고 따라 쓰기', desc:'1~10 하나씩 세고 손가락으로 따라 써요', done: st.numDone, action:"App.lv0Open('num',null,0)", label:'숫자 ▶' },
+    { emoji:'👂', name:'듣고 찾기 놀이', desc:'소리를 듣고 한글·숫자 찾기 놀이 (5문제)', done: st.quizDone, action:"App.lv0Open('hquiz')", label:'놀이 ▶' }
+  ];
+  return rows.map(function(r){
+    return '<div class="quest-row' + (r.done ? ' done' : '') + '">' +
+      '<div class="quest-emoji">' + r.emoji + '</div>' +
+      '<div class="quest-info"><div class="quest-name">' + r.name + '</div><div class="quest-desc">' + esc(r.desc) + '</div></div>' +
+      (r.done ? '<span class="done-pill">오늘 했어요 ✓</span>' : '<button class="btn btn-primary btn-sm" onclick="' + r.action + '">' + r.label + '</button>') +
+    '</div>';
+  }).join('');
+}
+
+/* ---------- 화면: 메뉴 / 따라 쓰기 / 합체 / 퀴즈 ---------- */
+function lv0CanvasPanelHTML(){
+  return '<div class="lv0-draw card">' +
+    '<div class="lv0-box" id="lv0Box"><canvas id="lv0Guide" class="lv0-guide" aria-hidden="true"></canvas><canvas id="lv0Canvas" class="lv0-canvas" aria-label="손가락으로 따라 쓰는 판"></canvas></div>' +
+    '<div class="lv0-tools">' +
+      '<button type="button" class="btn btn-ghost" id="lv0ClearBtn" onclick="App.lv0Clear()">🧽 지우기</button>' +
+      '<button type="button" class="btn btn-ghost" onclick="App.lv0Prev()">◀ 이전</button>' +
+      '<button type="button" class="btn btn-primary" onclick="App.lv0Next()">다음 ▶</button>' +
+    '</div>' +
+    '<div class="lv0-praise" id="lv0Praise" aria-live="polite"></div>' +
+    '<div class="lv0-legend">👆 점선 글자 위를 손가락으로 천천히 따라 써 보세요! 동그란 숫자는 쓰는 순서예요.</div>' +
+  '</div>';
+}
+function renderLv0Menu(){
+  const c = state.children.child2;
+  const st = lv0Today('child2');
+  return '<div class="lv0-top">' +
+      '<button type="button" class="btn btn-ghost btn-sm" onclick="App.go(\'home\')">← 홈으로</button>' +
+      '<div class="lv0-title">✏️ 처음 한글·숫자 따라 쓰기</div>' +
+      '<div class="lv0-star-pill">⭐ <b>' + c.stars + '</b>개</div>' +
+    '</div>' +
+    '<div class="lv0-hero">' +
+      '<div class="lv0-hero-ico">✏️</div>' +
+      '<div class="lv0-hero-body">' +
+        '<h1>처음 한글·숫자 따라 쓰기</h1>' +
+        '<p>글씨를 아직 몰라도 괜찮아! 🔊 소리를 듣고 손가락으로 점선을 따라 쓰며 <b>ㄱ·ㅏ·1</b>부터 차근차근 배워요.</p>' +
+        '<div class="lv0-hero-chips">' +
+          '<span class="level-chip sm" style="margin:0">🧭 처음(0단계)</span>' +
+          '<span class="lv0-hero-chip">' + c.emoji + ' ' + esc(c.name) + '</span>' +
+          '<span class="lv0-hero-chip">오늘 따라 쓴 글자 ' + st.traceCount + '개</span>' +
+          '<span class="lv0-hero-chip">오늘 만든 글자 ' + st.madeCount + '개</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="lv0-menu-grid">' + lv0MenuCardsHTML() + '</div>' +
+    '<div class="lv0-foot">💡 점선 글자를 따라 써서 성공하면 별 +1개! 소리를 들으며 천천히 해도 좋아요.</div>';
+}
+function renderLv0Trace(l){
+  const isNum = l.screen === 'num';
+  const c = state.children.child2;
+  const today = todayKey();
+  const it = lv0Item();
+  if(!it) return '';
+  let list, chips, title;
+  if(isNum){
+    list = LV0_NUMS;
+    title = '🔢 숫자 세고 따라 쓰기';
+    chips = list.map(function(n, i){
+      const k = 'n:' + n.ch;
+      const done = !!(c.lv0 && c.lv0.trace && c.lv0.trace[k] === today);
+      return '<button type="button" class="lv0-chip' + (i === l.idx ? ' active' : '') + (done ? ' done' : '') + '" data-key="' + k + '" onclick="App.lv0PickIdx(' + i + ')">' + n.ch + '</button>';
+    }).join('');
+  } else {
+    list = l.kind === 'v' ? LV0_VOWELS : LV0_CONS;
+    title = l.kind === 'v' ? '✏️ 모음 따라 쓰기' : '✏️ 자음 따라 쓰기';
+    chips = list.map(function(x, i){
+      const k = (l.kind === 'v' ? 'v:' : 'c:') + x.ch;
+      const done = !!(c.lv0 && c.lv0.trace && c.lv0.trace[k] === today);
+      return '<button type="button" class="lv0-chip' + (i === l.idx ? ' active' : '') + (done ? ' done' : '') + '" data-key="' + k + '" onclick="App.lv0PickIdx(' + i + ')">' + x.ch + '</button>';
+    }).join('');
+  }
+  const key = lv0TraceKey();
+  const doneToday = !!(c.lv0 && c.lv0.trace && c.lv0.trace[key] === today);
+  const top = '<div class="lv0-top">' +
+    '<button type="button" class="btn btn-ghost btn-sm" onclick="App.lv0Menu()">← 코스 목록</button>' +
+    '<div class="lv0-title">' + title + ' <span class="lv0-prog">' + (l.idx + 1) + ' / ' + list.length + '</span></div>' +
+    '<div class="lv0-star-pill">⭐ <b id="lv0StarNum">' + c.stars + '</b>개</div>' +
+  '</div>';
+  const status = doneToday ? '오늘 이미 썼어요! 다시 써도 좋아요 👏' : '따라 쓰고 성공하면 ⭐ +1';
+  let left = '';
+  if(isNum){
+    const num = Number(it.ch), counted = l.counted || 0;
+    const dots = [];
+    for(let i = 0; i < num; i++){
+      const on = i < counted;
+      dots.push('<button type="button" class="lv0-count-dot' + (on ? ' on' : '') + '" onclick="App.lv0CountTap()" aria-label="' + (i + 1) + '번째 세기">' + it.emoji + (on ? '<span class="lv0-count-num">' + (i + 1) + '</span>' : '') + '</button>');
+    }
+    left = '<div class="lv0-left card">' +
+      '<div class="lv0-bigchar num">' + it.ch + '</div>' +
+      '<div class="lv0-name">' + it.ko + ' <span class="lv0-count-now" id="lv0CountNow">' + (counted > 0 ? counted + '개' : '') + '</span></div>' +
+      '<div class="lv0-count-dots" id="lv0Dots">' + dots.join('') + '</div>' +
+      '<div class="lv0-num-btns">' +
+        '<button type="button" class="btn btn-primary" onclick="App.lv0Speak()">🔊 소리 듣기</button>' +
+        '<button type="button" class="btn btn-mint" id="lv0CountAll" onclick="App.lv0CountAll()">▶ 한 번에 읽기</button>' +
+      '</div>' +
+      '<div class="lv0-tip2">' + it.emoji + ' 하나씩 톡톡 눌러 세어 보세요!</div>' +
+      '<div class="lv0-status">' + status + '</div>' +
+    '</div>';
+  } else {
+    left = '<div class="lv0-left card">' +
+      '<div class="lv0-bigchar">' + it.ch + '</div>' +
+      '<div class="lv0-name">' + it.name + '</div>' +
+      '<div class="lv0-word">' + it.emoji + ' ' + esc(it.word) + '</div>' +
+      '<button type="button" class="btn btn-primary btn-lg" id="lv0SpeakBtn" onclick="App.lv0Speak()">🔊 소리 듣기</button>' +
+      '<div class="lv0-status">' + status + '</div>' +
+    '</div>';
+  }
+  return top + '<div class="lv0-chips">' + chips + '</div>' +
+    '<div class="lv0-layout">' + left + lv0CanvasPanelHTML() + '</div>';
+}
+function renderLv0Combine(l){
+  const c = state.children.child2;
+  const cons = ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ'];
+  const vows = ['ㅏ','ㅓ','ㅗ','ㅜ','ㅡ','ㅣ'];
+  const res = (l.c && l.v) ? composeHangul(l.c, l.v, '') : '';
+  const today = todayKey();
+  const cb = (c.lv0 && c.lv0.combine) || {};
+  const madeToday = Object.keys(cb).filter(function(k){ return cb[k] === today; });
+  const madeAll = Object.keys(cb);
+  const consBtns = cons.map(function(ch){ return '<button type="button" class="lv0-jbtn' + (l.c === ch ? ' on' : '') + '" onclick="App.lv0PickJamo(\'c\',\'' + ch + '\')">' + ch + '</button>'; }).join('');
+  const vowBtns = vows.map(function(ch){ return '<button type="button" class="lv0-jbtn v' + (l.v === ch ? ' on' : '') + '" onclick="App.lv0PickJamo(\'v\',\'' + ch + '\')">' + ch + '</button>'; }).join('');
+  const resSlot = '<div class="lv0-slot r' + (res ? (l.just ? ' lv0-pop' : '') : ' empty') + '" id="lv0Result">' + (res ? res + '!' : '?') + '</div>';
+  const sayLine = res
+    ? '<div class="lv0-combine-say"><b>' + l.c + '</b> + <b>' + l.v + '</b> = <b>' + res + '</b>! <button type="button" class="btn btn-mint btn-sm" id="lv0SayRes" onclick="App.lv0SpeakResult()">🔊 다시 듣기</button></div>'
+    : '<div class="lv0-combine-say">자음 하나와 모음 하나를 눌러서 글자를 만들어 봐!</div>';
+  const madeChips = madeToday.slice(0, 18).map(function(s){ return '<span class="lv0-made-chip">' + s + '</span>'; }).join('');
+  return '<div class="lv0-top">' +
+      '<button type="button" class="btn btn-ghost btn-sm" onclick="App.lv0Menu()">← 코스 목록</button>' +
+      '<div class="lv0-title">🧩 글자 합체 놀이</div>' +
+      '<div class="lv0-star-pill">⭐ <b>' + c.stars + '</b>개</div>' +
+    '</div>' +
+    '<div class="card lv0-combine-card">' +
+      '<div class="lv0-eq-row">' +
+        '<div class="lv0-slot' + (l.c ? '' : ' empty') + '" id="lv0SlotC">' + (l.c || '?') + '</div>' +
+        '<div class="lv0-op">+</div>' +
+        '<div class="lv0-slot v' + (l.v ? '' : ' empty') + '" id="lv0SlotV">' + (l.v || '?') + '</div>' +
+        '<div class="lv0-op">=</div>' + resSlot +
+      '</div>' + sayLine +
+      '<div class="lv0-pack"><div class="lv0-pack-label">🔤 자음을 눌러 봐</div><div class="lv0-btnrow">' + consBtns + '</div></div>' +
+      '<div class="lv0-pack"><div class="lv0-pack-label">🎵 모음을 눌러 봐</div><div class="lv0-btnrow">' + vowBtns + '</div></div>' +
+      '<div class="lv0-made">오늘 만든 글자 <b>' + madeToday.length + '개</b>' + (madeChips ? ' ' + madeChips : '') + (madeAll.length ? ' <span style="font-size:12.5px">(지금까지 ' + madeAll.length + '개)</span>' : '') + '</div>' +
+    '</div>' +
+    '<div class="lv0-foot">💡 자음을 누르면 소리, 모음을 누르면 소리가 나요. 둘 다 누르면 글자가 합쳐지고 소리가 들려요!</div>';
+}
+function lv0NumChoices(n){
+  const pool = [];
+  for(let i = 1; i <= 10; i++) if(i !== n) pool.push(i);
+  return shuffle([n].concat(shuffle(pool).slice(0, 2)));
+}
+function lv0BuildQuiz(kind){
+  const qs = [];
+  const used = new Set();
+  let guard = 0;
+  if(kind === 'hangul'){
+    while(qs.length < 5 && guard++ < 400){
+      const mode = pick(['consonant','consonant','vowel','vowel','word']);
+      let q = null;
+      if(mode === 'consonant' || mode === 'word'){
+        const t = pick(LV0_CONS);
+        const tag = (mode === 'word' ? 'w' : 'c') + t.ch;
+        if(used.has(tag)) continue;
+        const wrongs = shuffle(LV0_CONS.filter(function(x){ return x.ch !== t.ch; })).slice(0, 2).map(function(x){ return x.ch; });
+        const arr = shuffle([t.ch].concat(wrongs));
+        if(mode === 'word'){
+          q = { kind:'h', type:'word', say: t.word + '! 첫소리는 어떤 글자일까?', show: t.emoji, word: t.word, opts: arr, ans: arr.indexOf(t.ch), answerName: t.name, target: t.ch };
+        } else {
+          q = { kind:'h', type:'consonant', say: josa(t.name, '을를') + ' 찾아봐!', show: '🔊', opts: arr, ans: arr.indexOf(t.ch), answerName: t.name, target: t.ch };
+        }
+        used.add(tag);
+      } else {
+        const t = pick(LV0_VOWELS);
+        if(used.has('v' + t.ch)) continue;
+        const wrongs = shuffle(LV0_VOWELS.filter(function(x){ return x.ch !== t.ch; })).slice(0, 2).map(function(x){ return x.ch; });
+        const arr = shuffle([t.ch].concat(wrongs));
+        q = { kind:'h', type:'vowel', say: josa(t.name, '을를') + ' 찾아봐!', show: '🔊', opts: arr, ans: arr.indexOf(t.ch), answerName: t.name, target: t.ch };
+        used.add('v' + t.ch);
+      }
+      qs.push(q);
+    }
+  } else {
+    while(qs.length < 5 && guard++ < 400){
+      const mode = pick(['count','count','listen']);
+      const n = 1 + rnd(10);
+      if(used.has(mode + n)) continue;
+      const item = LV0_NUMS[n - 1];
+      const arr = lv0NumChoices(n);
+      const q = { kind:'n', type: mode, n: n, em: item.emoji, opts: arr, ans: arr.indexOf(n), answerName: item.ko, target: n };
+      if(mode === 'count'){
+        const nm = LV0_EMOJI_NAME[item.emoji] || '그림';
+        q.say = josa(nm, '이가') + ' 몇 개일까? 하나씩 세어 봐!';
+        q.show = item.emoji.repeat(n);
+      } else {
+        q.say = josa(item.ko, '을를') + ' 찾아봐!';
+        q.show = '🔊';
+      }
+      used.add(mode + n);
+      qs.push(q);
+    }
+  }
+  return { kind: kind, token: uid(), idx: 0, correct: 0, firstTry: true, lastFirst: false, picked: -1, state: 'pending', done: false, bonus: 0, qs: qs };
+}
+function renderLv0Quiz(l){
+  const qz = l.quiz;
+  const c = state.children.child2;
+  const kind = qz.kind;
+  const title = kind === 'hangul' ? '👂 소리 듣고 찾기 (한글)' : '👂 숫자 듣고 고르기';
+  const top = '<div class="lv0-top">' +
+    '<button type="button" class="btn btn-ghost btn-sm" onclick="App.lv0Menu()">← 코스 목록</button>' +
+    '<div class="lv0-title">' + title + ' <span class="lv0-prog">' + Math.min(qz.idx + 1, qz.qs.length) + ' / ' + qz.qs.length + '</span></div>' +
+    '<div class="lv0-star-pill">⭐ <b>' + c.stars + '</b>개</div>' +
+  '</div>';
+  if(qz.done){
+    return top + '<div class="card lv0-done-card">' +
+      '<div class="lv0-done-emoji">' + (qz.correct >= 4 ? '🏆' : '🎉') + '</div>' +
+      '<div class="lv0-done-title">' + (kind === 'hangul' ? '듣고 찾기 놀이 완성!' : '숫자 듣고 고르기 완성!') + '</div>' +
+      '<div class="lv0-done-sub">5문제 중 <b>' + qz.correct + '개</b>를 한 번에 맞혔어요!</div>' +
+      (qz.bonus ? '<div class="lv0-praise-in">⭐ 별 +1개 받았어요!</div>' : '<div class="lv0-done-sub">오늘 별은 이미 받았어요. 또 놀아도 좋아요!</div>') +
+      '<div class="lv0-tools" style="margin-top:8px">' +
+        '<button type="button" class="btn btn-primary" onclick="App.lv0QuizRetry()">🔁 한 번 더 하기</button>' +
+        '<button type="button" class="btn btn-ghost" onclick="App.lv0Menu()">← 코스 목록</button>' +
+      '</div>' +
+    '</div>';
+  }
+  const q = qz.qs[qz.idx];
+  let show = '';
+  if(q.kind === 'h'){
+    if(q.type === 'word') show = '<div class="lv0-qshow emoji">' + q.show + '</div><div class="lv0-qsay">👂 어떤 낱말일까? 첫소리를 찾아봐!</div>';
+    else show = '<div class="lv0-qshow">🔊</div><div class="lv0-qsay">👂 소리를 듣고 같은 글자를 찾아봐!</div>';
+  } else {
+    if(q.type === 'count') show = '<div class="lv0-qshow count">' + q.show + '</div><div class="lv0-qsay">👂 몇 개일까? 하나씩 세어 봐!</div>';
+    else show = '<div class="lv0-qshow">🔊</div><div class="lv0-qsay">👂 소리를 듣고 같은 숫자를 찾아봐!</div>';
+  }
+  const opts = q.opts.map(function(o, i){
+    let cls = 'lv0-qopt';
+    if(qz.state === 'correct' && i === q.ans) cls += ' ok';
+    else if(qz.state === 'wrong' && i === qz.picked) cls += ' no';
+    const dis = (qz.state === 'correct') ? ' disabled' : '';
+    return '<button type="button" class="' + cls + '" id="lv0Opt' + i + '" onclick="App.lv0QuizPick(' + i + ')"' + dis + '>' + esc(String(o)) + '</button>';
+  }).join('');
+  let feed = '<div class="lv0-qfeed"></div>';
+  if(qz.state === 'correct') feed = '<div class="lv0-qfeed ok">🎉 정답! <b>' + esc(q.answerName) + '</b> <span style="font-size:14px">' + (qz.lastFirst ? '한 번에 맞혔어요! ⭐' : '잘했어요! 👏') + '</span></div>';
+  else if(qz.state === 'wrong') feed = '<div class="lv0-qfeed no">🙂 괜찮아! 다시 한번 들어 볼까?</div>';
+  const nextBtn = qz.state === 'correct'
+    ? '<button type="button" class="btn btn-primary btn-lg" id="lv0QuizNext" onclick="App.lv0QuizNext()">' + (qz.idx >= qz.qs.length - 1 ? '결과 보기 🎉' : '다음 문제 ▶') + '</button>'
+    : '';
+  return top + '<div class="card lv0-qcard">' + show +
+    '<button type="button" class="btn btn-mint" id="lv0QuizSay" onclick="App.lv0QuizSay()">🔊 다시 듣기</button>' +
+    '<div class="lv0-qopts" id="lv0Opts">' + opts + '</div>' + feed + nextBtn +
+  '</div>' +
+  '<div class="lv0-foot">👆 보기를 골라 봐! 틀려도 다시 들을 수 있어요.</div>';
+}
+function renderLv0(){
+  const l = ui.lv0 || { screen:'menu' };
+  if(l.screen === 'trace' || l.screen === 'num') return renderLv0Trace(l);
+  if(l.screen === 'combine') return renderLv0Combine(l);
+  if(l.screen === 'hquiz' || l.screen === 'nquiz') return renderLv0Quiz(l);
+  return renderLv0Menu();
+}
+function lv0AfterRender(){
+  const l = ui.lv0; if(!l) return;
+  if(l.screen === 'trace' || l.screen === 'num'){
+    lv0Mount();
+    if(state.soundOn){
+      const key = lv0TraceKey(), it = lv0Item();
+      if(key && it && l.saidKey !== key){
+        l.saidKey = key;
+        const say = l.screen === 'num' ? it.ko : (it.say || it.name);
+        if(say) speakKorean(say);
+      }
+    }
+  } else if(l.screen === 'hquiz' || l.screen === 'nquiz'){
+    lv0Trace = null;
+    const qz = l.quiz;
+    if(qz && !qz.done && qz.state === 'pending' && state.soundOn){
+      const key = qz.token + ':' + qz.idx;
+      if(l.saidKey !== key){ l.saidKey = key; speakKorean(qz.qs[qz.idx].say); }
+    }
+  } else {
+    lv0Trace = null;
+  }
+}
+if(typeof window !== 'undefined'){
+  window.addEventListener('resize', function(){
+    if(ui.tab !== 'lv0' || !ui.lv0) return;
+    if(ui.lv0.screen !== 'trace' && ui.lv0.screen !== 'num') return;
+    clearTimeout(lv0ResizeTimer);
+    lv0ResizeTimer = setTimeout(function(){ if(ui.tab === 'lv0') lv0AfterRender(); }, 180);
+  });
+}
+
 /* ============ 9. 렌더링 ============ */
 function updateTopbar(){
   const nav = document.getElementById('tabNav');
@@ -4636,12 +5605,15 @@ function render(){
   else if(ui.tab === 'rewards') html = renderRewards();
   else if(ui.tab === 'history') html = renderHistory();
   else if(ui.tab === 'wrong') html = renderWrongNotes();
+  else if(ui.tab === 'lv0') html = renderLv0();
   else if(ui.tab === 'parent') html = renderParent();
   view.innerHTML = html;
   // 후처리
   if(ui.tab === 'rewards' && ui.rewardTab === 'wheel'){ drawWheel(); }
   if(ui.tab === 'rewards' && ui.rewardTab === 'ladder'){ /* SVG는 인라인 생성 */ }
   if(ui.tab === 'parent' && !ui.parentOk){ updatePinUI(); }
+  // 처음(0단계) 따라 쓰기: Canvas 가이드·획순 번호 그리기 + 소리 자동 1회 재생(v1.0.4)
+  if(ui.tab === 'lv0'){ lv0AfterRender(); }
   // 오답노트(v1.0.3): 목록과 답을 확인한 뒤에는 영단어·한글 발음·듣기 버튼을 보여 줘요(아직 안 풀었을 땐 스포일러 방지).
   if(ui.tab === 'wrong'){
     const rt = ui.wrongRetry;
@@ -4660,11 +5632,19 @@ function render(){
 function profileCardHTML(cid){
   const c = state.children[cid];
   const subj = SUBJECTS[cid];
-  const doneCount = subj.filter(s => c.today[s.key]).length;
+  const lv0p = cid === 'child2' && childLevel(cid) === 'lv0';
+  let doneCount, dots;
+  if(lv0p){
+    const st = lv0Today(cid);
+    doneCount = (st.hangulDone ? 1 : 0) + (st.numDone ? 1 : 0) + (st.quizDone ? 1 : 0);
+    dots = [st.hangulDone, st.numDone, st.quizDone].map(function(x){ return '<span class="qdot' + (x ? ' on' : '') + '"></span>'; }).join('');
+  } else {
+    doneCount = subj.filter(s => c.today[s.key]).length;
+    dots = subj.map(s => '<span class="qdot' + (c.today[s.key] ? ' on' : '') + '"></span>').join('');
+  }
   const wp = wishPrice();
   const pct = Math.min(100, Math.round((c.stars / wp) * 100));
   const wnCount = wrongCountOf(cid);
-  const dots = subj.map(s => '<span class="qdot' + (c.today[s.key] ? ' on' : '') + '"></span>').join('');
   return '<div class="profile-card c' + (cid === 'child1' ? '1' : '2') + (state.activeChild === cid ? ' active' : '') + '" onclick="App.selectChild(\'' + cid + '\')" role="button" tabindex="0" aria-label="' + esc(c.name) + ' 프로필 선택">' +
     (state.activeChild === cid ? '<div class="active-badge">공부 중 ✏️</div>' : '') +
     '<div class="profile-top">' +
@@ -4684,14 +5664,16 @@ function renderHome(){
   const subj = SUBJECTS[cid];
   const reward = Math.max(0, Number(state.settings.questReward) || 0);
   const wp = wishPrice();
-  const doneCount = subj.filter(s => c.today[s.key]).length;
+  const isLv0 = cid === 'child2' && childLevel(cid) === 'lv0';
+  const lv0st = isLv0 ? lv0Today(cid) : null;
+  const doneCount = isLv0 ? ((lv0st.hangulDone ? 1 : 0) + (lv0st.numDone ? 1 : 0) + (lv0st.quizDone ? 1 : 0)) : subj.filter(s => c.today[s.key]).length;
   const wnCount = wrongCountOf(cid);
   const d = new Date();
   const weekdays = ['일','월','화','수','목','금','토'];
   const dateText = (d.getMonth()+1) + '월 ' + d.getDate() + '일 ' + weekdays[d.getDay()] + '요일';
-  const allDone = doneCount === subj.length;
+  const allDone = doneCount === (isLv0 ? 3 : subj.length);
 
-  const questRows = subj.map(s => {
+  const questRows = isLv0 ? lv0QuestRowsHTML() : subj.map(s => {
     const done = !!c.today[s.key];
     return '<div class="quest-row' + (done ? ' done' : '') + '">' +
       '<div class="quest-emoji">' + s.emoji + '</div>' +
@@ -4711,11 +5693,12 @@ function renderHome(){
     '<div><h1>안녕, ' + esc(c.name) + '! 👋</h1><p>' + dateText + ' · 오늘도 별을 모아 볼까요?</p></div>' +
     '<div class="muted" style="font-weight:800">👆 카드를 눌러 공부할 사람을 바꿔요</div>' +
   '</div>' +
+  (cid === 'child2' ? lv0HomeEntryHTML() : '') +
   '<div class="profile-grid">' + profileCardHTML('child1') + profileCardHTML('child2') + '</div>' +
   '<div class="home-panel">' +
     '<div class="card">' +
       '<div class="panel-head"><h2>' + c.emoji + ' ' + esc(c.name) + '의 오늘의 공부<span class="level-chip sm" title="부모 모드 → 👶 아이·설정에서 단계를 바꿔요">🧭 ' + esc(levelInfo(cid, childLevel(cid)).name) + '</span></h2>' +
-        '<span class="stars-pill">' + (allDone ? '오늘 공부 모두 완료! 🎉' : '한 과목마다 별 +' + reward + '⭐') + '</span></div>' +
+        '<span class="stars-pill">' + (isLv0 ? (allDone ? '오늘 공부 모두 완료! 🎉' : '따라 쓰면 별 +1⭐') : (allDone ? '오늘 공부 모두 완료! 🎉' : '한 과목마다 별 +' + reward + '⭐')) + '</span></div>' +
       '<div class="quest-list">' + questRows + '</div>' +
       '<div class="info-tip" style="margin:16px 0 0">🌟 ' + wishText + '</div>' +
     '</div>' +
@@ -5021,6 +6004,18 @@ function renderStudy(){
   const doneCount = subj.filter(s => c.today[s.key]).length;
   const lv = levelInfo(cid, childLevel(cid));
   const wnCount = wrongCountOf(cid);
+  if(cid === 'child2' && childLevel(cid) === 'lv0'){
+    return '<div class="section-title-row" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:4px">' +
+        '<div class="section-title" style="margin:0">📚 오늘의 공부 <small>' + esc(c.name) + ' · 🧭 ' + esc(lv.name) + ' 단계</small></div>' +
+        '<button type="button" class="btn btn-pink btn-sm" id="studyWrongTop" onclick="App.go(\'wrong\')">📝 오답노트 <span class="wn-badge-num">' + wnCount + '개</span></button>' +
+      '</div>' +
+      childSwitchHTML('setStudyChild') +
+      '<div class="study-hint" style="margin-top:16px">💡 처음(0단계)은 아래 <b>✏️ 처음 한글·숫자 따라 쓰기</b> 코스로 공부해요. 소리를 듣고 따라 쓰면 별 <b>+1개</b>!</div>' +
+      '<div class="lv0-menu-grid">' + lv0MenuCardsHTML() + '</div>' +
+      '<div style="text-align:center;margin-top:20px">' +
+        '<button type="button" class="btn ' + (wnCount > 0 ? 'btn-pink' : 'btn-ghost') + '" id="studyWrongBottom" onclick="App.go(\'wrong\')">📝 오답노트 (' + wnCount + '개) — 틀린 문제 다시 풀기</button>' +
+      '</div>';
+  }
   return '<div class="section-title-row" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:4px">' +
       '<div class="section-title" style="margin:0">📚 오늘의 공부 <small>' + esc(c.name) + '의 오늘 퀘스트 ' + doneCount + '/3 완료 · 🧭 ' + esc(lv.name) + ' 단계</small></div>' +
       '<button class="btn btn-pink btn-sm" id="studyWrongTop" onclick="App.go(\'wrong\')">📝 오답노트 <span class="wn-badge-num">' + wnCount + '개</span></button>' +
