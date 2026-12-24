@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🏫 우리집 공부방</title>
-<!-- 우리집 공부방 v1.0.6 (2026-12-23): 전 단원 정답키 전수감사·수정 (직사각형 직각 4개 외 27건) + 조사(은/는·을/를·이/가·과/와) 자동 처리 + 태블릿 상단 탭 잘림·그림그래프 간격 수정 -->
+<!-- 우리집 공부방 v1.0.7 (2026-12-24): 보기(distractor) 전수 감사·수정 — 음수 단위(-100 g)·정규화 안 된 단위(1 L 1300 mL)·값이 같은 보기(약분 전 분수)·0시/13시 시각 오류 수정 + 태블릿·좁은 화면 상단 탭 줄바꿈 보강 -->
 <style>
 :root{
   --ink:#2b2a4c; --ink-soft:#66658a; --line:#e3e8ff;
@@ -700,7 +700,7 @@ input,select{font-family:inherit}
 @media (max-width:980px){
   .topbar-inner{gap:8px;padding:8px 12px}
   .brand{font-size:18px;gap:5px}
-  .tabs{gap:3px;padding:3px 0}
+  .tabs{gap:3px;padding:3px 0;flex-wrap:wrap;overflow:visible;row-gap:1px}
   .tab{padding:8px 10px;font-size:14px}
   .top-actions{gap:6px}
   .icon-btn{height:38px;min-width:40px;padding:0 9px;font-size:16px}
@@ -719,9 +719,12 @@ input,select{font-family:inherit}
   .topbar-inner{padding:8px 12px;gap:6px;row-gap:5px}
   .brand{order:1}
   .top-actions{order:2}
-  .tabs{order:3;flex:1 1 100%;justify-content:space-between;gap:0;padding:1px 0 0;overflow:visible}
+  .tabs{order:3;flex:1 1 100%;justify-content:space-between;gap:0;padding:1px 0 0;overflow:visible;flex-wrap:wrap;row-gap:2px}
   .tab{padding:7px 5px;font-size:12.5px;letter-spacing:-.4px}
   .stars-big{font-size:46px}
+}
+@media (max-width:380px){
+  .tab{padding:7px 4px;font-size:12px;letter-spacing:-.5px}
 }
 </style>
 </head>
@@ -2126,7 +2129,7 @@ function genMathG4(){
       const x = 1 + rnd(d - 2);
       const y = 1 + rnd(d - 1 - x);
       const ansS = fracStr(x + y, d);
-      const wrongs = uniqueWrongs(ansS, [fracStr(x + y, d + d), fracStr(x + y + 1, d), fracStr(Math.max(1, Math.abs(x - y)), d), fracStr(x + y + 2, d)], 3);
+      const wrongs = uniqueWrongsV(ansS, [fracStr(x + y, d + d), fracStr(x + y + 1, d), fracStr(Math.max(1, Math.abs(x - y)), d), fracStr(x + y + 2, d), fracStr(x + y - 1, d), fracStr(x + y + 3, d)], 3);
       while(wrongs.length < 3) wrongs.push(fracStr(x + y + 3 + wrongs.length, d));
       const c = withChoices(ansS, wrongs.slice(0, 3));
       return { q: qObj('<div class="q-math">' + fracStr(x, d) + ' + ' + fracStr(y, d) + ' = ?</div>', c.options, c.answer, { tag:'수학', mathType:type }), meta:{ kind:'frac', sub:'add', x, y, d } };
@@ -2136,14 +2139,15 @@ function genMathG4(){
     const maxN = Math.max.apply(null, nums);
     const opts = nums.map(n => fracStr(n, d));
     const ansS = fracStr(maxN, d);
-    const c = withChoices(ansS, opts.filter(o => o !== ansS));
+    const wcmp = uniqueWrongsV(ansS, opts.filter(o => o !== ansS).concat([fracStr(1, d + 1), fracStr(d - 1, d), fracStr(maxN + 1, d)]), 3);
+    const c = withChoices(ansS, wcmp);
     return { q: qObj('<div class="q-prompt">' + opts.join(', ') + ' 중에서<br>가장 큰 분수는?</div>', c.options, c.answer, { tag:'수학', mathType:type }), meta:{ kind:'frac', sub:'cmp', d } };
   }
   if(type === 'dec'){
     if(rnd(2) === 0){
       const x = 1 + rnd(9), y = 1 + rnd(9);
       const ansN = (x + y) / 10; const ansS = toFixed1(ansN);
-      const wrongs = uniqueWrongs(ansS, [toFixed1(ansN + 0.1), toFixed1(Math.max(0, ansN - 0.1)), toFixed1(ansN + 1), '0.' + (x + y), toFixed1(ansN - 1)], 3);
+      const wrongs = uniqueWrongsV(ansS, [toFixed1(ansN + 0.1), toFixed1(ansN > 0.1 ? ansN - 0.1 : ansN + 0.2), toFixed1(ansN + 1), '0.' + (x + y), toFixed1(ansN + 0.2)], 3);
       while(wrongs.length < 3) wrongs.push(toFixed1(ansN + wrongs.length + 1));
       const c = withChoices(ansS, wrongs.slice(0, 3));
       return { q: qObj('<div class="q-math">0.' + x + ' + 0.' + y + ' = ?</div>', c.options, c.answer, { tag:'수학', mathType:type }), meta:{ kind:'dec', sub:'add', x, y } };
@@ -2151,7 +2155,7 @@ function genMathG4(){
     let aT, bT;
     do { aT = 10 + rnd(30); bT = 1 + rnd(aT - 1); } while(aT - bT < 1);
     const ansN = (aT - bT) / 10; const ansS = toFixed1(ansN);
-    const wrongs = uniqueWrongs(ansS, [toFixed1(ansN + 0.1), toFixed1(ansN - 0.1), toFixed1(ansN + 1), toFixed1(ansN - 1), toFixed1((aT + bT) / 10)], 3);
+    const wrongs = uniqueWrongsV(ansS, [toFixed1(ansN + 0.1), toFixed1(ansN > 0.1 ? ansN - 0.1 : ansN + 0.2), toFixed1(ansN + 1), toFixed1(ansN + 2), toFixed1((aT + bT) / 10), toFixed1(ansN + 0.2)], 3);
     while(wrongs.length < 3) wrongs.push(toFixed1(ansN + wrongs.length + 1));
     const c = withChoices(ansS, wrongs.slice(0, 3));
     return { q: qObj('<div class="q-math">' + toFixed1(aT / 10) + ' − ' + toFixed1(bT / 10) + ' = ?</div>', c.options, c.answer, { tag:'수학', mathType:type }), meta:{ kind:'dec', sub:'sub', aT, bT } };
@@ -2254,7 +2258,7 @@ function genMathG5(){
       const a = 1 + rnd(b - 1), c = 1 + rnd(d - 1);
       const rn = reduceFrac(a * c, b * d);
       const ansS = fracStr(rn[0], rn[1]);
-      const wrongs = uniqueWrongs(ansS, [fracStr(a * c, b * d), fracStr(a + c, b + d), fracStr(rn[0] + 1, rn[1]), fracStr(rn[0], rn[1] + 1), fracStr(a + c, b * d)], 3);
+      const wrongs = uniqueWrongsV(ansS, [fracStr(a * c, b * d), fracStr(a + c, b + d), fracStr(rn[0] + 1, rn[1]), fracStr(rn[0], rn[1] + 1), fracStr(a + c, b * d), fracStr(rn[0] + 2, rn[1]), fracStr(a * c + 1, b * d)], 3);
       while(wrongs.length < 3) wrongs.push(fracStr(rn[0] + wrongs.length + 2, rn[1]));
       const cc = withChoices(ansS, wrongs.slice(0, 3));
       return { q: qObj('<div class="q-math">' + fracStr(a, b) + ' × ' + fracStr(c, d) + ' = ?</div>', cc.options, cc.answer, { tag:'수학', mathType:type }), meta:{ kind:'fracOp', sub, a, b, c, d } };
@@ -2273,7 +2277,7 @@ function genMathG5(){
     }
     const rn = reduceFrac(num, den);
     const ansS = fracStr(rn[0], rn[1]);
-    const wrongs = uniqueWrongs(ansS, [fracStr(num, den), fracStr(a + c, b + d), fracStr(rn[0] + 1, rn[1]), fracStr(Math.max(1, rn[0] - 1), rn[1]), fracStr(num + 1, den)], 3);
+    const wrongs = uniqueWrongsV(ansS, [fracStr(num, den), fracStr(a + c, b + d), fracStr(rn[0] + 1, rn[1]), fracStr(rn[0], rn[1] + 1), fracStr(num + 1, den), fracStr(rn[0] + 2, rn[1]), fracStr(rn[0] + 1, rn[1] + 1)], 3);
     while(wrongs.length < 3) wrongs.push(fracStr(rn[0] + wrongs.length + 2, rn[1]));
     const cc = withChoices(ansS, wrongs.slice(0, 3));
     return { q: qObj('<div class="q-math">' + fracStr(a, b) + (sub === 'addDiff' ? ' + ' : ' − ') + fracStr(c, d) + ' = ?</div>', cc.options, cc.answer, { tag:'수학', mathType:type }), meta:{ kind:'fracOp', sub, a, b, c, d } };
@@ -2286,7 +2290,7 @@ function genMathG5(){
     else if(shape === 'triangle'){ let guard = 0; do { a = 4 + rnd(13); b = 2 + rnd(9); guard++; } while((a * b) % 2 !== 0 && guard < 50); ansN = a * b / 2; prompt = '밑변이 ' + a + 'cm, 높이가 ' + b + 'cm인 삼각형의 넓이는?'; }
     else { a = 4 + rnd(12); b = 2 + rnd(9); ansN = a * b; prompt = '밑변이 ' + a + 'cm, 높이가 ' + b + 'cm인 평행사변형의 넓이는?'; }
     const ansS = ansN + ' ㎠';
-    const wrongs = uniqueWrongs(ansS, [(a * b) + ' ㎠', (a * b / 2) + ' ㎠', (a + b) + ' ㎠', (ansN + a) + ' ㎠', (ansN + 10) + ' ㎠', (a * b * 2) + ' ㎠', Math.max(1, ansN - a) + ' ㎠'], 3);
+    const wrongs = uniqueWrongsV(ansS, [(a * b) + ' ㎠', ((a * b) % 2 === 0 ? (a * b / 2) : (a * b + 1)) + ' ㎠', (a + b) + ' ㎠', (ansN + a) + ' ㎠', (ansN + 10) + ' ㎠', (a * b * 2) + ' ㎠', Math.max(1, ansN - a) + ' ㎠'], 3);
     while(wrongs.length < 3) wrongs.push((ansN + wrongs.length + 11) + ' ㎠');
     const cc = withChoices(ansS, wrongs.slice(0, 3));
     return { q: qObj('<div class="q-prompt">' + prompt + '</div>', cc.options, cc.answer, { tag:'수학', mathType:type }), meta:{ kind:'area', shape, a, b } };
@@ -2295,7 +2299,7 @@ function genMathG5(){
   do { x = 2 + rnd(8); y = 2 + rnd(8); guard++; } while(x * y <= 10 && guard < 80);
   if(x * y <= 10){ x = 4; y = 4; }
   const ansN = x * y / 10; const ansS = toFixed1(ansN);
-  const wrongs = uniqueWrongs(ansS, [toFixed1(ansN + 0.1), toFixed1(ansN - 0.1), toFixed1(ansN + 1), toFixed1(x + y), toFixed1(ansN - 1)], 3);
+  const wrongs = uniqueWrongsV(ansS, [toFixed1(ansN + 0.1), toFixed1(ansN - 0.1), toFixed1(ansN + 1), toFixed1(x + y), toFixed1(ansN - 1), toFixed1(ansN + 0.2)], 3);
   while(wrongs.length < 3) wrongs.push(toFixed1(ansN + wrongs.length + 1));
   const cc = withChoices(ansS, wrongs.slice(0, 3));
   return { q: qObj('<div class="q-math">0.' + x + ' × ' + y + ' = ?</div>', cc.options, cc.answer, { tag:'수학', mathType:type }), meta:{ kind:'decMul', x, y } };
@@ -2519,7 +2523,7 @@ function makeBlankPractice(meta){
       const d = pick([4,5,6,7,8,9,10]);
       const x = 1 + rnd(d - 2), y = 1 + rnd(d - 1 - x);
       const ansS = fracStr(x + y, d);
-      const wrongs = uniqueWrongs(ansS, [fracStr(x + y, d + d), fracStr(x + y + 1, d), fracStr(Math.max(1, Math.abs(x - y)), d), fracStr(x + y + 2, d)], 3);
+      const wrongs = uniqueWrongsV(ansS, [fracStr(x + y, d + d), fracStr(x + y + 1, d), fracStr(Math.max(1, Math.abs(x - y)), d), fracStr(x + y + 2, d), fracStr(x + y - 1, d), fracStr(x + y + 3, d)], 3);
       while(wrongs.length < 3) wrongs.push(fracStr(x + y + 3 + wrongs.length, d));
       const c = withChoices(ansS, wrongs.slice(0, 3));
       return mkChoice('<div class="q-math">' + fracStr(x, d) + ' + ' + fracStr(y, d) + ' = □</div><div class="q-sub">분모는 그대로! 분자끼리 ' + x + ' + ' + y + ' = □</div>', c);
@@ -2529,20 +2533,21 @@ function makeBlankPractice(meta){
     const maxN = Math.max.apply(null, nums);
     const opts = nums.map(n => fracStr(n, d));
     const ansS = fracStr(maxN, d);
-    const c = withChoices(ansS, opts.filter(o => o !== ansS));
+    const wcmp = uniqueWrongsV(ansS, opts.filter(o => o !== ansS).concat([fracStr(1, d + 1), fracStr(d - 1, d), fracStr(maxN + 1, d)]), 3);
+    const c = withChoices(ansS, wcmp);
     return mkChoice('<div class="q-prompt">' + opts.join(', ') + '<br>중에서 가장 큰 분수는?</div>', c);
   }
   if(k === 'dec'){
     if(meta.sub === 'add'){
       const x = 1 + rnd(9), y = 1 + rnd(9);
       const ansN = (x + y) / 10, ansS = toFixed1(ansN);
-      const wrongs = uniqueWrongs(ansS, [toFixed1(ansN + 0.1), toFixed1(Math.max(0, ansN - 0.1)), toFixed1(ansN + 1), '0.' + (x + y), toFixed1(ansN - 1)], 3);
+      const wrongs = uniqueWrongsV(ansS, [toFixed1(ansN + 0.1), toFixed1(ansN > 0.1 ? ansN - 0.1 : ansN + 0.2), toFixed1(ansN + 1), '0.' + (x + y), toFixed1(ansN + 0.2)], 3);
       while(wrongs.length < 3) wrongs.push(toFixed1(ansN + wrongs.length + 1));
       return mkChoice('<div class="q-math">0.' + x + ' + 0.' + y + ' = □</div><div class="q-sub">0.1이 ' + x + '개 + ' + y + '개 = ' + (x + y) + '개 → □</div>', withChoices(ansS, wrongs.slice(0, 3)));
     }
     let aT, bT, guard = 0; do { aT = 10 + rnd(30); bT = 1 + rnd(aT - 1); guard++; } while(aT - bT < 1 && guard < 50);
     const ansN = (aT - bT) / 10, ansS = toFixed1(ansN);
-    const wrongs = uniqueWrongs(ansS, [toFixed1(ansN + 0.1), toFixed1(ansN - 0.1), toFixed1(ansN + 1), toFixed1(ansN - 1), toFixed1((aT + bT) / 10)], 3);
+    const wrongs = uniqueWrongsV(ansS, [toFixed1(ansN + 0.1), toFixed1(ansN > 0.1 ? ansN - 0.1 : ansN + 0.2), toFixed1(ansN + 1), toFixed1(ansN + 2), toFixed1((aT + bT) / 10), toFixed1(ansN + 0.2)], 3);
     while(wrongs.length < 3) wrongs.push(toFixed1(ansN + wrongs.length + 1));
     return mkChoice('<div class="q-math">' + toFixed1(aT / 10) + ' − ' + toFixed1(bT / 10) + ' = □</div><div class="q-sub">소수점을 맞추고 0.1이 몇 개인지 세며 빼요.</div>', withChoices(ansS, wrongs.slice(0, 3)));
   }
@@ -2576,7 +2581,7 @@ function makeBlankPractice(meta){
     if(meta.sub === 'mulFrac'){
       const b = 2 + rnd(5), d = 2 + rnd(5), a = 1 + rnd(b - 1), c = 1 + rnd(d - 1);
       const rn = reduceFrac(a * c, b * d), ansS = fracStr(rn[0], rn[1]);
-      const wrongs = uniqueWrongs(ansS, [fracStr(a * c, b * d), fracStr(a + c, b + d), fracStr(rn[0] + 1, rn[1]), fracStr(a + c, b * d)], 3);
+      const wrongs = uniqueWrongsV(ansS, [fracStr(a * c, b * d), fracStr(a + c, b + d), fracStr(rn[0] + 1, rn[1]), fracStr(a + c, b * d), fracStr(rn[0], rn[1] + 1), fracStr(rn[0] + 2, rn[1]), fracStr(a * c + 1, b * d)], 3);
       while(wrongs.length < 3) wrongs.push(fracStr(rn[0] + wrongs.length + 2, rn[1]));
       return mkChoice('<div class="q-math">' + fracStr(a, b) + ' × ' + fracStr(c, d) + ' = □</div><div class="q-sub">분자끼리 곱하고, 분모끼리 곱한 뒤 약분해요!</div>', withChoices(ansS, wrongs.slice(0, 3)));
     }
@@ -2584,7 +2589,7 @@ function makeBlankPractice(meta){
     do { b = 2 + rnd(5); d = 2 + rnd(5); a = 1 + rnd(b - 1); c = 1 + rnd(d - 1); num = meta.sub === 'addDiff' ? a * d + c * b : a * d - c * b; den = b * d; guard++; } while((b === d || num <= 0 || num >= den) && guard < 150);
     if(b === d || num <= 0 || num >= den){ if(meta.sub === 'addDiff'){ a = 1; b = 2; c = 1; d = 3; num = 5; den = 6; } else { a = 1; b = 2; c = 1; d = 4; num = 2; den = 8; } }
     const rn = reduceFrac(num, den), ansS = fracStr(rn[0], rn[1]);
-    const wrongs = uniqueWrongs(ansS, [fracStr(num, den), fracStr(a + c, b + d), fracStr(rn[0] + 1, rn[1]), fracStr(Math.max(1, rn[0] - 1), rn[1])], 3);
+    const wrongs = uniqueWrongsV(ansS, [fracStr(num, den), fracStr(a + c, b + d), fracStr(rn[0] + 1, rn[1]), fracStr(rn[0], rn[1] + 1), fracStr(num + 1, den), fracStr(rn[0] + 2, rn[1]), fracStr(rn[0] + 1, rn[1] + 1)], 3);
     while(wrongs.length < 3) wrongs.push(fracStr(rn[0] + wrongs.length + 2, rn[1]));
     return mkChoice('<div class="q-math">' + fracStr(a, b) + (meta.sub === 'addDiff' ? ' + ' : ' − ') + fracStr(c, d) + ' = □</div><div class="q-sub">통분해서 분모를 같게 만든 뒤 분자끼리 ' + (meta.sub === 'addDiff' ? '더해요' : '빼요') + '!</div>', withChoices(ansS, wrongs.slice(0, 3)));
   }
@@ -2596,7 +2601,7 @@ function makeBlankPractice(meta){
     else if(shape === 'para'){ a = 4 + rnd(10); b = 2 + rnd(8); ansN = a * b; prompt = '밑변이 ' + a + 'cm, 높이가 ' + b + 'cm인 평행사변형의 넓이는?'; form = '밑변 × 높이 = ' + a + ' × ' + b; }
     else { a = 2 + rnd(13); b = 2 + rnd(13); ansN = a * b; prompt = '가로 ' + a + 'cm, 세로 ' + b + 'cm인 직사각형의 넓이는?'; form = '가로 × 세로 = ' + a + ' × ' + b; }
     const ansS = ansN + ' ㎠';
-    const wrongs = uniqueWrongs(ansS, [(a * b) + ' ㎠', (a * b / 2) + ' ㎠', (a + b) + ' ㎠', (ansN + a) + ' ㎠', (ansN + 10) + ' ㎠', (a * b * 2) + ' ㎠'], 3);
+    const wrongs = uniqueWrongsV(ansS, [(a * b) + ' ㎠', ((a * b) % 2 === 0 ? (a * b / 2) : (a * b + 1)) + ' ㎠', (a + b) + ' ㎠', (ansN + a) + ' ㎠', (ansN + 10) + ' ㎠', (a * b * 2) + ' ㎠'], 3);
     while(wrongs.length < 3) wrongs.push((ansN + wrongs.length + 11) + ' ㎠');
     return mkChoice('<div class="q-prompt">' + prompt + '</div><div class="q-sub">' + form + ' = □</div>', withChoices(ansS, wrongs.slice(0, 3)));
   }
@@ -2604,7 +2609,7 @@ function makeBlankPractice(meta){
     let x, y, guard = 0; do { x = 2 + rnd(8); y = 2 + rnd(8); guard++; } while(x * y <= 10 && guard < 80);
     if(x * y <= 10){ x = 4; y = 4; }
     const ansN = x * y / 10, ansS = toFixed1(ansN);
-    const wrongs = uniqueWrongs(ansS, [toFixed1(ansN + 0.1), toFixed1(ansN - 0.1), toFixed1(ansN + 1), toFixed1(x + y)], 3);
+    const wrongs = uniqueWrongsV(ansS, [toFixed1(ansN + 0.1), toFixed1(ansN - 0.1), toFixed1(ansN + 1), toFixed1(x + y), toFixed1(ansN - 1), toFixed1(ansN + 0.2)], 3);
     while(wrongs.length < 3) wrongs.push(toFixed1(ansN + wrongs.length + 1));
     return mkChoice('<div class="q-math">0.' + x + ' × ' + y + ' = □</div><div class="q-sub">0.1이 ' + x + '개가 ' + y + '묶음 → 0.1이 ' + (x * y) + '개</div>', withChoices(ansS, wrongs.slice(0, 3)));
   }
@@ -2736,7 +2741,7 @@ function genEnglishSentenceQ(item){
   html += enRevealSlotHTML(item.a, item.aKo || '');
   const c = withChoices(item.a, item.w.slice(0, 3));
   return qObj(html, c.options, c.answer, { tag:'영어', enWord:true, enSent:true, en:item.a, pron:item.aKo || '', enDir:1, tip:item.tip || '',
-    say: item.q + ' ' + (item.dialog ? item.dialog.filter(l => l.indexOf('___') < 0).join(' ') : '') });
+    say: (item.q + ' ' + (item.dialog ? item.dialog.filter(l => l.indexOf('___') < 0).join(' ') : '')).trim() });
 }
 function genEnglishQ(level, unitId){
   const units = englishUnitBank(level || 'g3', unitId);
@@ -2769,7 +2774,7 @@ function buildEnglishSet(level, unitId){
     if(it.t === 'sent'){
       const x = it.s;
       const dlgFilled = (x.dialog || []).map(l => l.replace(/___/g, x.a));
-      cards.push({ cls:'en', en:x.a, say: x.q + ' ' + (x.aKo || ''), inner: '<div class="pv-card-emoji">💬</div>' +
+      cards.push({ cls:'en', en:x.a, say: (x.q + ' ' + (x.aKo || '')).trim(), inner: '<div class="pv-card-emoji">💬</div>' +
         '<div class="pv-card-cat">오늘의 영어 표현 ' + (i + 1) + '</div>' +
         (dlgFilled.length ? '<div class="pv-dialog">' + dlgFilled.map(l => '<div class="dl' + (x.a && l.indexOf(x.a) >= 0 ? ' ans' : '') + '">' + esc(l) + '</div>').join('') + '</div>' : '') +
         '<div class="pv-card-en" style="font-size:40px">' + esc(x.a) + '</div>' +
@@ -2780,7 +2785,7 @@ function buildEnglishSet(level, unitId){
     } else {
       const w = it.w;
       const koTrans = (String(w.example || '').match(/\(([^)]+)\)/) || [])[1] || '';
-      cards.push({ cls:'en', en:w.en, pron:w.pron, say: w.ko + '. ' + (koTrans || ''), inner: '<div class="pv-card-emoji">' + w.emoji + '</div>' +
+      cards.push({ cls:'en', en:w.en, pron:w.pron, say: (w.ko + '. ' + (koTrans || '')).trim(), inner: '<div class="pv-card-emoji">' + w.emoji + '</div>' +
         '<div class="pv-card-cat">오늘의 영단어 ' + (i + 1) + '</div>' +
         '<div class="pv-card-en">' + esc(w.en) + '</div>' +
         (w.pron ? '<div class="pv-card-pron">[' + esc(w.pron) + ']</div>' : '') +
@@ -3092,7 +3097,7 @@ function genNumberQuestion(level){
       const ansS = m ? (h + '시 30분') : (h + '시');
       const other = m ? (h + '시') : (h + '시 30분');
       const nextH = (h % 12) + 1;
-      const wrongs = [other, m ? (nextH + '시 30분') : (nextH + '시'), m ? (h + '시 15분') : ((h % 12 ? h - 1 : 12) + '시')];
+      const wrongs = [other, m ? (nextH + '시 30분') : (nextH + '시'), m ? (h + '시 15분') : ((h === 1 ? 12 : h - 1) + '시')];
       const uniq = uniqueWrongs(ansS, wrongs, 3);
       while(uniq.length < 3) uniq.push((nextH + uniq.length) + '시');
       const c = withChoices(ansS, uniq.slice(0, 3));
@@ -3116,7 +3121,7 @@ function genNumberQuestion(level){
   if(kind === 'count'){
     const n = 1 + rnd(10);
     const c = twoWrongNums(n, [n + 1, n - 1, n + 2, n - 2, n + 3, 1]);
-    return { q: qObj('<div class="q-dots">' + emoji.repeat(n) + '</div><div class="q-prompt">몇 개일까?</div>', c.options, c.answer, { tag:'숫자', bigOpt:true }), meta:{ kind:'count', n, emoji } };
+    return { q: qObj('<div class="q-dots">' + emoji.repeat(n) + '</div><div class="q-prompt">몇 ' + countUnitOf(emoji) + '일까?</div>', c.options, c.answer, { tag:'숫자', bigOpt:true }), meta:{ kind:'count', n, emoji } };
   }
   if(kind === 'add'){
     const a = 1 + rnd(5), b = 1 + rnd(5), ans = a + b;
@@ -3129,19 +3134,20 @@ function genNumberQuestion(level){
 }
 function genNumberQ(level){ return genNumberQuestion(level).q; }
 
+function countUnitOf(em){ return (em === '🐟' || em === '🐥') ? '마리' : (em === '🚗' ? '대' : '개'); }
 function genWordProb(practiceMode){
   const kind = pick(['add','sub','people','age']);
   if(kind === 'add'){
-    const em = pick(Q_EMOJIS_COUNT); const names = { '🍎':'사과', '🍓':'딸기', '⭐':'별', '🎈':'풍선', '🐟':'물고기', '🍪':'쿠키', '🌸':'꽃', '🚗':'자동차', '🍌':'바나나', '🐥':'병아리' };
-    const nm = names[em] || '사탕';
+    const em = pick(['🍎','🍓','⭐','🎈','🍪','🌸','🍌','🍬']); const names = { '🍎':'사과', '🍓':'딸기', '⭐':'별', '🎈':'풍선', '🍪':'쿠키', '🌸':'꽃', '🍌':'바나나', '🍬':'사탕' };
+    const nm = names[em] || '사탕'; const u = countUnitOf(em);
     const a = 2 + rnd(5), b = 1 + rnd(4), ans = a + b;
-    const text = josa(nm, '이가') + ' ' + a + '개 있었어요. ' + b + '개를 더 받았어요. 모두 몇 개일까요?';
+    const text = josa(nm, '이가') + ' ' + a + u + ' 있었어요. ' + b + u + '를 더 받았어요. 모두 몇 ' + u + '일까요?';
     if(practiceMode){ const c = twoChoice(String(ans) + '개', (ans + 1) + '개'); return { q: qObj('<div class="q-emoji-big" style="font-size:64px">' + em + '</div><div class="q-prompt">' + text + '</div>', c.options, c.answer, { tag:'숫자', bigOpt:true }), meta:{ kind:'wordprob', type:'add', a, b, ans } }; }
     const c = safeChoices(ans + '개', [(ans + 1) + '개', (ans - 1) + '개', (ans + 2) + '개', a + '개'].slice(0, 3));
     return { q: qObj('<div class="q-emoji-big" style="font-size:64px">' + em + '</div><div class="q-prompt">' + text + '</div>', c.options, c.answer, { tag:'숫자', bigOpt:true }), meta:{ kind:'wordprob', type:'add', a, b, ans } };
   }
   if(kind === 'sub'){
-    const em = pick(['🍎','🍬','🍪','🎈','🌸']); const names = { '🍎':'사과', '🍬':'사탕', '🍪':'쿠키', '🎈':'풍선', '🌸':'꽃' };
+    const em = pick(['🍎','🍬','🍪','🍓','🍌']); const names = { '🍎':'사과', '🍬':'사탕', '🍪':'쿠키', '🍓':'딸기', '🍌':'바나나' };
     const nm = names[em] || '사탕';
     const a = 3 + rnd(6), b = 1 + rnd(a - 1), ans = a - b;
     const text = josa(nm, '이가') + ' ' + a + '개 있었는데 ' + b + '개를 먹었어요. 남은 ' + josa(nm, '은는') + ' 몇 개일까요?';
@@ -3194,7 +3200,7 @@ function numberCardInfo(meta){
 function makeNumberPractice(meta){
   const k = meta.kind;
   const mk = (label, html, c, bigOpt) => ({ kind:'choice', label, html, options:c.options, answer:c.answer, tip:'', bigOpt: bigOpt !== false });
-  if(k === 'count'){ const n = 2 + rnd(3), e = pick(Q_EMOJIS_COUNT); const c = twoChoice(n, n + 1); return mk('개수 세기', '<div class="q-dots">' + e.repeat(n) + '</div><div class="q-prompt">몇 개일까?</div>', c); }
+  if(k === 'count'){ const n = 2 + rnd(3), e = pick(Q_EMOJIS_COUNT); const c = twoChoice(n, n + 1); return mk('개수 세기', '<div class="q-dots">' + e.repeat(n) + '</div><div class="q-prompt">몇 ' + countUnitOf(e) + '일까?</div>', c); }
   if(k === 'add'){ const a = 1 + rnd(4), b = 1 + rnd(4), ans = a + b; const c = twoChoice(ans, ans + 1); return mk('더하기', '<div class="q-math">' + a + ' + ' + b + ' = ?</div>', c); }
   if(k === 'sub'){ const a = 2 + rnd(5), b = 1 + rnd(a - 1), ans = a - b; const c = twoChoice(ans, ans + 1); return mk('빼기', '<div class="q-math">' + a + ' − ' + b + ' = ?</div>', c); }
   if(k === 'make10'){ const x = 1 + rnd(9), ans = 10 - x; let w = ans + 1; if(w === 10) w = ans - 1; const c = twoChoice(ans, w); return mk('10 모으기', '<div class="q-math">□ + ' + x + ' = 10</div>', c); }
@@ -3871,20 +3877,88 @@ function svgNumberLine(lo, hi, marks, opt){
 
 /* ---------- 수학 선택지 도우미 ---------- */
 let _mathPadFallback = 0;
-function opts4(ans, wrongs){
+function fmtKgG(total){ total = Math.max(0, Math.round(total)); return Math.floor(total / 1000) + ' kg ' + (total % 1000) + ' g'; }
+function fmtLM(total){ total = Math.max(0, Math.round(total)); return Math.floor(total / 1000) + ' L ' + (total % 1000) + ' mL'; }
+function fmtClock12(totalMin){
+  // 초등 시각 표기: 1~12시 (12시 다음은 1시) · 분이 0이면 '○시'만
+  const mm = ((totalMin % 60) + 60) % 60;
+  const hh = ((Math.floor(totalMin / 60) - 1) % 12 + 12) % 12 + 1;
+  return hh + '시' + (mm ? ' ' + mm + '분' : '');
+}
+function mathValKey(raw){
+  // 보기 문자열을 수치로 정규화한 키 — 서로 다른 표기지만 값이 같은 보기(예: 2/3와 4/6, 1 L 300 mL와 1300 mL, 2시와 2시 0분)를 걸러요.
+  let s = String(raw == null ? '' : raw).trim();
+  if(!s) return '';
+  let m;
+  if((m = s.match(/^(?:약 )?(\d+(?:\.\d+)?) ?(mm|cm|m|km|mL|L|g|kg|t)$/))){
+    const grp = { mm:'len', cm:'len', m:'len', km:'len', mL:'vol', L:'vol', g:'mass', kg:'mass', t:'mass' }[m[2]];
+    const mult = { mm:0.001, cm:0.01, m:1, km:1000, mL:0.001, L:1, g:0.001, kg:1, t:1000 }[m[2]];
+    return grp + ':' + (+m[1] * mult);
+  }
+  if((m = s.match(/^(\d+) kg (\d+) g$/))) return 'mass:' + (+m[1] * 1000 + +m[2]);
+  if((m = s.match(/^(\d+) L (\d+) mL$/))) return 'vol:' + (+m[1] * 1000 + +m[2]);
+  if((m = s.match(/^(\d+)시 (\d+)분$/))) return 'clock:' + (+m[1] * 60 + +m[2]);
+  if((m = s.match(/^(\d+)시$/))) return 'clock:' + (+m[1] * 60);
+  if((m = s.match(/^(\d+)시간 (\d+)분$/))) return 'dur:' + (+m[1] * 60 + +m[2]);
+  if((m = s.match(/^(\d+)분$/))) return 'dur:' + (+m[1]);
+  if((m = s.match(/^(\d+)°$/))) return 'deg:' + (+m[1]);
+  if((m = s.match(/^(\d+)(?:과|와) (\d+)\/(\d+)$/))) return 'num:' + (+m[1] + (+m[2]) / (+m[3]));
+  if((m = s.match(/^(\d+)\/(\d+)$/))){ if(+m[2] === 0) return 's:' + s; return 'num:' + (+m[1] / (+m[2])); }
+  if((m = s.match(/^(\d+(?:\.\d+)?)$/))) return 'num:' + (+m[1]);
+  if((m = s.match(/^(\d+(?:\.\d+)?) ?(명|개|권|cm|mm|m|km|kg|g|L|mL|t|㎠|살|봉지|장|쪽|바퀴|칸|가지|번|모둠|묶음|줄|대|자루|마리|그루)$/))){
+    const mult = { cm:0.01, mm:0.001, m:1, km:1000, kg:1000, g:1, t:1000000, L:1000, mL:1 }[m[2]] || 1;
+    const grp = { cm:'len', mm:'len', m:'len', km:'len', kg:'mass', g:'mass', t:'mass', L:'vol', mL:'vol', '㎠':'area' }[m[2]] || 'cnt';
+    return grp + ':' + (+m[1] * mult);
+  }
+  return 's:' + s;
+}
+function opts4(ans, wrongs, allowSameValue){
+  // 값이 같은 보기(문자열만 다른 동치 분수·단위 표기)는 빼고 서로 다른 보기 3개를 채워요.
   const a = String(ans);
+  const ak = allowSameValue ? '' : mathValKey(a);
   const w = [];
-  for(const x of (wrongs || [])){ const s = String(x); if(s !== a && !w.includes(s)) w.push(s); if(w.length >= 3) break; }
+  const used = {};
+  if(ak) used[ak] = 1;
+  const push = (x) => {
+    const s = String(x);
+    if(s === a || w.includes(s)) return false;
+    if(ak){ const k = mathValKey(s); if(used[k]) return false; used[k] = 1; }
+    w.push(s); return true;
+  };
+  for(const x of (wrongs || [])){ if(w.length >= 3) break; push(x); }
+  // 마지막 안전장치: 형식에 맞는 보기를 만들어 채워요(정상 생성기라면 여기까지 오지 않아요).
   let k = 1;
-  while(w.length < 3){
+  let guard = 0;
+  while(w.length < 3 && guard++ < 60){
     _mathPadFallback++;
-    let s;
-    if(a !== '' && !isNaN(Number(a))) s = String(Number(a) + k * (Math.abs(Number(a)) >= 100 ? 10 : 1));
+    let s = null, m;
+    if((m = a.match(/^(\d+) kg (\d+) g$/))){ s = fmtKgG((+m[1]) * 1000 + (+m[2]) + (k % 2 ? 1 : -1) * (Math.ceil(k / 2) * 100)); }
+    else if((m = a.match(/^(\d+) L (\d+) mL$/))){ s = fmtLM((+m[1]) * 1000 + (+m[2]) + (k % 2 ? 1 : -1) * (Math.ceil(k / 2) * 100)); }
+    else if((m = a.match(/^(\d+)시(?: (\d+)분)?$/))){ const t = (+m[1]) * 60 + (+(m[2] || 0)) + (k % 2 ? 1 : -1) * (Math.ceil(k / 2) * 10); if(t > 0) s = fmtClock12(t); }
+    else if((m = a.match(/^(\d+)시간 (\d+)분$/))){ const t = (+m[1]) * 60 + (+m[2]) + (k % 2 ? 10 : -10) * Math.ceil(k / 2); if(t > 0) s = Math.floor(t / 60) + '시간 ' + (t % 60) + '분'; }
+    else if((m = a.match(/^(\d+)\/(\d+)$/))){ s = (+m[1] + (k % 2 ? 1 : -1) * Math.ceil(k / 2)) + '/' + m[2]; if(/^0\//.test(s)) s = (+m[1] + 1) + '/' + m[2]; }
+    else if((m = a.match(/^(\d+)(?:과|와) (\d+)\/(\d+)$/))){ s = josa(m[1], '과와') + ' ' + ((+m[2] + k) % (+m[3]) + 1) + '/' + m[3]; }
+    else if((m = a.match(/^(\d+)°$/))){ s = ((+m[1] + 10 * k) % 360) + '°'; }
+    else if((m = a.match(/^(\d+) ?(명|개|권|cm|mm|m|km|kg|g|L|mL|t|㎠|살|봉지|장|쪽|바퀴|칸|가지|번|모둠|묶음|줄|대|자루|마리|그루)$/))){ const v = (+m[1]) + (k % 2 ? 1 : -1) * Math.ceil(k / 2); s = (v > 0 ? v : (+m[1]) + k) + ' ' + m[2]; }
+    else if(/^(\d+(\.\d+)?)$/.test(a)){ s = String(Number(a) + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (Math.abs(Number(a)) >= 100 ? 10 : 1)); if(Number(s) < 0) s = String(Number(a) + k); }
     else s = a + ' ' + k;
-    if(s !== a && !w.includes(s)) w.push(s);
+    if(s && s !== a && push(s)) { /* added */ }
     k++;
   }
   return withChoices(a, w);
+}
+function uniqueWrongsV(ans, cands, count){
+  // 견주기: 값이 같은 오답(num/d와 약분한 수 등)을 빼고 count개를 골라요.
+  const out = []; const used = {}; used[mathValKey(ans)] = 1;
+  for(const v of shuffle(cands)){
+    const s = String(v);
+    if(s === String(ans) || out.includes(s)) continue;
+    const k = mathValKey(s);
+    if(used[k]) continue;
+    used[k] = 1; out.push(s);
+    if(out.length >= (count || 3)) break;
+  }
+  return out;
 }
 function mQ(html, c, extra){
   return qObj(html, c.options, c.answer, Object.assign({ tag:'수학' }, extra || {}));
@@ -3996,12 +4070,12 @@ function genM313(){
   if(type === 'div'){
     c = numericChoices(q, [q + 1, q - 1, q + 2, b, q + 3]);
     html = '<div class="q-math">' + a + ' ÷ ' + b + ' = ?</div>';
-    tip = b + ' × □ = ' + a + ' 가 되는 수를 곱셈구구에서 찾아요.';
+    tip = b + ' × □ = ' + josa(a, '이가') + ' 되는 수를 곱셈구구에서 찾아요.';
     meta.sub = 'div';
   } else if(type === 'missing'){
     c = numericChoices(q, [q + 1, q - 1, b, q + 2]);
     html = '<div class="q-math">□ × ' + b + ' = ' + a + '</div><div class="q-sub">□ 안에 알맞은 수는?</div>';
-    tip = '곱셈식에서 □ = ' + a + ' ÷ ' + b + ' 예요.';
+    tip = '곱셈식에서 □ = ' + a + ' ÷ ' + josa(b, '이에요') + '.';
     meta.sub = 'missing';
   } else if(type === 'equal'){
     c = numericChoices(q, [q + 1, q - 1, b, a]);
@@ -4082,10 +4156,9 @@ function genM315(){
     meta.sub = 'timeUnit' + k;
   } else if(type === 'timeAdd'){
     const h = 1 + rnd(10), m = 10 * (1 + rnd(5)), add = 10 * (1 + rnd(5));
-    const total = h * 60 + m + add; const rh = Math.floor(total / 60) % 24, rm = total % 60;
-    const fmtT = (hh, mm) => hh + '시' + (mm ? ' ' + mm + '분' : '');
-    const ansS = fmtT(rh, rm);
-    const wl = [ fmtT(rh, (rm + 10) % 60), fmtT(rh, (rm + 50) % 60), fmtT(rh + 1, rm), fmtT(rh - 1, rm), fmtT(h, m) ].filter(x => x !== ansS);
+    const total = h * 60 + m + add;
+    const ansS = fmtClock12(total);
+    const wl = [ fmtClock12(total + 10), fmtClock12(total - 10), fmtClock12(total + 60), fmtClock12(total - 60), fmtClock12(h * 60 + m), fmtClock12(total + 20) ].filter(x => x !== ansS);
     c = opts4(ansS, wl);
     html = '<div class="q-prompt">' + h + '시 ' + m + '분에서 ' + add + '분 뒤는<br>몇 시 몇 분일까요?</div>';
     tip = m + '분 + ' + add + '분 = ' + (m + add) + '분 → 60분은 1시간으로 바꿔요.';
@@ -4093,10 +4166,8 @@ function genM315(){
   } else if(type === 'timeSub'){
     const h = 3 + rnd(8), m = 10 * (1 + rnd(5)), sub = 10 * (1 + rnd(5));
     let total = h * 60 + m - sub; if(total < 0) total += 12 * 60;
-    const rh = Math.floor(total / 60) % 12 || 12, rm = total % 60;
-    const fmtT = (hh, mm) => hh + '시' + (mm ? ' ' + mm + '분' : '');
-    const ansS = fmtT(rh, rm);
-    const wl = [ fmtT(rh, (rm + 10) % 60), fmtT(rh, (rm + 50) % 60), fmtT(rh + 1, rm), fmtT(rh - 1 || 12, rm), fmtT(h, m) ].filter(x => x !== ansS);
+    const ansS = fmtClock12(total);
+    const wl = [ fmtClock12(total + 10), fmtClock12(total - 10), fmtClock12(total + 60), fmtClock12(total - 60), fmtClock12(h * 60 + m), fmtClock12(total + 20) ].filter(x => x !== ansS);
     c = opts4(ansS, wl);
     html = '<div class="q-prompt">' + h + '시 ' + m + '분에서 ' + sub + '분 전은<br>몇 시 몇 분일까요?</div>';
     tip = m + '분에서 ' + sub + '분을 빼고, 모자라면 1시간(60분)을 받아내려요.';
@@ -4104,11 +4175,10 @@ function genM315(){
   } else {
     const h1 = 1 + rnd(8), m1 = 10 * (1 + rnd(5)), dH = rnd(3) + 1, dM = 10 * (1 + rnd(4));
     const t1 = h1 * 60 + m1, t2 = t1 + dH * 60 + dM;
-    const eh = Math.floor(t2 / 60) % 24, em = t2 % 60;
     const ansS = dH + '시간 ' + dM + '분';
     const wl = [ dH + '시간 ' + (dM + 10) + '분', (dH + 1) + '시간 ' + dM + '분', dH + '시간 ' + (dM > 10 ? dM - 10 : dM + 20) + '분', (dH + 2) + '시간 ' + dM + '분' ];
     c = opts4(ansS, wl);
-    html = '<div class="q-prompt">' + h1 + '시 ' + m1 + '분에 시작해서<br>' + eh + '시 ' + em + '분에 끝났어요. 걸린 시간은?</div>';
+    html = '<div class="q-prompt">' + fmtClock12(t1) + '에 시작해서<br>' + fmtClock12(t2) + '에 끝났어요. 걸린 시간은?</div>';
     tip = '끝난 시각 − 시작한 시각 = 걸린 시간';
     meta.sub = 'timeDiff';
   }
@@ -4356,18 +4426,16 @@ function genM325(){
   } else if(type === 'addL'){
     const l = 1 + rnd(2), ml1 = 100 * (1 + rnd(8)), ml2 = 100 * (1 + rnd(8));
     const total = l * 1000 + ml1 + ml2;
-    const rl = Math.floor(total / 1000), rm = total % 1000;
-    const ansS = rl + ' L ' + rm + ' mL';
-    c = opts4(ansS, [ l + ' L ' + (ml1 + ml2) + ' mL', (rl + 1) + ' L ' + rm + ' mL', rl + ' L ' + ((rm + 100) % 1000) + ' mL', rl + ' L ' + (rm === 100 ? 200 : rm - 100) + ' mL', (rl + 1) + ' L ' + ((rm + 100) % 1000) + ' mL' ]);
+    const ansS = fmtLM(total);
+    c = opts4(ansS, [ fmtLM(total + 1000), fmtLM(total - 1000), fmtLM(total + 100), fmtLM(total - 100), fmtLM(total + 200) ]);
     html = '<div class="q-prompt">물 ' + l + ' L ' + ml1 + ' mL에<br>' + ml2 + ' mL를 더 부으면 모두 얼마일까요?</div>';
     tip = ml1 + ' + ' + ml2 + ' = ' + (ml1 + ml2) + ' mL → 1000 mL는 1 L로 바꿔요.';
     meta.sub = 'addL';
   } else if(type === 'addKg'){
     const kg1 = 2 + rnd(3), kg2 = 2 + rnd(3), g1 = 100 * (1 + rnd(7)), g2 = 100 * (1 + rnd(7));
     const total = (kg1 + kg2) * 1000 + g1 + g2;
-    const rk = Math.floor(total / 1000), rg = total % 1000;
-    const ansS = rk + ' kg ' + rg + ' g';
-    c = opts4(ansS, [ (kg1 + kg2) + ' kg ' + (g1 + g2) + ' g', (rk + 1) + ' kg ' + rg + ' g', (rk - 1) + ' kg ' + (rg === 100 ? 200 : rg - 100) + ' g', rk + ' kg ' + ((rg + 100) % 1000) + ' g', (rk + 1) + ' kg ' + ((rg + 100) % 1000) + ' g' ]);
+    const ansS = fmtKgG(total);
+    c = opts4(ansS, [ fmtKgG(total + 1000), fmtKgG(total - 1000), fmtKgG(total + 100), fmtKgG(total - 100), fmtKgG(total + 200) ]);
     html = '<div class="q-prompt">수박 ' + kg1 + ' kg ' + g1 + ' g과<br>멜론 ' + kg2 + ' kg ' + g2 + ' g의 무게를 합하면?</div>';
     tip = (kg1 + kg2) + ' kg + ' + g1 + ' + ' + g2 + ' = ' + (g1 + g2) + ' g → 1000 g은 1 kg으로 바꿔요. → ' + ansS;
     meta.sub = 'addKg';
@@ -4698,27 +4766,27 @@ function genM421(){
   if(type === 'add'){
     const x = 1 + rnd(d - 2), y = 1 + rnd(d - 1 - x);
     const ansS = (x + y) + '/' + d;
-    c = opts4(ansS, [ (x + y) + '/' + (d + d), (x + y + 1) + '/' + d, Math.max(1, Math.abs(x - y)) + '/' + d, (x + y) + '/' + (d - 1) ]);
+    c = opts4(ansS, [ (x + y + 1) + '/' + d, (x + y) + '/' + (d + d), (x + y - 1) + '/' + d, (x + y + 2) + '/' + d, (x + y) + '/' + (d - 1) ]);
     html = '<div class="q-math">' + x + '/' + d + ' + ' + y + '/' + d + ' = ?</div>';
     tip = '분모는 그대로 두고 분자끼리 ' + x + ' + ' + y + ' = ' + (x + y);
     meta.sub = 'add';
   } else if(type === 'sub'){
     const x = 2 + rnd(d - 2), y = 1 + rnd(x - 1);
     const ansS = (x - y) + '/' + d;
-    c = opts4(ansS, [ (x - y) + '/' + (d - d + d + 1), (x + y) + '/' + d, (x - y + 1) + '/' + d, (x - y) + '/' + (d - 1) ]);
+    c = opts4(ansS, [ (x - y + 1) + '/' + d, (x + y) + '/' + d, (x - y) + '/' + (d + 1), (x - y + 2) + '/' + d, (x - y) + '/' + (d - 1) ]);
     html = '<div class="q-math">' + x + '/' + d + ' − ' + y + '/' + d + ' = ?</div>';
     tip = '분모는 그대로 두고 분자끼리 ' + x + ' − ' + y + ' = ' + (x - y);
     meta.sub = 'sub';
   } else if(type === 'nat'){
     const k = rnd(2);
     if(k === 0){ const y = 1 + rnd(d - 2); const ansS = (d - y) + '/' + d; c = opts4(ansS, [ y + '/' + d, Math.max(0, d - y - 1) + '/' + d, (d - y + 1) + '/' + d, (d + y) + '/' + d, (d - y + 2) + '/' + d ]); html = '<div class="q-math">1 − ' + y + '/' + d + ' = ?</div>'; tip = '1 = ' + d + '/' + d + ' → ' + d + '/' + d + ' − ' + y + '/' + d + ' = ' + (d - y) + '/' + d; }
-    else { const y = 1 + rnd(d - 2); const ansS = (d - y) + '/' + d; c = opts4(ansS, [ y + '/' + d, (d - y - 1) + '/' + d, (d - y + 1) + '/' + d, (d + y) + '/' + d ]); html = '<div class="q-math">1 − ' + y + '/' + d + ' = ?</div>'; tip = '1을 ' + d + '/' + d + '로 바꾸어 빼요.'; }
+    else { const y = 1 + rnd(d - 2); const ansS = (d - y) + '/' + d; c = opts4(ansS, [ y + '/' + d, (d - y - 1) + '/' + d, (d - y + 1) + '/' + d, (d + y) + '/' + d ]); html = '<div class="q-math">1 − ' + y + '/' + d + ' = ?</div>'; tip = '1을 ' + josa(d + '/' + d, '으로') + ' 바꾸어 빼요.'; }
     meta.sub = 'nat';
   } else {
     const w = 1 + rnd(2), n1 = 1 + rnd(d - 2), n2 = 1 + rnd(d - 1 - n1);
     const num = w * d + n1 + n2;
     const ansS = improperToMixed(num, d);
-    c = opts4(ansS, [ josa(w, '과와') + ' ' + (n1 + n2) + '/' + d, improperToMixed(num + d, d), (n1 + n2) + '/' + d, improperToMixed(num, d + 1) ]);
+    c = opts4(ansS, [ josa(w, '과와') + ' ' + Math.max(1, d - n1 - n2) + '/' + d, improperToMixed(num + d, d), (n1 + n2) + '/' + d, improperToMixed(num, d + 1), improperToMixed(num + 1, d) ]);
     html = '<div class="q-math">' + josa(w, '과와') + ' ' + n1 + '/' + d + ' + ' + n2 + '/' + d + ' = ?</div>';
     tip = '자연수는 그대로 두고 분자끼리 더해요. ' + josa(w, '과와') + ' ' + (n1 + n2) + '/' + d;
     meta.sub = 'mixed';
@@ -4767,26 +4835,27 @@ function genM423(){
   let html, c, tip, say = '', meta = { kind:'m423', unitId:'m4-2-3' };
   if(type === 'add1'){
     const a = 1 + rnd(9), b = 1 + rnd(9); const ans = (a + b) / 10;
-    c = opts4(toFixed1(ans), ['0.' + (a + b), toFixed1(ans + 0.1), toFixed1(Math.max(0, ans - 0.1)), toFixed1(ans + 1)]);
+    c = opts4(toFixed1(ans), ['0.' + (a + b), toFixed1(ans + 0.1), toFixed1(ans - 0.1), toFixed1(ans + 1), toFixed1(ans + 0.2)]);
     html = '<div class="q-math">0.' + a + ' + 0.' + b + ' = ?</div>';
     tip = '0.1이 ' + a + '개 + ' + b + '개 = ' + (a + b) + '개';
     meta.sub = 'add1';
   } else if(type === 'add2'){
-    const a = 10 + rnd(80), b = 10 + rnd(80); const ans = (a + b) / 100;
-    const ansS = ans.toFixed(2);
-    c = opts4(ansS, [toFixed1(ans), (ans + 0.01).toFixed(2), (ans + 0.1).toFixed(2), (a + b) + '']);
+    const a = 10 + rnd(80), b = 10 + rnd(80); const s = a + b;
+    const ansS = (s / 100).toFixed(2);
+    c = opts4(ansS, [((s + 1) / 100).toFixed(2), ((s - 1) / 100).toFixed(2), ((s + 10) / 100).toFixed(2), ((s - 10) / 100).toFixed(2), s + '', ((s + 100) / 100).toFixed(2)]);
     html = '<div class="q-math">0.' + a + ' + 0.' + b + ' = ?</div>';
     tip = '소수점을 맞추고 백분의 자리까지 계산해요.';
     meta.sub = 'add2';
   } else if(type === 'sub1'){
-    let a = 10 + rnd(40), b = 1 + rnd(a - 1); const ans = (a - b) / 10;
-    c = opts4(toFixed1(ans), [toFixed1(ans + 0.1), toFixed1(Math.max(0, ans - 0.1)), toFixed1(ans + 1), toFixed1((a + b) / 10)]);
+    let a = 10 + rnd(40), b = 1 + rnd(a - 1); const d = a - b; const ans = d / 10;
+    c = opts4(toFixed1(ans), [toFixed1((d + 1) / 10), d > 1 ? toFixed1((d - 1) / 10) : toFixed1((d + 2) / 10), toFixed1((d + 10) / 10), toFixed1((a + b) / 10), toFixed1((d + 3) / 10)]);
     html = '<div class="q-math">' + toFixed1(a / 10) + ' − ' + toFixed1(b / 10) + ' = ?</div>';
     tip = '0.1이 ' + a + '개 − ' + b + '개 = ' + (a - b) + '개';
     meta.sub = 'sub1';
   } else if(type === 'sub2'){
-    let a = 120 + rnd(400), b = 20 + rnd(a - 30); const ans = (a - b) / 100;
-    c = opts4(ans.toFixed(2), [toFixed1(ans), (ans + 0.01).toFixed(2), (ans + 0.1).toFixed(2), (a - b) + '']);
+    let a = 120 + rnd(400), b = 20 + rnd(a - 30); const d = a - b;
+    const ansS = (d / 100).toFixed(2);
+    c = opts4(ansS, [((d + 1) / 100).toFixed(2), ((d - 1) / 100).toFixed(2), ((d + 10) / 100).toFixed(2), ((d - 10) / 100).toFixed(2), d + '', ((d + 100) / 100).toFixed(2)]);
     html = '<div class="q-math">' + (a / 100).toFixed(2) + ' − ' + (b / 100).toFixed(2) + ' = ?</div>';
     tip = '소수점 자리를 맞추어 백분의 자리까지 빼요.';
     meta.sub = 'sub2';
@@ -5010,7 +5079,7 @@ function genM514(){
     const num = n * k, den = d * k;
     if(n >= d || gcd(n, d) !== 1) return genM514();
     const ansS = n + '/' + d;
-    c = opts4(ansS, [ (n + 1) + '/' + d, n + '/' + (d + 1), (num) + '/' + (den / k * 2), n + '/' + den ]);
+    c = opts4(ansS, [ (n + 1) + '/' + d, n + '/' + (d + 1), n + '/' + den, (n + 1) + '/' + (d + 1), (n + 2) + '/' + d ]);
     html = '<div class="q-prompt">' + josa(num + '/' + den, '을를') + ' 약분하면?</div>';
     tip = josa(num, '과와') + ' ' + josa(den, '을를') + ' 공약수 ' + josa(k, '으로') + ' 나누어요 → ' + ansS;
     meta.sub = 'reduce';
@@ -5018,7 +5087,7 @@ function genM514(){
     const k = pick([2, 3, 4]), n = 1 + rnd(3), d = 2 + rnd(4);
     if(n >= d || gcd(n, d) !== 1) return genM514();
     const ansS = n + '/' + d;
-    c = opts4(ansS, [ (n * 2) + '/' + (d * 2), (n * 3) + '/' + (d * 3), (n * 4) + '/' + (d * 4) ]);
+    c = opts4(ansS, [ (n * 2) + '/' + (d * 2), (n * 3) + '/' + (d * 3), (n * 4) + '/' + (d * 4) ], true);
     html = '<div class="q-prompt">다음 중 기약분수는?</div>';
     tip = '더 이상 약분되지 않는 분수가 기약분수예요. (' + josa(ansS, '은는') + ' ' + josa(n, '과와') + ' ' + d + '의 공약수가 1뿐)';
     meta.sub = 'irreducible';
@@ -5049,7 +5118,7 @@ function genM514(){
     const num = n * k, den = g;
     if(gcd(num, den) !== k || gcd(n, d) !== 1) return genM514();
     const ansS = n + '/' + d;
-    c = opts4(ansS, [ (n + 1) + '/' + d, n + '/' + (d + 1), (n + 1) + '/' + (d + 1), n + '/' + den ].filter(x => x !== ansS));
+    c = opts4(ansS, [ (n + 1) + '/' + d, n + '/' + (d + 1), (n + 1) + '/' + (d + 1), n + '/' + den, (n + 2) + '/' + d ].filter(x => x !== ansS));
     html = '<div class="q-prompt">' + josa(num + '/' + den, '을를') + ' 가장 간단한 분수로<br>나타내면?</div>';
     tip = '분모와 분자를 최대공약수 ' + josa(k, '으로') + ' 나누면 ' + ansS;
     meta.sub = 'reduce2';
@@ -5067,7 +5136,7 @@ function genM515(){
     if(b === d || num >= den){ a = 1; b = 2; c2 = 1; d = 3; num = 5; den = 6; }
     const rn = reduceFrac(num, den);
     const ansS = rn[0] + '/' + rn[1];
-    c = opts4(ansS, [num + '/' + den, (a + c2) + '/' + (b + d), (rn[0] + 1) + '/' + rn[1], Math.max(1, rn[0] - 1) + '/' + rn[1]]);
+    c = opts4(ansS, [ (a + c2) + '/' + (b + d), (rn[0] + 1) + '/' + rn[1], rn[0] + '/' + (rn[1] + 1), (rn[0] + 1) + '/' + (rn[1] + 1), (a + c2) + '/' + den, (rn[0] + 2) + '/' + rn[1] ]);
     html = '<div class="q-math">' + a + '/' + b + ' + ' + c2 + '/' + d + ' = ?</div>';
     tip = '통분: ' + a + '/' + b + ' = ' + (a * d) + '/' + den + ', ' + c2 + '/' + d + ' = ' + (c2 * b) + '/' + den + ' → ' + num + '/' + den + (rn[0] !== num ? ' = ' + ansS : '');
     meta.sub = 'add';
@@ -5076,7 +5145,7 @@ function genM515(){
     if(b === d || num <= 0){ a = 1; b = 2; c2 = 1; d = 4; num = 2; den = 8; }
     const rn = reduceFrac(num, den);
     const ansS = rn[0] + '/' + rn[1];
-    c = opts4(ansS, [num + '/' + den, Math.max(1, Math.abs(a - c2)) + '/' + Math.abs(b - d || 1), (rn[0] + 1) + '/' + rn[1], (a * d + c2 * b) + '/' + den]);
+    c = opts4(ansS, [ Math.max(1, Math.abs(a - c2)) + '/' + Math.max(1, Math.abs(b - d)), (rn[0] + 1) + '/' + rn[1], rn[0] + '/' + (rn[1] + 1), (rn[0] + 1) + '/' + (rn[1] + 1), (a * d + c2 * b) + '/' + den, (rn[0] + 2) + '/' + rn[1] ]);
     html = '<div class="q-math">' + a + '/' + b + ' − ' + c2 + '/' + d + ' = ?</div>';
     tip = '통분: ' + a + '/' + b + ' = ' + (a * d) + '/' + den + ', ' + c2 + '/' + d + ' = ' + (c2 * b) + '/' + den + ' → ' + num + '/' + den + (rn[0] !== num ? ' = ' + ansS : '');
     meta.sub = 'sub';
@@ -5086,7 +5155,7 @@ function genM515(){
     if(d1 === e || gcd(d1, e) === e || gcd(e, d1) === d1) return genM515();
     const num2 = (w * d1 + n1) * e + n2 * d1, den2 = d1 * e;
     const ansS = improperToMixed(num2, den2);
-    c = opts4(ansS, [ josa(w + 1, '과와') + ' ' + ((n1 + n2) % d1 || 1) + '/' + d1, improperToMixed(num2 + den2, den2), improperToMixed(num2, den2 + d1), (n1 + n2) + '/' + (d1 + e) ]);
+    c = opts4(ansS, [ josa(w + 1, '과와') + ' ' + ((n1 + n2) % d1 || 1) + '/' + d1, improperToMixed(num2 + den2, den2), improperToMixed(num2, den2 + d1), (n1 + n2) + '/' + (d1 + e), improperToMixed(num2 + 1, den2) ]);
     html = '<div class="q-math">' + josa(w, '과와') + ' ' + n1 + '/' + d1 + ' + ' + n2 + '/' + e + ' = ?</div>';
     tip = '대분수를 가분수로 바꾸어 통분해요: ' + (w * d1 + n1) + '/' + d1 + ' + ' + n2 + '/' + e + ' → ' + ansS;
     meta.sub = 'mixed';
@@ -5118,7 +5187,7 @@ function genM516(){
   } else if(shape === 'para'){
     const a = 3 + rnd(9), b = 2 + rnd(8); const ans = a * b;
     ansS = ans + '㎠';
-    wl = [(a * b / 2) + '㎠', ((a + b) * 2) + '㎠', (ans + a) + '㎠', (ans + 10) + '㎠'];
+    wl = [(a * b % 2 === 0 ? (a * b / 2) : (a * b + 1)) + '㎠', ((a + b) * 2) + '㎠', (ans + a) + '㎠', (ans + 10) + '㎠', (ans - a) + '㎠'];
     c = opts4(ansS, wl);
     html = '<div class="q-svg">' + geo(svgShape('para', { b:a, h:b }), '평행사변형') + '</div><div class="q-prompt">밑변이 ' + a + 'cm, 높이가 ' + b + 'cm인<br>평행사변형의 넓이는?</div>';
     tip = '평행사변형의 넓이 = 밑변 × 높이 = ' + a + ' × ' + b + ' = ' + ans + ' ㎠';
@@ -5210,7 +5279,7 @@ function genM522(){
     const d = 2 + rnd(5), n = 1 + rnd(d - 1), k = 2 + rnd(4);
     const num = n * k;
     const ansS = improperToMixed(num, d);
-    c = opts4(ansS, [ n + '/' + (d * k), (num + k) + '/' + d, (n + k) + '/' + d, improperToMixed(num + d, d) ]);
+    c = opts4(ansS, [ n + '/' + (d * k), (num + 1) + '/' + d, (num - 1) + '/' + d, (n + k) + '/' + d, improperToMixed(num + d, d), (num + 2) + '/' + d ]);
     html = '<div class="q-math">' + n + '/' + d + ' × ' + k + ' = ?</div>';
     tip = '분자에 자연수를 곱해요: ' + n + ' × ' + k + ' = ' + num + ' → ' + num + '/' + d + (num >= d ? ' = ' + ansS : '');
     meta.sub = 'fracNat';
@@ -5218,7 +5287,7 @@ function genM522(){
     const d = 2 + rnd(5), n = 1 + rnd(d - 1), k = 2 + rnd(4);
     const num = n * k;
     const ansS = improperToMixed(num, d);
-    c = opts4(ansS, [ n + '/' + (d * k), (num + k) + '/' + d, (n + k) + '/' + d, improperToMixed(num + d, d) ]);
+    c = opts4(ansS, [ n + '/' + (d * k), (num + 1) + '/' + d, (num - 1) + '/' + d, (n + k) + '/' + d, improperToMixed(num + d, d), (num + 2) + '/' + d ]);
     html = '<div class="q-math">' + k + ' × ' + n + '/' + d + ' = ?</div>';
     tip = '자연수 × 분수는 분자에 자연수를 곱해요: ' + k + ' × ' + n + ' = ' + num + ' → ' + ansS;
     meta.sub = 'natFrac';
@@ -5226,7 +5295,7 @@ function genM522(){
     const b = 2 + rnd(4), d = 2 + rnd(4), a = 1 + rnd(b - 1), c2 = 1 + rnd(d - 1);
     const rn = reduceFrac(a * c2, b * d);
     const ansS = rn[0] + '/' + rn[1];
-    c = opts4(ansS, [(a * c2) + '/' + (b * d), (a + c2) + '/' + (b + d), (a + c2) + '/' + (b * d), (rn[0] + 1) + '/' + rn[1], rn[0] + '/' + (rn[1] + 1), (rn[0] + 2) + '/' + rn[1], (a * c2 + 1) + '/' + (b * d)]);
+    c = opts4(ansS, [(a + c2) + '/' + (b + d), (a + c2) + '/' + (b * d), (rn[0] + 1) + '/' + rn[1], rn[0] + '/' + (rn[1] + 1), (rn[0] + 2) + '/' + rn[1], (a * c2 + 1) + '/' + (b * d), (a * c2 + 2) + '/' + (b * d)]);
     html = '<div class="q-math">' + a + '/' + b + ' × ' + c2 + '/' + d + ' = ?</div>';
     tip = '분자끼리, 분모끼리 곱해요: ' + (a * c2) + '/' + (b * d) + (rn[0] !== a * c2 ? ' = ' + ansS : '');
     meta.sub = 'fracFrac';
@@ -5235,7 +5304,7 @@ function genM522(){
     let n = 1 + rnd(d - 1), gg = 0; while(gcd(n, d) !== 1 && gg++ < 20){ n = 1 + rnd(d - 1); }
     if(gcd(n, d) !== 1) n = 1;
     const num = (w * d + n) * k; const ansS = improperToMixed(num, d);
-    c = opts4(ansS, [ josa(w, '과와') + ' ' + (n * k) + '/' + d, improperToMixed(num + d, d), josa(w * k, '과와') + ' ' + n + '/' + d, improperToMixed(num, d * k) ]);
+    c = opts4(ansS, [ improperToMixed(w * d + n * k, d), improperToMixed(num + d, d), josa(w * k, '과와') + ' ' + n + '/' + d, improperToMixed(num, d * k), improperToMixed(num + 1, d), josa(w, '과와') + ' ' + ((n + 1) % d + 1) + '/' + d ]);
     html = '<div class="q-math">' + josa(w, '과와') + ' ' + n + '/' + d + ' × ' + k + ' = ?</div>';
     tip = '대분수를 가분수로 바꾸어 계산해요: ' + (w * d + n) + '/' + d + ' × ' + k + ' = ' + num + '/' + d + ' = ' + ansS;
     meta.sub = 'mixedNat';
@@ -5298,8 +5367,8 @@ function genM524(){
     meta.sub = 'unitDec' + k;
   } else {
     const km = 1 + rnd(5), l = 1 + rnd(5);
-    const ansN = km * l / 10; const ansS = toFixed1(ansN) + ' kg';
-    c = opts4(ansS, [toFixed1(ansN + 1) + ' kg', toFixed1(ansN + 0.1) + ' kg', toFixed1(ansN - 0.1) + ' kg', (km * l) + ' kg']);
+    const t10 = km * l; const ansN = t10 / 10; const ansS = toFixed1(ansN) + ' kg';
+    c = opts4(ansS, [toFixed1((t10 + 10) / 10) + ' kg', toFixed1((t10 + 1) / 10) + ' kg', toFixed1((t10 > 1 ? (t10 - 1) / 10 : (t10 + 2) / 10)) + ' kg', t10 + ' kg', toFixed1((t10 + 2) / 10) + ' kg']);
     html = '<div class="q-prompt">1 L에 무게가 0.' + km + ' kg인 꿀이<br>' + l + ' L 있으면 무게는 몇 kg일까요?</div>';
     tip = '0.' + km + ' × ' + l + ' = ' + toFixed1(ansN) + ' kg';
     meta.sub = 'word';
@@ -6090,11 +6159,11 @@ const EN_UNIT_BANK = {
         ['here','여기','👇','Here it is. (여기 있어.)'],
         ['library','도서관'],['hospital','병원'],['museum','박물관'],['airport','공항'],['station','역'],['market','시장']],
       sents: [
-        es('대화의 빈칸에 알맞은 말은?', "It's on the desk.", '책상 위에 있어.', ["It's under the desk.", "It's in the desk.", "It's behind the desk."], '~ 위에 는 on.', ['민수: Where is my book?', '지나: ___']),
-        es('대화의 빈칸에 알맞은 말은?', "It's in the box.", '상자 안에 있어.', ["It's on the box.", "It's under the box.", "It's next to the box."], '~ 안에 는 in.', ['민수: Where is my pencil?', '지나: ___']),
-        es('대화의 빈칸에 알맞은 말은?', "It's under the table.", '탁자 아래에 있어.', ["It's on the table.", "It's in the table.", "It's between the table."], '~ 아래에 는 under.', ['민수: Where is the ball?', '지나: ___']),
+        es('대화의 빈칸에 알맞은 말은?', "It's on the desk.", '책상 위에 있어.', ["It's under the desk.", "It's in the desk.", "It's behind the desk."], '‘~ 위에’는 on.', ['민수: Where is my book?', '지나: ___']),
+        es('대화의 빈칸에 알맞은 말은?', "It's in the box.", '상자 안에 있어.', ["It's on the box.", "It's under the box.", "It's next to the box."], '‘~ 안에’는 in.', ['민수: Where is my pencil?', '지나: ___']),
+        es('대화의 빈칸에 알맞은 말은?', "It's under the table.", '탁자 아래에 있어.', ["It's on the table.", "It's in the table.", "It's between the table."], '‘~ 아래에’는 under.', ['민수: Where is the ball?', '지나: ___']),
         es('대화의 빈칸에 알맞은 말은?', 'Where is my watch?', '내 손목시계 어디 있어?', ['What is my watch?', 'Who is my watch?', 'How is my watch?'], '물건이 어디 있는지 물을 때는 Where is ~?', ['민수: ___', '지나: It\'s on the bed.']),
-        es('대화의 빈칸에 알맞은 말은?', 'It is behind the door.', '문 뒤에 있어.', ['It is on the door.', 'It is in the door.', 'It is between the door.'], '~ 뒤에 는 behind.', ['민수: Where is the cat?', '지나: ___'])
+        es('대화의 빈칸에 알맞은 말은?', 'It is behind the door.', '문 뒤에 있어.', ['It is on the door.', 'It is in the door.', 'It is between the door.'], '‘~ 뒤에’는 behind.', ['민수: Where is the cat?', '지나: ___'])
       ]
     },
     'e4-2-1': {
@@ -6129,7 +6198,7 @@ const EN_UNIT_BANK = {
       sents: [
         es('대화의 빈칸에 알맞은 말은?', 'How much is it?', '얼마예요?', ['How many is it?', 'What much is it?', 'Where is it?'], '값을 물을 때는 How much is it?', ['민수: ___', '점원: It\'s five dollars.']),
         es('대화의 빈칸에 알맞은 말은?', 'I want a T-shirt.', 'T셔츠를 원해요.', ['I like a T-shirt?', 'I am a T-shirt.', 'I want buy a T-shirt.'], '사고 싶은 물건은 I want ~.', ['점원: What do you want?', '민수: ___']),
-        es('대화의 빈칸에 알맞은 말은?', 'Two apples, please.', '사과 두 개 주세요.', ['Two apple, please.', 'Two apples are please.', 'Please apple two.'], '~ 주세요 는 ~, please.', ['점원: Can I help you?', '지나: ___']),
+        es('대화의 빈칸에 알맞은 말은?', 'Two apples, please.', '사과 두 개 주세요.', ['Two apple, please.', 'Two apples are please.', 'Please apple two.'], '‘~ 주세요’는 ~, please.', ['점원: Can I help you?', '지나: ___']),
         es('대화의 빈칸에 알맞은 말은?', "It's too expensive.", '너무 비싸요.', ["It's very cheap.", "It's too cheap.", "It's not money."], '값이 비쌀 때는 expensive, 쌀 때는 cheap.', ['민수: This bag is ten dollars.', '지나: Wow, ___']),
         es('대화의 빈칸에 알맞은 말은?', 'Here you are.', '여기 있어요.', ['You are here.', 'There you go home.', 'Here is you.'], '물건을 건네줄 때는 Here you are.', ['점원: ___', '지나: Thank you.'])
       ]
@@ -6164,7 +6233,7 @@ const EN_UNIT_BANK = {
         es('대화의 빈칸에 알맞은 말은?', 'She is a nurse.', '그녀는 간호사야.', ['She is nurse.', 'He is a nurse.', 'She is a nurse?'], '여성은 She is a + 직업.', ['민수: Who is she?', '지나: ___']),
         es('대화의 빈칸에 알맞은 말은?', 'I always brush my teeth.', '나는 항상 이를 닦아.', ['I always brushing my teeth.', 'I brush always my teeth.', 'I always brush my tooth.'], '빈도를 말하는 말은 동사 앞에 와요: always, usually, sometimes, never.', ['민수: I ___ after breakfast.', '지나: Good!']),
         es('대화의 빈칸에 알맞은 말은?', 'Get up early.', '일찍 일어나.', ['Get up late?', 'Getting up early.', 'I get up early?'], '명령문은 동사원형으로 시작해요.', ['엄마: ___', '민수: Okay, Mom.']),
-        es('대화의 빈칸에 알맞은 말은?', "Don't run.", '뛰지 마.', ['Not run.', "Doesn't run.", 'No run here.'], '~하지 마 는 Don’t + 동사원형.', ['선생님: ___', '민수: Sorry.'])
+        es('대화의 빈칸에 알맞은 말은?', "Don't run.", '뛰지 마.', ['Not run.', "Doesn't run.", 'No run here.'], '‘~하지 마’는 Don’t + 동사원형.', ['선생님: ___', '민수: Sorry.'])
       ]
     }
   },
@@ -6189,7 +6258,7 @@ const EN_UNIT_BANK = {
         es('대화의 빈칸에 알맞은 말은?', 'I get up at seven.', '나는 7시에 일어나.', ['I get up on seven.', 'I get up in seven.', 'I gets up at seven.'], '시각 앞에는 at을 써요.', ['민수: What time do you get up?', '지나: ___']),
         es('대화의 빈칸에 알맞은 말은?', 'I usually walk to school.', '나는 보통 걸어서 학교에 가.', ['I walk usually to school.', 'I usually walks to school.', 'I am usually walk to school.'], '빈도 표현 usually는 동사 앞에 와요.', ['민수: How do you go to school?', '지나: ___']),
         es('대화의 빈칸에 알맞은 말은?', 'Three times a week.', '일주일에 세 번.', ['Three time a week.', 'Three times a month.', 'Once a week.'], '횟수는 숫자 + times a week.', ['민수: How often do you swim?', '지나: ___']),
-        es('대화의 빈칸에 알맞은 말은?', 'I do my homework after school.', '나는 방과 후에 숙제를 해.', ['I do my homework on school.', 'I doing my homework after school.', 'I do my homework at after school.'], '방과 후에 는 after school.', ['민수: What do you do after school?', '지나: ___']),
+        es('대화의 빈칸에 알맞은 말은?', 'I do my homework after school.', '나는 방과 후에 숙제를 해.', ['I do my homework on school.', 'I doing my homework after school.', 'I do my homework at after school.'], '‘방과 후에’는 after school.', ['민수: What do you do after school?', '지나: ___']),
         es('대화의 빈칸에 알맞은 말은?', 'I eat dinner at seven.', '나는 7시에 저녁을 먹어.', ['I eat dinner on seven.', 'I eat breakfast at seven.', 'I eating dinner at seven.'], '저녁 식사는 dinner예요.', ['민수: What time do you eat dinner?', '지나: ___'])
       ]
     },
@@ -6248,7 +6317,7 @@ const EN_UNIT_BANK = {
         ['trip','여행','🧳','I am going to have a trip. (나는 여행을 갈 거야.)'],
         ['camp','캠프','⛺','I will go to camp. (나는 캠프에 갈 거야.)']],
       sents: [
-        es('대화의 빈칸에 알맞은 말은?', "I'm going to swim.", '나는 수영할 거야.', ['I go to swim now.', 'I am go to swim.', 'I am going swim.'], '~할 것이다 는 be going to + 동사원형.', ['민수: What are you going to do this weekend?', '지나: ___']),
+        es('대화의 빈칸에 알맞은 말은?', "I'm going to swim.", '나는 수영할 거야.', ['I go to swim now.', 'I am go to swim.', 'I am going swim.'], '‘~할 것이다’는 be going to + 동사원형.', ['민수: What are you going to do this weekend?', '지나: ___']),
         es('대화의 빈칸에 알맞은 말은?', 'I will help you.', '내가 도와줄게.', ['I will helping you.', 'I will to help you.', 'I am will help you.'], 'will 뒤에는 동사원형이 와요.', ['민수: I can\'t carry this box.', '지나: ___']),
         es('대화의 빈칸에 알맞은 말은?', 'I promise.', '약속할게.', ['I promise you?', 'I promise not.', 'I am promise.'], '약속할 때는 I promise. / I’ll ~.', ['엄마: Please be kind to your sister.', '민수: ___'])
         ,
@@ -6271,10 +6340,10 @@ const EN_UNIT_BANK = {
         ['near','~근처에','📍','It is near the station. (역 근처에 있어.)'],
         ['sign','표지판, 신호','🪧','Follow the signs. (표지판을 따라가.)']],
       sents: [
-        es('대화의 빈칸에 알맞은 말은?', 'Go straight.', '곧장 가세요.', ['Go stop.', 'Turn straight.', 'Go left straight.'], '곧장 가 는 Go straight.', ['민수: How can I get to the bank?', '지나: ___']),
-        es('대화의 빈칸에 알맞은 말은?', 'Turn left at the corner.', '모퉁이에서 왼쪽으로 도세요.', ['Turn left on the corner.', 'Turn left in the corner.', 'Turning left at the corner.'], '왼쪽으로 도세요 는 Turn left.', ['민수: Where is the museum?', '지나: ___']),
-        es('대화의 빈칸에 알맞은 말은?', "It's next to the bank.", '은행 옆에 있어.', ["It's under the bank.", "It's on the bank.", "It's in the bank."], '~ 옆에 는 next to.', ['민수: Where is the post office?', '지나: ___']),
-        es('대화의 빈칸에 알맞은 말은?', 'It is across from the school.', '학교 건너편에 있어.', ['It is across to the school.', 'It is cross from the school.', 'It is behind from the school.'], '~ 건너편에 는 across from.', ['민수: Where is the library?', '지나: ___']),
+        es('대화의 빈칸에 알맞은 말은?', 'Go straight.', '곧장 가세요.', ['Go stop.', 'Turn straight.', 'Go left straight.'], '‘곧장 가다’는 Go straight.', ['민수: How can I get to the bank?', '지나: ___']),
+        es('대화의 빈칸에 알맞은 말은?', 'Turn left at the corner.', '모퉁이에서 왼쪽으로 도세요.', ['Turn left on the corner.', 'Turn left in the corner.', 'Turning left at the corner.'], '‘왼쪽으로 도세요’는 Turn left.', ['민수: Where is the museum?', '지나: ___']),
+        es('대화의 빈칸에 알맞은 말은?', "It's next to the bank.", '은행 옆에 있어.', ["It's under the bank.", "It's on the bank.", "It's in the bank."], '‘~ 옆에’는 next to.', ['민수: Where is the post office?', '지나: ___']),
+        es('대화의 빈칸에 알맞은 말은?', 'It is across from the school.', '학교 건너편에 있어.', ['It is across to the school.', 'It is cross from the school.', 'It is behind from the school.'], '‘~ 건너편에’는 across from.', ['민수: Where is the library?', '지나: ___']),
         es('대화의 빈칸에 알맞은 말은?', 'Where is the bus stop?', '버스 정류장이 어디예요?', ['What is the bus stop?', 'How is the bus stop?', 'Who is the bus stop?'], '장소가 어디인지 물을 때는 Where is ~?', ['민수: ___', '지나: It\'s near the station.'])
       ]
     },
@@ -6291,7 +6360,7 @@ const EN_UNIT_BANK = {
         ['abroad','해외로','🌍','I want to travel abroad. (나는 해외로 여행하고 싶어.)'],
         ['world','세계','🌎','I want to see the world. (나는 세계를 보고 싶어.)']],
       sents: [
-        es('대화의 빈칸에 알맞은 말은?', 'I want to be a doctor.', '나는 의사가 되고 싶어.', ['I want a doctor.', 'I want to doctor.', 'I want to being a doctor.'], '~가 되고 싶다 는 I want to be a ~.', ['민수: What do you want to be?', '지나: ___']),
+        es('대화의 빈칸에 알맞은 말은?', 'I want to be a doctor.', '나는 의사가 되고 싶어.', ['I want a doctor.', 'I want to doctor.', 'I want to being a doctor.'], '‘~가 되고 싶다’는 I want to be a ~.', ['민수: What do you want to be?', '지나: ___']),
         es('대화의 빈칸에 알맞은 말은?', 'What do you want to be?', '너는 뭐가 되고 싶어?', ['What do you want doing?', 'Who do you want to be?', 'What are you want to be?'], '장래 희망을 물을 때는 What do you want to be?', ['민수: ___', '지나: I want to be a pilot.']),
         es('대화의 빈칸에 알맞은 말은?', 'He is a pilot.', '그는 조종사야.', ['He is pilot.', 'He is a pilot?', 'She is a pilot.'], '직업은 a + 직업.', ['민수: What does your father do?', '지나: ___']),
         es('대화의 빈칸에 알맞은 말은?', 'I want to travel abroad.', '나는 해외로 여행하고 싶어.', ['I want travel abroad.', 'I want to traveling abroad.', 'I want to travel to abroad.'], 'travel abroad는 ‘해외로 여행하다’.', ['민수: What do you want to do?', '지나: ___']),
@@ -6311,10 +6380,10 @@ const EN_UNIT_BANK = {
         ['stop','멈추다','🛑','Stop at the red light. (빨간불에서 멈춰.)'],
         ['signal','신호','🚦','Look at the signal. (신호를 봐.)']],
       sents: [
-        es('대화의 빈칸에 알맞은 말은?', 'You must wear a helmet.', '너는 안전모를 써야 해.', ['You wear a helmet must.', 'You must wearing a helmet.', 'You are must wear a helmet.'], '~해야 한다 는 must + 동사원형.', ['선생님: When you ride a bike, ___', '민수: Okay.']),
-        es('대화의 빈칸에 알맞은 말은?', "Don't run in the hall.", '복도에서 뛰지 마.', ['Not run in the hall.', "Doesn't run in the hall.", 'No run in the hall.'], '~하지 마 는 Don’t + 동사원형.', ['선생님: ___', '지나: Sorry.']),
+        es('대화의 빈칸에 알맞은 말은?', 'You must wear a helmet.', '너는 안전모를 써야 해.', ['You wear a helmet must.', 'You must wearing a helmet.', 'You are must wear a helmet.'], '‘~해야 한다’는 must + 동사원형.', ['선생님: When you ride a bike, ___', '민수: Okay.']),
+        es('대화의 빈칸에 알맞은 말은?', "Don't run in the hall.", '복도에서 뛰지 마.', ['Not run in the hall.', "Doesn't run in the hall.", 'No run in the hall.'], '‘~하지 마’는 Don’t + 동사원형.', ['선생님: ___', '지나: Sorry.']),
         es('대화의 빈칸에 알맞은 말은?', 'We should protect animals.', '우리는 동물을 보호해야 해.', ['We should protecting animals.', 'We should to protect animals.', 'We are should protect animals.'], 'should + 동사원형.', ['민수: What should we do for animals?', '지나: ___']),
-        es('대화의 빈칸에 알맞은 말은?', 'Wait for the green light.', '초록불을 기다려.', ['Wait the green light.', 'Waiting for the green light.', 'Wait for green light now.'], '기다리다 는 wait for ~.', ['민수: The light is red.', '지나: ___']),
+        es('대화의 빈칸에 알맞은 말은?', 'Wait for the green light.', '초록불을 기다려.', ['Wait the green light.', 'Waiting for the green light.', 'Wait for green light now.'], '‘기다리다’는 wait for ~.', ['민수: The light is red.', '지나: ___']),
         es('대화의 빈칸에 알맞은 말은?', 'You must follow the rules.', '너는 규칙을 따라야 해.', ['You must following the rules.', 'You follow the rules must.', 'You must to follow the rules.'], 'must + 동사원형.', ['선생님: In the library, ___', '지나: Yes, I will.'])
       ]
     },
@@ -6347,7 +6416,7 @@ function englishAllWordsOfLevel(level){
   return out;
 }
 /* ============ 7-g. 전 단원 선택 상태 도우미 (v1.0.5) ============ */
-const WEB_VERSION = '1.0.6';
+const WEB_VERSION = '1.0.7';
 function unitSelMap(){
   if(!state || typeof state !== 'object') return {};
   if(!state.unitSel || typeof state.unitSel !== 'object' || Array.isArray(state.unitSel)) state.unitSel = {};
